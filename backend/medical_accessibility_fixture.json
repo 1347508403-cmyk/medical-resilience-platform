@@ -1,0 +1,202 @@
+{
+  "provenance": {
+    "reference": "backend.medical_original.Accessibility_2SFCA",
+    "reference_sha256": "f7d280c2a39717f759b945976daef65c3488e3e75c4cb18bfbd3181b01b7451a",
+    "derivation": "Expected post values are the arithmetic mean of four independent calls to the original Python model, one per capacity sample. No frontend formula is used."
+  },
+  "result": {
+    "schema_version": 2,
+    "model_version": "medical-faulttree-recovery-v6-structural-only",
+    "system": "medical",
+    "scope": "recovery_only",
+    "mode": "uncertain",
+    "summary_basis": "sample_mean",
+    "status": "calculated",
+    "sample_count": 4,
+    "config": {
+      "samples": 4
+    },
+    "metadata": {
+      "hospital_count": 3,
+      "node_count": 4,
+      "coordinate_system": "WGS84 / EPSG:4326",
+      "scenario_labels": [
+        "fixture"
+      ],
+      "nodes": [
+        {
+          "id": "near",
+          "lon": 116.0,
+          "lat": 40.0,
+          "population": 100.0
+        },
+        {
+          "id": "boundary",
+          "lon": 116.01,
+          "lat": 40.01,
+          "population": 200.0
+        },
+        {
+          "id": "outer",
+          "lon": 116.02,
+          "lat": 40.02,
+          "population": 300.0
+        },
+        {
+          "id": "unserved",
+          "lon": 116.03,
+          "lat": 40.03,
+          "population": 400.0
+        }
+      ],
+      "hospitals": [
+        {
+          "id": "H1",
+          "lon": 116.005,
+          "lat": 40.005
+        },
+        {
+          "id": "H2",
+          "lon": 116.015,
+          "lat": 40.015
+        },
+        {
+          "id": "H3",
+          "lon": 116.02499999999999,
+          "lat": 40.025000000000006
+        }
+      ],
+      "travel_times": [
+        [
+          [
+            0.0
+          ],
+          [
+            25.0001
+          ],
+          [
+            30.0
+          ]
+        ],
+        [
+          [
+            25.0
+          ],
+          [
+            10.0
+          ],
+          [
+            30.0
+          ]
+        ],
+        [
+          [
+            25.0001
+          ],
+          [
+            25.0
+          ],
+          [
+            30.0
+          ]
+        ],
+        [
+          [
+            30.0
+          ],
+          [
+            30.0
+          ],
+          [
+            30.0
+          ]
+        ]
+      ]
+    },
+    "audit": {
+      "weighted_pre": [
+        [
+          120.0
+        ],
+        [
+          80.0
+        ],
+        [
+          500.0
+        ]
+      ],
+      "weighted_post": [
+        [
+          0.0,
+          60.0,
+          120.0,
+          30.0
+        ],
+        [
+          80.0,
+          0.0,
+          40.0,
+          40.0
+        ],
+        [
+          500.0,
+          0.0,
+          250.0,
+          100.0
+        ]
+      ]
+    },
+    "scenarios": [
+      {
+        "label": "fixture",
+        "hospitals": [
+          {
+            "id": "H1"
+          },
+          {
+            "id": "H2"
+          },
+          {
+            "id": "H3"
+          }
+        ]
+      }
+    ]
+  },
+  "expected": {
+    "totalPre": 2.2552094763288664,
+    "totalPost": 1.0255300340375932,
+    "systemRatio": 0.4547382603708274,
+    "sampleCount": 4,
+    "points": [
+      {
+        "id": "near",
+        "pre": 1.0165976330147195,
+        "post": 0.44476146444393977,
+        "ratio": 0.4375,
+        "reachableHospitals": 1
+      },
+      {
+        "id": "boundary",
+        "pre": 0.9919727901082592,
+        "post": 0.4574490429907097,
+        "ratio": 0.4611507972318332,
+        "reachableHospitals": 2
+      },
+      {
+        "id": "outer",
+        "pre": 0.24663905320588772,
+        "post": 0.12331952660294386,
+        "ratio": 0.5,
+        "reachableHospitals": 1
+      },
+      {
+        "id": "unserved",
+        "pre": 0.0,
+        "post": 0.0,
+        "ratio": null,
+        "reachableHospitals": 0
+      }
+    ]
+  }
+}

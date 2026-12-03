@@ -1,0 +1,3624 @@
+{
+  "schema_version": 1,
+  "kind": "verified_emergency_osm_registry",
+  "generated_utc": "2026-11-21T09:08:05.626139+00:00",
+  "point_fingerprint_spec": {
+    "algorithm": "SHA256",
+    "encoding": "utf-8",
+    "payload": "{crs:\"EPSG:4326\",ordered_points:[{type,id:original_id,lon:float,lat:float}]}",
+    "order": "hospital records first, then demand records; retain original order in each group",
+    "json_options": {
+      "ensure_ascii": false,
+      "sort_keys": true,
+      "separators": [
+        ",",
+        ":"
+      ],
+      "allow_nan": false
+    }
+  },
+  "case_index_at_registration": {
+    "path": "outputs/cases/index.json",
+    "sha256": "d0e57f8abf66e5640bdc1af9b065db9dc4f364d12868566519a545ff18665691",
+    "bytes": 505110
+  },
+  "sources": {
+    "yangpu": {
+      "slug": "yangpu",
+      "case_name": "上海杨浦",
+      "crs": "EPSG:4326",
+      "source_snapshot": "2026-11-19T21:22:20Z",
+      "source_label": "上海杨浦 / OSM 2026-11-19T21:22:20Z",
+      "point_fingerprint": "7f5fc0b32c4bcb162f472c1bafd7c3054e052625603e886a12b95ec2dd87d7c3",
+      "points": {
+        "demand": [
+          {
+            "id": "1",
+            "original_id": "1",
+            "uid": "demand:1",
+            "lon": 121.5139,
+            "lat": 31.25372
+          },
+          {
+            "id": "2",
+            "original_id": "2",
+            "uid": "demand:2",
+            "lon": 121.5277,
+            "lat": 31.25513
+          },
+          {
+            "id": "3",
+            "original_id": "3",
+            "uid": "demand:3",
+            "lon": 121.5369,
+            "lat": 31.26068
+          },
+          {
+            "id": "4",
+            "original_id": "4",
+            "uid": "demand:4",
+            "lon": 121.5477,
+            "lat": 31.27008
+          },
+          {
+            "id": "5",
+            "original_id": "5",
+            "uid": "demand:5",
+            "lon": 121.5563,
+            "lat": 31.2771
+          },
+          {
+            "id": "6",
+            "original_id": "6",
+            "uid": "demand:6",
+            "lon": 121.5127,
+            "lat": 31.25488
+          },
+          {
+            "id": "7",
+            "original_id": "7",
+            "uid": "demand:7",
+            "lon": 121.5225,
+            "lat": 31.26093
+          },
+          {
+            "id": "8",
+            "original_id": "8",
+            "uid": "demand:8",
+            "lon": 121.5331,
+            "lat": 31.26593
+          },
+          {
+            "id": "9",
+            "original_id": "9",
+            "uid": "demand:9",
+            "lon": 121.5425,
+            "lat": 31.27252
+          },
+          {
+            "id": "10",
+            "original_id": "10",
+            "uid": "demand:10",
+            "lon": 121.5543,
+            "lat": 31.28088
+          },
+          {
+            "id": "11",
+            "original_id": "11",
+            "uid": "demand:11",
+            "lon": 121.5089,
+            "lat": 31.25989
+          },
+          {
+            "id": "12",
+            "original_id": "12",
+            "uid": "demand:12",
+            "lon": 121.5195,
+            "lat": 31.26648
+          },
+          {
+            "id": "13",
+            "original_id": "13",
+            "uid": "demand:13",
+            "lon": 121.5291,
+            "lat": 31.27112
+          },
+          {
+            "id": "14",
+            "original_id": "14",
+            "uid": "demand:14",
+            "lon": 121.5395,
+            "lat": 31.27649
+          },
+          {
+            "id": "15",
+            "original_id": "15",
+            "uid": "demand:15",
+            "lon": 121.5535,
+            "lat": 31.2829
+          },
+          {
+            "id": "16",
+            "original_id": "16",
+            "uid": "demand:16",
+            "lon": 121.5041,
+            "lat": 31.26489
+          },
+          {
+            "id": "17",
+            "original_id": "17",
+            "uid": "demand:17",
+            "lon": 121.5157,
+            "lat": 31.27252
+          },
+          {
+            "id": "18",
+            "original_id": "18",
+            "uid": "demand:18",
+            "lon": 121.5243,
+            "lat": 31.2771
+          },
+          {
+            "id": "19",
+            "original_id": "19",
+            "uid": "demand:19",
+            "lon": 121.5367,
+            "lat": 31.27991
+          },
+          {
+            "id": "20",
+            "original_id": "20",
+            "uid": "demand:20",
+            "lon": 121.5517,
+            "lat": 31.28912
+          },
+          {
+            "id": "21",
+            "original_id": "21",
+            "uid": "demand:21",
+            "lon": 121.5023,
+            "lat": 31.27228
+          },
+          {
+            "id": "22",
+            "original_id": "22",
+            "uid": "demand:22",
+            "lon": 121.5143,
+            "lat": 31.2771
+          },
+          {
+            "id": "23",
+            "original_id": "23",
+            "uid": "demand:23",
+            "lon": 121.5215,
+            "lat": 31.2793
+          },
+          {
+            "id": "24",
+            "original_id": "24",
+            "uid": "demand:24",
+            "lon": 121.5329,
+            "lat": 31.28528
+          },
+          {
+            "id": "25",
+            "original_id": "25",
+            "uid": "demand:25",
+            "lon": 121.5467,
+            "lat": 31.2923
+          },
+          {
+            "id": "26",
+            "original_id": "26",
+            "uid": "demand:26",
+            "lon": 121.4971,
+            "lat": 31.27692
+          },
+          {
+            "id": "27",
+            "original_id": "27",
+            "uid": "demand:27",
+            "lon": 121.5041,
+            "lat": 31.2879
+          },
+          {
+            "id": "28",
+            "original_id": "28",
+            "uid": "demand:28",
+            "lon": 121.5113,
+            "lat": 31.28668
+          },
+          {
+            "id": "29",
+            "original_id": "29",
+            "uid": "demand:29",
+            "lon": 121.5179,
+            "lat": 31.2879
+          },
+          {
+            "id": "30",
+            "original_id": "30",
+            "uid": "demand:30",
+            "lon": 121.5309,
+            "lat": 31.29388
+          },
+          {
+            "id": "31",
+            "original_id": "31",
+            "uid": "demand:31",
+            "lon": 121.5413,
+            "lat": 31.30011
+          },
+          {
+            "id": "32",
+            "original_id": "32",
+            "uid": "demand:32",
+            "lon": 121.4859,
+            "lat": 31.29449
+          },
+          {
+            "id": "33",
+            "original_id": "33",
+            "uid": "demand:33",
+            "lon": 121.5115,
+            "lat": 31.30212
+          },
+          {
+            "id": "34",
+            "original_id": "34",
+            "uid": "demand:34",
+            "lon": 121.5277,
+            "lat": 31.30713
+          },
+          {
+            "id": "35",
+            "original_id": "35",
+            "uid": "demand:35",
+            "lon": 121.5417,
+            "lat": 31.30908
+          },
+          {
+            "id": "36",
+            "original_id": "36",
+            "uid": "demand:36",
+            "lon": 121.4811,
+            "lat": 31.30988
+          },
+          {
+            "id": "37",
+            "original_id": "37",
+            "uid": "demand:37",
+            "lon": 121.4919,
+            "lat": 31.30988
+          },
+          {
+            "id": "38",
+            "original_id": "38",
+            "uid": "demand:38",
+            "lon": 121.5069,
+            "lat": 31.31012
+          },
+          {
+            "id": "39",
+            "original_id": "39",
+            "uid": "demand:39",
+            "lon": 121.5151,
+            "lat": 31.31689
+          },
+          {
+            "id": "40",
+            "original_id": "40",
+            "uid": "demand:40",
+            "lon": 121.5279,
+            "lat": 31.31689
+          },
+          {
+            "id": "41",
+            "original_id": "41",
+            "uid": "demand:41",
+            "lon": 121.5419,
+            "lat": 31.31671
+          },
+          {
+            "id": "42",
+            "original_id": "42",
+            "uid": "demand:42",
+            "lon": 121.5049,
+            "lat": 31.31311
+          },
+          {
+            "id": "43",
+            "original_id": "43",
+            "uid": "demand:43",
+            "lon": 121.4913,
+            "lat": 31.32269
+          },
+          {
+            "id": "44",
+            "original_id": "44",
+            "uid": "demand:44",
+            "lon": 121.5023,
+            "lat": 31.32288
+          },
+          {
+            "id": "45",
+            "original_id": "45",
+            "uid": "demand:45",
+            "lon": 121.5107,
+            "lat": 31.31952
+          },
+          {
+            "id": "46",
+            "original_id": "46",
+            "uid": "demand:46",
+            "lon": 121.5227,
+            "lat": 31.33087
+          },
+          {
+            "id": "47",
+            "original_id": "47",
+            "uid": "demand:47",
+            "lon": 121.5277,
+            "lat": 31.33069
+          },
+          {
+            "id": "48",
+            "original_id": "48",
+            "uid": "demand:48",
+            "lon": 121.5413,
+            "lat": 31.33008
+          },
+          {
+            "id": "49",
+            "original_id": "49",
+            "uid": "demand:49",
+            "lon": 121.4921,
+            "lat": 31.33069
+          },
+          {
+            "id": "50",
+            "original_id": "50",
+            "uid": "demand:50",
+            "lon": 121.5021,
+            "lat": 31.33087
+          },
+          {
+            "id": "51",
+            "original_id": "51",
+            "uid": "demand:51",
+            "lon": 121.5247,
+            "lat": 31.3421
+          },
+          {
+            "id": "52",
+            "original_id": "52",
+            "uid": "demand:52",
+            "lon": 121.4869,
+            "lat": 31.33289
+          },
+          {
+            "id": "53",
+            "original_id": "53",
+            "uid": "demand:53",
+            "lon": 121.4983,
+            "lat": 31.35168
+          },
+          {
+            "id": "54",
+            "original_id": "54",
+            "uid": "demand:54",
+            "lon": 121.5057,
+            "lat": 31.35052
+          },
+          {
+            "id": "55",
+            "original_id": "55",
+            "uid": "demand:55",
+            "lon": 121.5103,
+            "lat": 31.34833
+          }
+        ],
+        "hospital": [
+          {
+            "id": "H1",
+            "original_id": "H1",
+            "uid": "hospital:H1",
+            "lon": 121.526699,
+            "lat": 31.309169
+          },
+          {
+            "id": "H2",
+            "original_id": "H2",
+            "uid": "hospital:H2",
+            "lon": 121.550169,
+            "lat": 31.271297
+          },
+          {
+            "id": "H3",
+            "original_id": "H3",
+            "uid": "hospital:H3",
+            "lon": 121.501679,
+            "lat": 31.301928
+          },
+          {
+            "id": "H4",
+            "original_id": "H4",
+            "uid": "hospital:H4",
+            "lon": 121.537329,
+            "lat": 31.320954
+          },
+          {
+            "id": "H5",
+            "original_id": "H5",
+            "uid": "hospital:H5",
+            "lon": 121.518963,
+            "lat": 31.271557
+          },
+          {
+            "id": "H6",
+            "original_id": "H6",
+            "uid": "hospital:H6",
+            "lon": 121.526428,
+            "lat": 31.309056
+          },
+          {
+            "id": "H7",
+            "original_id": "H7",
+            "uid": "hospital:H7",
+            "lon": 121.550816,
+            "lat": 31.271115
+          }
+        ]
+      },
+      "id_mappings": {
+        "demand_original_to_source": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10",
+          "11": "11",
+          "12": "12",
+          "13": "13",
+          "14": "14",
+          "15": "15",
+          "16": "16",
+          "17": "17",
+          "18": "18",
+          "19": "19",
+          "20": "20",
+          "21": "21",
+          "22": "22",
+          "23": "23",
+          "24": "24",
+          "25": "25",
+          "26": "26",
+          "27": "27",
+          "28": "28",
+          "29": "29",
+          "30": "30",
+          "31": "31",
+          "32": "32",
+          "33": "33",
+          "34": "34",
+          "35": "35",
+          "36": "36",
+          "37": "37",
+          "38": "38",
+          "39": "39",
+          "40": "40",
+          "41": "41",
+          "42": "42",
+          "43": "43",
+          "44": "44",
+          "45": "45",
+          "46": "46",
+          "47": "47",
+          "48": "48",
+          "49": "49",
+          "50": "50",
+          "51": "51",
+          "52": "52",
+          "53": "53",
+          "54": "54",
+          "55": "55"
+        },
+        "demand_source_to_original": {
+          "1": "1",
+          "2": "2",
+          "3": "3",
+          "4": "4",
+          "5": "5",
+          "6": "6",
+          "7": "7",
+          "8": "8",
+          "9": "9",
+          "10": "10",
+          "11": "11",
+          "12": "12",
+          "13": "13",
+          "14": "14",
+          "15": "15",
+          "16": "16",
+          "17": "17",
+          "18": "18",
+          "19": "19",
+          "20": "20",
+          "21": "21",
+          "22": "22",
+          "23": "23",
+          "24": "24",
+          "25": "25",
+          "26": "26",
+          "27": "27",
+          "28": "28",
+          "29": "29",
+          "30": "30",
+          "31": "31",
+          "32": "32",
+          "33": "33",
+          "34": "34",
+          "35": "35",
+          "36": "36",
+          "37": "37",
+          "38": "38",
+          "39": "39",
+          "40": "40",
+          "41": "41",
+          "42": "42",
+          "43": "43",
+          "44": "44",
+          "45": "45",
+          "46": "46",
+          "47": "47",
+          "48": "48",
+          "49": "49",
+          "50": "50",
+          "51": "51",
+          "52": "52",
+          "53": "53",
+          "54": "54",
+          "55": "55"
+        },
+        "hospital_original_to_source": {
+          "H1": "H1",
+          "H2": "H2",
+          "H3": "H3",
+          "H4": "H4",
+          "H5": "H5",
+          "H6": "H6",
+          "H7": "H7"
+        },
+        "hospital_source_to_original": {
+          "H1": "H1",
+          "H2": "H2",
+          "H3": "H3",
+          "H4": "H4",
+          "H5": "H5",
+          "H6": "H6",
+          "H7": "H7"
+        }
+      },
+      "files": {
+        "axes": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/matrix_axes.json",
+          "sha256": "5c149269e17d2c31037fbcd29a13c4bf11b38b8cb2c192564763ef6a4f4c9b48",
+          "bytes": 7053
+        },
+        "original_points": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/original_points.csv",
+          "sha256": "3239193e94d4aec2fdb8f4e1466fa646aa8772a53ece75b07e40cbee0ce6bfd2",
+          "bytes": 3697
+        },
+        "dd_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/demand_to_demand__fastest_baseline_time_min.csv",
+          "sha256": "8b50a00fad5758a20793c7715494bd0ffb788e49fcc9ac63a91bd024146a3efb",
+          "bytes": 54642
+        },
+        "dd_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/demand_to_demand__status.csv",
+          "sha256": "329e810ea6d38de067048d40ac307045c1d260599d51aee06280f53b225c9de5",
+          "bytes": 30631
+        },
+        "dd_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/demand_to_demand__accessibility.csv",
+          "sha256": "9b1b7b2675c617f141ec1458d48cc91ccc9d44ac7031ec3943acff58296b537d",
+          "bytes": 6431
+        },
+        "dh_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/demand_to_hospital__fastest_baseline_time_min.csv",
+          "sha256": "8dae94851913ba9de2898d608805f39486b7758454947f58921cceaa971aed2a",
+          "bytes": 7248
+        },
+        "dh_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/demand_to_hospital__status.csv",
+          "sha256": "cc55f764b2e2af499b6a622a08ecab3f857044793395378fbb2cc52e37669bd1",
+          "bytes": 4096
+        },
+        "dh_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/demand_to_hospital__accessibility.csv",
+          "sha256": "c4a32ac7f665b8ded5dd2c34cdef30168c97eb3c9fffeca4c57723029d66a404",
+          "bytes": 1016
+        },
+        "summary": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/summary.json",
+          "sha256": "74485df2e720eda5d9afefe35f6dd5fc266c54316bb26e5cb2eacc9fcffa3262",
+          "bytes": 11115
+        },
+        "access": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/access.csv",
+          "sha256": "cfc480230f2ac7bdc947e6d71b28440cc783da594aa4e792a6fd27c184c5fbab",
+          "bytes": 15223
+        },
+        "edges_geojson": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/edges.geojson",
+          "sha256": "385964b0932596344fc935225f4b321f0adc4f9ffa3b0a656880496f81355b4e",
+          "bytes": 94496559
+        },
+        "edges_table": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/edges.csv",
+          "sha256": "e74e74b86f5183dc8946e6763d318d7020e6d8b5cd5a694e33a4122fac7cf9f8",
+          "bytes": 37035713
+        },
+        "source_osm": {
+          "path": "outputs/seven_case_osm_20261120/public_packages/yangpu_osm.json",
+          "sha256": "eb0f2f77406211818a5491903e1de5ad6a693f318e42113ea82adebdcbd99630",
+          "bytes": 14995391
+        },
+        "reference_map": {
+          "path": "outputs/emergency_od_integration_20261121/source_audit/reference_maps/yangpu_major_roads.geojson",
+          "sha256": "8c920fd994c827c66e6823f359f7bb8990eeacce69bbead3d04a9329ebeb946a",
+          "bytes": 2189276
+        }
+      },
+      "counts": {
+        "demand": 55,
+        "hospital": 7,
+        "dd": {
+          "pairs": 3025,
+          "status_counts": {
+            "reachable": 3025
+          }
+        },
+        "dh": {
+          "pairs": 385,
+          "status_counts": {
+            "reachable": 385
+          }
+        }
+      },
+      "reference_map": {
+        "purpose": "reference_map_only_not_route_geometry",
+        "crs": "EPSG:4326",
+        "source_edges_path": "outputs/seven_case_osm_20261120/results_uniform_20261119/yangpu/edges.csv",
+        "source_edges_sha256": "e74e74b86f5183dc8946e6763d318d7020e6d8b5cd5a694e33a4122fac7cf9f8",
+        "source_snapshot": "2026-11-19T21:22:20Z",
+        "attribution": "© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright",
+        "highway_filter": [
+          "motorway",
+          "motorway_link",
+          "primary",
+          "primary_link",
+          "secondary",
+          "secondary_link",
+          "tertiary",
+          "tertiary_link",
+          "trunk",
+          "trunk_link"
+        ],
+        "coordinate_decimals": 5,
+        "direction": "Direction duplicates removed for background display; consult original directed edges for routing.",
+        "limitations": "Minor roads intentionally omitted. Precision reduced for reference display only. No routes or access paths are synthesized.",
+        "input_directed_rows": 155721,
+        "retained_unique_source_segments": 41521,
+        "feature_count": 8826,
+        "vertex_count": 50340
+      },
+      "traffic_state": "固定速度道路基准；未叠加实测交通、拥堵或震后损伤",
+      "access_assumption": "道路接入点之间时间；不计几何接入偏距；接入不代表合法或物理可行入口"
+    },
+    "chaoyang": {
+      "slug": "chaoyang",
+      "case_name": "北京朝阳",
+      "crs": "EPSG:4326",
+      "source_snapshot": "2026-11-19T21:22:20Z",
+      "source_label": "北京朝阳 / OSM 2026-11-19T21:22:20Z",
+      "point_fingerprint": "5be7e1c9d51dd093a4e58b5f4aa7c59029d67c9aca4830302075655fec681bda",
+      "points": {
+        "demand": [
+          {
+            "id": "D1",
+            "original_id": "1",
+            "uid": "demand:D1",
+            "lon": 116.450102,
+            "lat": 39.907202
+          },
+          {
+            "id": "D2",
+            "original_id": "2",
+            "uid": "demand:D2",
+            "lon": 116.436162,
+            "lat": 39.919412
+          },
+          {
+            "id": "D3",
+            "original_id": "3",
+            "uid": "demand:D3",
+            "lon": 116.456744,
+            "lat": 39.917837
+          },
+          {
+            "id": "D4",
+            "original_id": "4",
+            "uid": "demand:D4",
+            "lon": 116.447187,
+            "lat": 39.935024
+          },
+          {
+            "id": "D5",
+            "original_id": "5",
+            "uid": "demand:D5",
+            "lon": 116.444049,
+            "lat": 39.953877
+          },
+          {
+            "id": "D6",
+            "original_id": "6",
+            "uid": "demand:D6",
+            "lon": 116.432425,
+            "lat": 39.960676
+          },
+          {
+            "id": "D7",
+            "original_id": "7",
+            "uid": "demand:D7",
+            "lon": 116.416857,
+            "lat": 39.96569
+          },
+          {
+            "id": "D8",
+            "original_id": "8",
+            "uid": "demand:D8",
+            "lon": 116.391898,
+            "lat": 39.967712
+          },
+          {
+            "id": "D9",
+            "original_id": "9",
+            "uid": "demand:D9",
+            "lon": 116.389923,
+            "lat": 39.983672
+          },
+          {
+            "id": "D10",
+            "original_id": "10",
+            "uid": "demand:D10",
+            "lon": 116.413881,
+            "lat": 39.980702
+          },
+          {
+            "id": "D11",
+            "original_id": "11",
+            "uid": "demand:D11",
+            "lon": 116.488602,
+            "lat": 39.974452
+          },
+          {
+            "id": "D12",
+            "original_id": "12",
+            "uid": "demand:D12",
+            "lon": 116.46845,
+            "lat": 39.944573
+          },
+          {
+            "id": "D13",
+            "original_id": "13",
+            "uid": "demand:D13",
+            "lon": 116.4619,
+            "lat": 39.926464
+          },
+          {
+            "id": "D14",
+            "original_id": "14",
+            "uid": "demand:D14",
+            "lon": 116.485048,
+            "lat": 39.924966
+          },
+          {
+            "id": "D15",
+            "original_id": "15",
+            "uid": "demand:D15",
+            "lon": 116.490238,
+            "lat": 39.915106
+          },
+          {
+            "id": "D16",
+            "original_id": "16",
+            "uid": "demand:D16",
+            "lon": 116.459019,
+            "lat": 39.89511
+          },
+          {
+            "id": "D17",
+            "original_id": "17",
+            "uid": "demand:D17",
+            "lon": 116.463767,
+            "lat": 39.88528
+          },
+          {
+            "id": "D18",
+            "original_id": "18",
+            "uid": "demand:D18",
+            "lon": 116.454936,
+            "lat": 39.87455
+          },
+          {
+            "id": "D19",
+            "original_id": "19",
+            "uid": "demand:D19",
+            "lon": 116.516504,
+            "lat": 39.857445
+          },
+          {
+            "id": "D20",
+            "original_id": "20",
+            "uid": "demand:D20",
+            "lon": 116.486489,
+            "lat": 39.881405
+          },
+          {
+            "id": "D21",
+            "original_id": "21",
+            "uid": "demand:D21",
+            "lon": 116.52449,
+            "lat": 39.904643
+          },
+          {
+            "id": "D22",
+            "original_id": "22",
+            "uid": "demand:D22",
+            "lon": 116.498515,
+            "lat": 39.974005
+          },
+          {
+            "id": "D23",
+            "original_id": "23",
+            "uid": "demand:D23",
+            "lon": 116.442061,
+            "lat": 39.973445
+          },
+          {
+            "id": "D24",
+            "original_id": "24",
+            "uid": "demand:D24",
+            "lon": 116.418325,
+            "lat": 40.001457
+          },
+          {
+            "id": "D25",
+            "original_id": "25",
+            "uid": "demand:D25",
+            "lon": 116.460798,
+            "lat": 39.987235
+          },
+          {
+            "id": "D26",
+            "original_id": "26",
+            "uid": "demand:D26",
+            "lon": 116.456739,
+            "lat": 39.827947
+          },
+          {
+            "id": "D27",
+            "original_id": "27",
+            "uid": "demand:D27",
+            "lon": 116.490181,
+            "lat": 39.843858
+          },
+          {
+            "id": "D28",
+            "original_id": "28",
+            "uid": "demand:D28",
+            "lon": 116.533734,
+            "lat": 39.935205
+          },
+          {
+            "id": "D29",
+            "original_id": "29",
+            "uid": "demand:D29",
+            "lon": 116.496805,
+            "lat": 39.945289
+          },
+          {
+            "id": "D30",
+            "original_id": "30",
+            "uid": "demand:D30",
+            "lon": 116.383571,
+            "lat": 40.016075
+          },
+          {
+            "id": "D31",
+            "original_id": "31",
+            "uid": "demand:D31",
+            "lon": 116.435989,
+            "lat": 40.031404
+          },
+          {
+            "id": "D32",
+            "original_id": "32",
+            "uid": "demand:D32",
+            "lon": 116.594729,
+            "lat": 39.92823
+          },
+          {
+            "id": "D33",
+            "original_id": "33",
+            "uid": "demand:D33",
+            "lon": 116.559841,
+            "lat": 39.909129
+          },
+          {
+            "id": "D34",
+            "original_id": "34",
+            "uid": "demand:D34",
+            "lon": 116.593895,
+            "lat": 39.904561
+          },
+          {
+            "id": "D35",
+            "original_id": "35",
+            "uid": "demand:D35",
+            "lon": 116.593351,
+            "lat": 39.982878
+          },
+          {
+            "id": "D36",
+            "original_id": "36",
+            "uid": "demand:D36",
+            "lon": 116.506435,
+            "lat": 40.051521
+          },
+          {
+            "id": "D37",
+            "original_id": "37",
+            "uid": "demand:D37",
+            "lon": 116.496909,
+            "lat": 40.021647
+          },
+          {
+            "id": "D38",
+            "original_id": "38",
+            "uid": "demand:D38",
+            "lon": 116.550947,
+            "lat": 39.963999
+          },
+          {
+            "id": "D39",
+            "original_id": "39",
+            "uid": "demand:D39",
+            "lon": 116.591155,
+            "lat": 39.859796
+          },
+          {
+            "id": "D40",
+            "original_id": "40",
+            "uid": "demand:D40",
+            "lon": 116.558662,
+            "lat": 39.862903
+          },
+          {
+            "id": "D41",
+            "original_id": "41",
+            "uid": "demand:D41",
+            "lon": 116.523993,
+            "lat": 39.873192
+          },
+          {
+            "id": "D42",
+            "original_id": "42",
+            "uid": "demand:D42",
+            "lon": 116.46454,
+            "lat": 40.00695
+          },
+          {
+            "id": "D43",
+            "original_id": "43",
+            "uid": "demand:D43",
+            "lon": 116.587183,
+            "lat": 40.070951
+          }
+        ],
+        "hospital": [
+          {
+            "id": "H1",
+            "original_id": "H1",
+            "uid": "hospital:H1",
+            "lon": 116.447273,
+            "lat": 39.924498
+          },
+          {
+            "id": "H2",
+            "original_id": "H2",
+            "uid": "hospital:H2",
+            "lon": 116.397422,
+            "lat": 39.972135
+          },
+          {
+            "id": "H3",
+            "original_id": "H3",
+            "uid": "hospital:H3",
+            "lon": 116.420689,
+            "lat": 39.972698
+          },
+          {
+            "id": "H4",
+            "original_id": "H4",
+            "uid": "hospital:H4",
+            "lon": 116.590704,
+            "lat": 40.049588
+          },
+          {
+            "id": "H5",
+            "original_id": "H5",
+            "uid": "hospital:H5",
+            "lon": 116.4304,
+            "lat": 39.958668
+          },
+          {
+            "id": "H6",
+            "original_id": "H6",
+            "uid": "hospital:H6",
+            "lon": 116.523576,
+            "lat": 39.914868
+          },
+          {
+            "id": "H7",
+            "original_id": "H7",
+            "uid": "hospital:H7",
+            "lon": 116.412736,
+            "lat": 40.027416
+          },
+          {
+            "id": "H8",
+            "original_id": "H8",
+            "uid": "hospital:H8",
+            "lon": 116.48904,
+            "lat": 39.964629
+          },
+          {
+            "id": "H9",
+            "original_id": "H9",
+            "uid": "hospital:H9",
+            "lon": 116.453165,
+            "lat": 39.8856
+          },
+          {
+            "id": "H10",
+            "original_id": "H10",
+            "uid": "hospital:H10",
+            "lon": 116.600952,
+            "lat": 39.891136
+          }
+        ]
+      },
+      "id_mappings": {
+        "demand_original_to_source": {
+          "1": "D1",
+          "2": "D2",
+          "3": "D3",
+          "4": "D4",
+          "5": "D5",
+          "6": "D6",
+          "7": "D7",
+          "8": "D8",
+          "9": "D9",
+          "10": "D10",
+          "11": "D11",
+          "12": "D12",
+          "13": "D13",
+          "14": "D14",
+          "15": "D15",
+          "16": "D16",
+          "17": "D17",
+          "18": "D18",
+          "19": "D19",
+          "20": "D20",
+          "21": "D21",
+          "22": "D22",
+          "23": "D23",
+          "24": "D24",
+          "25": "D25",
+          "26": "D26",
+          "27": "D27",
+          "28": "D28",
+          "29": "D29",
+          "30": "D30",
+          "31": "D31",
+          "32": "D32",
+          "33": "D33",
+          "34": "D34",
+          "35": "D35",
+          "36": "D36",
+          "37": "D37",
+          "38": "D38",
+          "39": "D39",
+          "40": "D40",
+          "41": "D41",
+          "42": "D42",
+          "43": "D43"
+        },
+        "demand_source_to_original": {
+          "D1": "1",
+          "D2": "2",
+          "D3": "3",
+          "D4": "4",
+          "D5": "5",
+          "D6": "6",
+          "D7": "7",
+          "D8": "8",
+          "D9": "9",
+          "D10": "10",
+          "D11": "11",
+          "D12": "12",
+          "D13": "13",
+          "D14": "14",
+          "D15": "15",
+          "D16": "16",
+          "D17": "17",
+          "D18": "18",
+          "D19": "19",
+          "D20": "20",
+          "D21": "21",
+          "D22": "22",
+          "D23": "23",
+          "D24": "24",
+          "D25": "25",
+          "D26": "26",
+          "D27": "27",
+          "D28": "28",
+          "D29": "29",
+          "D30": "30",
+          "D31": "31",
+          "D32": "32",
+          "D33": "33",
+          "D34": "34",
+          "D35": "35",
+          "D36": "36",
+          "D37": "37",
+          "D38": "38",
+          "D39": "39",
+          "D40": "40",
+          "D41": "41",
+          "D42": "42",
+          "D43": "43"
+        },
+        "hospital_original_to_source": {
+          "H1": "H1",
+          "H2": "H2",
+          "H3": "H3",
+          "H4": "H4",
+          "H5": "H5",
+          "H6": "H6",
+          "H7": "H7",
+          "H8": "H8",
+          "H9": "H9",
+          "H10": "H10"
+        },
+        "hospital_source_to_original": {
+          "H1": "H1",
+          "H2": "H2",
+          "H3": "H3",
+          "H4": "H4",
+          "H5": "H5",
+          "H6": "H6",
+          "H7": "H7",
+          "H8": "H8",
+          "H9": "H9",
+          "H10": "H10"
+        }
+      },
+      "files": {
+        "axes": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/matrix_axes.json",
+          "sha256": "8538f340940596978a133eebffe60b1c2fd3990a0289ac990a24e5abf70b85a4",
+          "bytes": 6238
+        },
+        "original_points": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/original_points.csv",
+          "sha256": "c29c1b2a8f796211060a9cb2db55e4c7684161568d21a2822871c5b83359a808",
+          "bytes": 11737
+        },
+        "dd_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/demand_to_demand__fastest_baseline_time_min.csv",
+          "sha256": "474de156f681bb33a6e950c3239295468415d1ba2f064ea2d39bc0731fccb3ab",
+          "bytes": 29596
+        },
+        "dd_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/demand_to_demand__status.csv",
+          "sha256": "990d9ea269c861ae9978f671434b1751a2f5d8b72c81e249a0992770fe51d6c7",
+          "bytes": 19365
+        },
+        "dd_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/demand_to_demand__accessibility.csv",
+          "sha256": "214987150bdf4cf6cdd852e7a883fc9b705a9d863ea1d681ab759797a397e4f9",
+          "bytes": 4081
+        },
+        "dh_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/demand_to_hospital__fastest_baseline_time_min.csv",
+          "sha256": "103bc9c0b2fefaba6872f0636cce0ba5d91a40e028c520ffbeb40ffd694e5cc4",
+          "bytes": 7688
+        },
+        "dh_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/demand_to_hospital__status.csv",
+          "sha256": "fc376245df1d85c53c7e6791db5e277bc7e23fc720f7aee1b4db566f60748888",
+          "bytes": 4611
+        },
+        "dh_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/demand_to_hospital__accessibility.csv",
+          "sha256": "363f9c49387ab64cf7a021b3fab6c1e2c33289f67db6ffe3d7e4c11198d21453",
+          "bytes": 1111
+        },
+        "summary": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/summary.json",
+          "sha256": "34f85cc21b381bf74bfe00df4d7e2df5184460333b91e1879733c427880f9838",
+          "bytes": 11542
+        },
+        "access": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/access.csv",
+          "sha256": "eef8925b3b811fa6e72c3e4039805022c80ed86e7485af5b076efef92bc47270",
+          "bytes": 21489
+        },
+        "edges_geojson": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/edges.geojson",
+          "sha256": "3fe315e3ed7e85bab80187bbb9e11027dbfe263333c8124f2b9f15704f607646",
+          "bytes": 186070024
+        },
+        "edges_table": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/edges.csv",
+          "sha256": "94f95ed02f5ef2be375c5f8bd84438b150156df5fb6a50f07fadb36c2b0205bb",
+          "bytes": 73067667
+        },
+        "source_osm": {
+          "path": "outputs/seven_case_osm_20261120/public_packages/chaoyang_osm.json",
+          "sha256": "362b8e23081cf6eca23f255f18ea9dc0d9d0dc6f7c95d88aa1ad1369eec749e2",
+          "bytes": 32417769
+        },
+        "reference_map": {
+          "path": "outputs/emergency_od_integration_20261121/source_audit/reference_maps/chaoyang_major_roads.geojson",
+          "sha256": "fd7aba9b7e75a289452b3524a6ae23fddf6ac477f649c893f851806fb472947f",
+          "bytes": 4747232
+        }
+      },
+      "counts": {
+        "demand": 43,
+        "hospital": 10,
+        "dd": {
+          "pairs": 1849,
+          "status_counts": {
+            "reachable": 1603,
+            "unreachable": 246
+          }
+        },
+        "dh": {
+          "pairs": 430,
+          "status_counts": {
+            "reachable": 400,
+            "unreachable": 30
+          }
+        }
+      },
+      "reference_map": {
+        "purpose": "reference_map_only_not_route_geometry",
+        "crs": "EPSG:4326",
+        "source_edges_path": "outputs/seven_case_osm_20261120/results_uniform_20261119/chaoyang/edges.csv",
+        "source_edges_sha256": "94f95ed02f5ef2be375c5f8bd84438b150156df5fb6a50f07fadb36c2b0205bb",
+        "source_snapshot": "2026-11-19T21:22:20Z",
+        "attribution": "© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright",
+        "highway_filter": [
+          "motorway",
+          "motorway_link",
+          "primary",
+          "primary_link",
+          "secondary",
+          "secondary_link",
+          "tertiary",
+          "tertiary_link",
+          "trunk",
+          "trunk_link"
+        ],
+        "coordinate_decimals": 5,
+        "direction": "Direction duplicates removed for background display; consult original directed edges for routing.",
+        "limitations": "Minor roads intentionally omitted. Precision reduced for reference display only. No routes or access paths are synthesized.",
+        "input_directed_rows": 306240,
+        "retained_unique_source_segments": 94655,
+        "feature_count": 18443,
+        "vertex_count": 113016
+      },
+      "traffic_state": "固定速度道路基准；未叠加实测交通、拥堵或震后损伤",
+      "access_assumption": "道路接入点之间时间；不计几何接入偏距；接入不代表合法或物理可行入口"
+    },
+    "changping": {
+      "slug": "changping",
+      "case_name": "北京昌平",
+      "crs": "EPSG:4326",
+      "source_snapshot": "2026-11-19T21:22:20Z",
+      "source_label": "北京昌平 / OSM 2026-11-19T21:22:20Z",
+      "point_fingerprint": "9f99d9531c45bcc8ac4017ee3809e1783357e7166be1c70993287a9adb80ebd8",
+      "points": {
+        "demand": [
+          {
+            "id": "D1",
+            "original_id": "1",
+            "uid": "demand:D1",
+            "lon": 115.97388782651845,
+            "lat": 40.16723920539721
+          },
+          {
+            "id": "D2",
+            "original_id": "2",
+            "uid": "demand:D2",
+            "lon": 116.07258595786912,
+            "lat": 40.263588534891944
+          },
+          {
+            "id": "D3",
+            "original_id": "3",
+            "uid": "demand:D3",
+            "lon": 116.28240929830415,
+            "lat": 40.13374988268008
+          },
+          {
+            "id": "D4",
+            "original_id": "4",
+            "uid": "demand:D4",
+            "lon": 116.4148604505136,
+            "lat": 40.16342689709227
+          },
+          {
+            "id": "D5",
+            "original_id": "5",
+            "uid": "demand:D5",
+            "lon": 116.3350958370045,
+            "lat": 40.242995581142104
+          },
+          {
+            "id": "D6",
+            "original_id": "6",
+            "uid": "demand:D6",
+            "lon": 116.28547313961748,
+            "lat": 40.21405347742743
+          },
+          {
+            "id": "D7",
+            "original_id": "7",
+            "uid": "demand:D7",
+            "lon": 116.17675318185206,
+            "lat": 40.182173904956585
+          },
+          {
+            "id": "D8",
+            "original_id": "8",
+            "uid": "demand:D8",
+            "lon": 116.2366421779399,
+            "lat": 40.223731011298646
+          },
+          {
+            "id": "D9",
+            "original_id": "9",
+            "uid": "demand:D9",
+            "lon": 116.12339758877215,
+            "lat": 40.14175071911162
+          },
+          {
+            "id": "D10",
+            "original_id": "10",
+            "uid": "demand:D10",
+            "lon": 116.32475533562732,
+            "lat": 40.160081889515766
+          },
+          {
+            "id": "D11",
+            "original_id": "11",
+            "uid": "demand:D11",
+            "lon": 116.20760618699481,
+            "lat": 40.21548154181942
+          },
+          {
+            "id": "D12",
+            "original_id": "12",
+            "uid": "demand:D12",
+            "lon": 116.21419549198552,
+            "lat": 40.308019106094605
+          },
+          {
+            "id": "D13",
+            "original_id": "13",
+            "uid": "demand:D13",
+            "lon": 116.35177286385274,
+            "lat": 40.3204477910733
+          },
+          {
+            "id": "D14",
+            "original_id": "14",
+            "uid": "demand:D14",
+            "lon": 116.42972905169547,
+            "lat": 40.232282989921835
+          },
+          {
+            "id": "D15",
+            "original_id": "15",
+            "uid": "demand:D15",
+            "lon": 116.28614633019798,
+            "lat": 40.097376059988164
+          },
+          {
+            "id": "D16",
+            "original_id": "16",
+            "uid": "demand:D16",
+            "lon": 116.31438154228749,
+            "lat": 40.068448871895384
+          },
+          {
+            "id": "D17",
+            "original_id": "17",
+            "uid": "demand:D17",
+            "lon": 116.33031369088317,
+            "lat": 40.07793491017597
+          },
+          {
+            "id": "D18",
+            "original_id": "18",
+            "uid": "demand:D18",
+            "lon": 116.42186172319087,
+            "lat": 40.108441411273986
+          },
+          {
+            "id": "D19",
+            "original_id": "19",
+            "uid": "demand:D19",
+            "lon": 116.41795692205845,
+            "lat": 40.07247157918816
+          },
+          {
+            "id": "D20",
+            "original_id": "20",
+            "uid": "demand:D20",
+            "lon": 116.40949051101782,
+            "lat": 40.056370422242885
+          },
+          {
+            "id": "D21",
+            "original_id": "21",
+            "uid": "demand:D21",
+            "lon": 116.37741342443626,
+            "lat": 40.07355437427795
+          },
+          {
+            "id": "D22",
+            "original_id": "22",
+            "uid": "demand:D22",
+            "lon": 116.35929548018116,
+            "lat": 40.0801248255287
+          }
+        ],
+        "hospital": [
+          {
+            "id": "H1",
+            "original_id": "H1",
+            "uid": "hospital:H1",
+            "lon": 116.315082,
+            "lat": 40.085381
+          },
+          {
+            "id": "H2",
+            "original_id": "H2",
+            "uid": "hospital:H2",
+            "lon": 116.25,
+            "lat": 40.21
+          },
+          {
+            "id": "H3",
+            "original_id": "H3",
+            "uid": "hospital:H3",
+            "lon": 116.385977545182,
+            "lat": 40.1842455471505
+          },
+          {
+            "id": "H4",
+            "original_id": "H4",
+            "uid": "hospital:H4",
+            "lon": 116.262614,
+            "lat": 40.102121
+          },
+          {
+            "id": "H5",
+            "original_id": "H5",
+            "uid": "hospital:H5",
+            "lon": 116.226345986556,
+            "lat": 40.2254296489146
+          },
+          {
+            "id": "H6",
+            "original_id": "H6",
+            "uid": "hospital:H6",
+            "lon": 116.408536088137,
+            "lat": 40.0715009344465
+          }
+        ]
+      },
+      "id_mappings": {
+        "demand_original_to_source": {
+          "1": "D1",
+          "2": "D2",
+          "3": "D3",
+          "4": "D4",
+          "5": "D5",
+          "6": "D6",
+          "7": "D7",
+          "8": "D8",
+          "9": "D9",
+          "10": "D10",
+          "11": "D11",
+          "12": "D12",
+          "13": "D13",
+          "14": "D14",
+          "15": "D15",
+          "16": "D16",
+          "17": "D17",
+          "18": "D18",
+          "19": "D19",
+          "20": "D20",
+          "21": "D21",
+          "22": "D22"
+        },
+        "demand_source_to_original": {
+          "D1": "1",
+          "D2": "2",
+          "D3": "3",
+          "D4": "4",
+          "D5": "5",
+          "D6": "6",
+          "D7": "7",
+          "D8": "8",
+          "D9": "9",
+          "D10": "10",
+          "D11": "11",
+          "D12": "12",
+          "D13": "13",
+          "D14": "14",
+          "D15": "15",
+          "D16": "16",
+          "D17": "17",
+          "D18": "18",
+          "D19": "19",
+          "D20": "20",
+          "D21": "21",
+          "D22": "22"
+        },
+        "hospital_original_to_source": {
+          "H1": "H1",
+          "H2": "H2",
+          "H3": "H3",
+          "H4": "H4",
+          "H5": "H5",
+          "H6": "H6"
+        },
+        "hospital_source_to_original": {
+          "H1": "H1",
+          "H2": "H2",
+          "H3": "H3",
+          "H4": "H4",
+          "H5": "H5",
+          "H6": "H6"
+        }
+      },
+      "files": {
+        "axes": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/matrix_axes.json",
+          "sha256": "b606fc16e5fca09648d2feb2ea40e9addb51cbebb52bff68a07a72840c5b8de5",
+          "bytes": 3513
+        },
+        "original_points": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/original_points.csv",
+          "sha256": "8dd51c0d0d5fec6a55eb5784419156aeedff2ca37509c82c96337f66cb58441d",
+          "bytes": 6633
+        },
+        "dd_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/demand_to_demand__fastest_baseline_time_min.csv",
+          "sha256": "58f5b8b74011e3cd1cd9c9a7e45eeb5cf27d95f2b57a4081f1634b3e072da0ac",
+          "bytes": 8039
+        },
+        "dd_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/demand_to_demand__status.csv",
+          "sha256": "d7e7d35ccd764ef9bf6e6e47cce15602aff42ab0e4828e87d7b8f9d079bb5e3d",
+          "bytes": 5438
+        },
+        "dd_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/demand_to_demand__accessibility.csv",
+          "sha256": "a0240ef0b82863a0853c45a8cf275e31a82dbcc70be829c6615ce646640d3d54",
+          "bytes": 1119
+        },
+        "dh_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/demand_to_hospital__fastest_baseline_time_min.csv",
+          "sha256": "66ca7a2bbf616bbf8ebf2321765389ad0b7ebf21fc4c212797b88765369babaa",
+          "bytes": 2476
+        },
+        "dh_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/demand_to_hospital__status.csv",
+          "sha256": "fd736f08642ac028970ebd6478de30acafc943e14051bb712a28e75fe3416c11",
+          "bytes": 1495
+        },
+        "dh_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/demand_to_hospital__accessibility.csv",
+          "sha256": "e5723eba14202518b225761b13f5ddd8f563d68759d8ae30505efefae9e630eb",
+          "bytes": 391
+        },
+        "summary": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/summary.json",
+          "sha256": "a33caffa8401b253b07c2801bee1da227036274563a0a7b4d04e9e2d823950eb",
+          "bytes": 11399
+        },
+        "access": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/access.csv",
+          "sha256": "64b76a972fe7b1df3b216eece08b513d7ec3aa6e1a4485d52c5ee6de7685e6e9",
+          "bytes": 11888
+        },
+        "edges_geojson": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/edges.geojson",
+          "sha256": "933de702fcdc0725ab5b84dd83ee1f514f4662be7ae1072fa053274a127a60a0",
+          "bytes": 229524028
+        },
+        "edges_table": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/edges.csv",
+          "sha256": "cda145ae3ecf8f4ffc12ce444529c576c6aae265d73cbd0fc438cd2aecf3b8c4",
+          "bytes": 90275439
+        },
+        "source_osm": {
+          "path": "outputs/seven_case_osm_20261120/public_packages/changping_osm.json",
+          "sha256": "b02385ed58d749536be83d00e6e1799698bc9523c3867a7cd57846669df79ab2",
+          "bytes": 39774505
+        },
+        "reference_map": {
+          "path": "outputs/emergency_od_integration_20261121/source_audit/reference_maps/changping_major_roads.geojson",
+          "sha256": "32077f6eebbbe923afda22dec0b368d3906809d4988c0e2b38bfbfd9bf7a5302",
+          "bytes": 2729037
+        }
+      },
+      "counts": {
+        "demand": 22,
+        "hospital": 6,
+        "dd": {
+          "pairs": 484,
+          "status_counts": {
+            "unsnapped_both": 1,
+            "unsnapped_origin": 21,
+            "unsnapped_destination": 21,
+            "reachable": 441
+          }
+        },
+        "dh": {
+          "pairs": 132,
+          "status_counts": {
+            "unsnapped_origin": 6,
+            "reachable": 126
+          }
+        }
+      },
+      "reference_map": {
+        "purpose": "reference_map_only_not_route_geometry",
+        "crs": "EPSG:4326",
+        "source_edges_path": "outputs/seven_case_osm_20261120/results_uniform_20261119/changping/edges.csv",
+        "source_edges_sha256": "cda145ae3ecf8f4ffc12ce444529c576c6aae265d73cbd0fc438cd2aecf3b8c4",
+        "source_snapshot": "2026-11-19T21:22:20Z",
+        "attribution": "© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright",
+        "highway_filter": [
+          "motorway",
+          "motorway_link",
+          "primary",
+          "primary_link",
+          "secondary",
+          "secondary_link",
+          "tertiary",
+          "tertiary_link",
+          "trunk",
+          "trunk_link"
+        ],
+        "coordinate_decimals": 5,
+        "direction": "Direction duplicates removed for background display; consult original directed edges for routing.",
+        "limitations": "Minor roads intentionally omitted. Precision reduced for reference display only. No routes or access paths are synthesized.",
+        "input_directed_rows": 377368,
+        "retained_unique_source_segments": 71629,
+        "feature_count": 8220,
+        "vertex_count": 79823
+      },
+      "traffic_state": "固定速度道路基准；未叠加实测交通、拥堵或震后损伤",
+      "access_assumption": "道路接入点之间时间；不计几何接入偏距；接入不代表合法或物理可行入口"
+    },
+    "shenzhen": {
+      "slug": "shenzhen",
+      "case_name": "深圳福田",
+      "crs": "EPSG:4326",
+      "source_snapshot": "2026-11-19T21:22:20Z",
+      "source_label": "深圳福田 / OSM 2026-11-19T21:22:20Z",
+      "point_fingerprint": "73483398e041b023965ba04a31262ce5034f169ee4137ab5d52907683fb4b9f6",
+      "points": {
+        "demand": [
+          {
+            "id": "D1",
+            "original_id": "1",
+            "uid": "demand:D1",
+            "lon": 114.0451316,
+            "lat": 22.5617212
+          },
+          {
+            "id": "D2",
+            "original_id": "2",
+            "uid": "demand:D2",
+            "lon": 114.0809158,
+            "lat": 22.5620447
+          },
+          {
+            "id": "D3",
+            "original_id": "3",
+            "uid": "demand:D3",
+            "lon": 114.075044,
+            "lat": 22.5413796
+          },
+          {
+            "id": "D4",
+            "original_id": "4",
+            "uid": "demand:D4",
+            "lon": 114.0019882,
+            "lat": 22.5301666
+          },
+          {
+            "id": "D5",
+            "original_id": "5",
+            "uid": "demand:D5",
+            "lon": 114.0798478,
+            "lat": 22.5396848
+          },
+          {
+            "id": "D6",
+            "original_id": "6",
+            "uid": "demand:D6",
+            "lon": 114.0390024,
+            "lat": 22.5597351
+          },
+          {
+            "id": "D7",
+            "original_id": "7",
+            "uid": "demand:D7",
+            "lon": 114.0460611,
+            "lat": 22.520422
+          },
+          {
+            "id": "D8",
+            "original_id": "8",
+            "uid": "demand:D8",
+            "lon": 114.0521148,
+            "lat": 22.5538962
+          },
+          {
+            "id": "D9",
+            "original_id": "9",
+            "uid": "demand:D9",
+            "lon": 114.0142718,
+            "lat": 22.5492377
+          }
+        ],
+        "hospital": [
+          {
+            "id": "H1",
+            "original_id": "H1",
+            "uid": "hospital:H1",
+            "lon": 114.0441183,
+            "lat": 22.5592117
+          },
+          {
+            "id": "H2",
+            "original_id": "H2",
+            "uid": "hospital:H2",
+            "lon": 114.0805485,
+            "lat": 22.5598948
+          },
+          {
+            "id": "H3",
+            "original_id": "H3",
+            "uid": "hospital:H3",
+            "lon": 114.0743882,
+            "lat": 22.5413585
+          },
+          {
+            "id": "H4",
+            "original_id": "H4",
+            "uid": "hospital:H4",
+            "lon": 113.9910742,
+            "lat": 22.5284113
+          },
+          {
+            "id": "H5",
+            "original_id": "H5",
+            "uid": "hospital:H5",
+            "lon": 114.0804562,
+            "lat": 22.5397135
+          },
+          {
+            "id": "H6",
+            "original_id": "H6",
+            "uid": "hospital:H6",
+            "lon": 114.0372738,
+            "lat": 22.5618854
+          },
+          {
+            "id": "H7",
+            "original_id": "H7",
+            "uid": "hospital:H7",
+            "lon": 114.0436902,
+            "lat": 22.5212341
+          },
+          {
+            "id": "H8",
+            "original_id": "H8",
+            "uid": "hospital:H8",
+            "lon": 114.0493446,
+            "lat": 22.5501453
+          },
+          {
+            "id": "H9",
+            "original_id": "H9",
+            "uid": "hospital:H9",
+            "lon": 114.0094228,
+            "lat": 22.548743
+          }
+        ]
+      },
+      "id_mappings": {
+        "demand_original_to_source": {
+          "1": "D1",
+          "2": "D2",
+          "3": "D3",
+          "4": "D4",
+          "5": "D5",
+          "6": "D6",
+          "7": "D7",
+          "8": "D8",
+          "9": "D9"
+        },
+        "demand_source_to_original": {
+          "D1": "1",
+          "D2": "2",
+          "D3": "3",
+          "D4": "4",
+          "D5": "5",
+          "D6": "6",
+          "D7": "7",
+          "D8": "8",
+          "D9": "9"
+        },
+        "hospital_original_to_source": {
+          "H1": "H1",
+          "H2": "H2",
+          "H3": "H3",
+          "H4": "H4",
+          "H5": "H5",
+          "H6": "H6",
+          "H7": "H7",
+          "H8": "H8",
+          "H9": "H9"
+        },
+        "hospital_source_to_original": {
+          "H1": "H1",
+          "H2": "H2",
+          "H3": "H3",
+          "H4": "H4",
+          "H5": "H5",
+          "H6": "H6",
+          "H7": "H7",
+          "H8": "H8",
+          "H9": "H9"
+        }
+      },
+      "files": {
+        "axes": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/matrix_axes.json",
+          "sha256": "236dc6b82913c2c567815e086293e792234f29c42e682d1b914864b421df41cd",
+          "bytes": 2420
+        },
+        "original_points": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/original_points.csv",
+          "sha256": "d5bdcdb9000f128cd35ac373de84bed1dbc32def7dbc92e569546fe8fb82cea3",
+          "bytes": 4045
+        },
+        "dd_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/demand_to_demand__fastest_baseline_time_min.csv",
+          "sha256": "b5980ffcf32fb536b6105e9e75fc0019f96a887916cc126c08a5b5464900e428",
+          "bytes": 1398
+        },
+        "dd_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/demand_to_demand__status.csv",
+          "sha256": "bb6646441f5eb5195d401f5770449121c54237efc4ad6110f16363c2ef70c7cc",
+          "bytes": 887
+        },
+        "dd_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/demand_to_demand__accessibility.csv",
+          "sha256": "6f9bf7be21d9b88dd2b5d1bd69b80a7b6d1d26210ffa0944a2a4ac5d861aa617",
+          "bytes": 239
+        },
+        "dh_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/demand_to_hospital__fastest_baseline_time_min.csv",
+          "sha256": "1a6cea65ee549fc0568ca7fedb3920ce6d46050df535850fd25c18a0e1a0481c",
+          "bytes": 1551
+        },
+        "dh_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/demand_to_hospital__status.csv",
+          "sha256": "06c6182f1ad4aa123d2d2378160441c382f65f15f492a892ca6ce8253e0c7d8b",
+          "bytes": 887
+        },
+        "dh_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/demand_to_hospital__accessibility.csv",
+          "sha256": "e375fb18b8552a818b988b6c240b36337f122396b2633bcb71b04b2107b50337",
+          "bytes": 239
+        },
+        "summary": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/summary.json",
+          "sha256": "e09ad427a83db3da03d63896eb84c8cfad23d39b8f4fb28a8ddb893806c08be5",
+          "bytes": 11261
+        },
+        "access": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/access.csv",
+          "sha256": "b319e19057884882f48de51ebd26e5f43f35d37d599eed63d3de4f44a791c00b",
+          "bytes": 7396
+        },
+        "edges_geojson": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/edges.geojson",
+          "sha256": "95a205952df58d1261b96325f225178c8831274f59a71ae8d8a14d0527040f2a",
+          "bytes": 97695642
+        },
+        "edges_table": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/edges.csv",
+          "sha256": "665a35f116f4c16d7bb58ee19abb9f64a44255048970ac058784ba7dca6ed23b",
+          "bytes": 38312306
+        },
+        "source_osm": {
+          "path": "outputs/seven_case_osm_20261120/public_packages/shenzhen_osm.json",
+          "sha256": "96c07936412822db81b29156b50b5ab79f1e3eaf30fa06d9cf0b1d26c10e62a1",
+          "bytes": 18678937
+        },
+        "reference_map": {
+          "path": "outputs/emergency_od_integration_20261121/source_audit/reference_maps/shenzhen_major_roads.geojson",
+          "sha256": "97361ba37682d8a23913ff93fc02e0171f319387ecde31cce2aca537372668fd",
+          "bytes": 1993140
+        }
+      },
+      "counts": {
+        "demand": 9,
+        "hospital": 9,
+        "dd": {
+          "pairs": 81,
+          "status_counts": {
+            "reachable": 81
+          }
+        },
+        "dh": {
+          "pairs": 81,
+          "status_counts": {
+            "reachable": 81
+          }
+        }
+      },
+      "reference_map": {
+        "purpose": "reference_map_only_not_route_geometry",
+        "crs": "EPSG:4326",
+        "source_edges_path": "outputs/seven_case_osm_20261120/results_uniform_20261119/shenzhen/edges.csv",
+        "source_edges_sha256": "665a35f116f4c16d7bb58ee19abb9f64a44255048970ac058784ba7dca6ed23b",
+        "source_snapshot": "2026-11-19T21:22:20Z",
+        "attribution": "© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright",
+        "highway_filter": [
+          "motorway",
+          "motorway_link",
+          "primary",
+          "primary_link",
+          "secondary",
+          "secondary_link",
+          "tertiary",
+          "tertiary_link",
+          "trunk",
+          "trunk_link"
+        ],
+        "coordinate_decimals": 5,
+        "direction": "Direction duplicates removed for background display; consult original directed edges for routing.",
+        "limitations": "Minor roads intentionally omitted. Precision reduced for reference display only. No routes or access paths are synthesized.",
+        "input_directed_rows": 160931,
+        "retained_unique_source_segments": 48161,
+        "feature_count": 6576,
+        "vertex_count": 54720
+      },
+      "traffic_state": "固定速度道路基准；未叠加实测交通、拥堵或震后损伤",
+      "access_assumption": "道路接入点之间时间；不计几何接入偏距；接入不代表合法或物理可行入口"
+    },
+    "xiongan": {
+      "slug": "xiongan",
+      "case_name": "雄安容城",
+      "crs": "EPSG:4326",
+      "source_snapshot": "2026-11-19T21:22:20Z",
+      "source_label": "雄安容城 / OSM 2026-11-19T21:22:20Z",
+      "point_fingerprint": "eee6f0178bfbbe8efe8d8ccd9f70b5ba252f26ead3e50824ff0d16b433839a60",
+      "points": {
+        "demand": [
+          {
+            "id": "D1",
+            "original_id": "1",
+            "uid": "demand:D1",
+            "lon": 115.9084792,
+            "lat": 39.0686784
+          },
+          {
+            "id": "D2",
+            "original_id": "2",
+            "uid": "demand:D2",
+            "lon": 115.9272669,
+            "lat": 39.0689895
+          },
+          {
+            "id": "D3",
+            "original_id": "3",
+            "uid": "demand:D3",
+            "lon": 115.913831,
+            "lat": 39.0655149
+          },
+          {
+            "id": "D4",
+            "original_id": "4",
+            "uid": "demand:D4",
+            "lon": 115.9171142,
+            "lat": 39.0614131
+          },
+          {
+            "id": "D5",
+            "original_id": "5",
+            "uid": "demand:D5",
+            "lon": 115.9428628,
+            "lat": 39.0710242
+          },
+          {
+            "id": "D6",
+            "original_id": "6",
+            "uid": "demand:D6",
+            "lon": 115.9461812,
+            "lat": 39.0668
+          },
+          {
+            "id": "D7",
+            "original_id": "7",
+            "uid": "demand:D7",
+            "lon": 115.9463974,
+            "lat": 39.0620579
+          },
+          {
+            "id": "D8",
+            "original_id": "8",
+            "uid": "demand:D8",
+            "lon": 115.944531,
+            "lat": 39.0522209
+          },
+          {
+            "id": "D9",
+            "original_id": "9",
+            "uid": "demand:D9",
+            "lon": 115.9601272,
+            "lat": 39.0667701
+          },
+          {
+            "id": "D10",
+            "original_id": "10",
+            "uid": "demand:D10",
+            "lon": 115.9151629,
+            "lat": 39.0795884
+          },
+          {
+            "id": "D11",
+            "original_id": "11",
+            "uid": "demand:D11",
+            "lon": 115.8971691,
+            "lat": 39.0804934
+          },
+          {
+            "id": "D12",
+            "original_id": "12",
+            "uid": "demand:D12",
+            "lon": 115.928934,
+            "lat": 39.0613548
+          },
+          {
+            "id": "D13",
+            "original_id": "13",
+            "uid": "demand:D13",
+            "lon": 115.9255361,
+            "lat": 39.0837692
+          },
+          {
+            "id": "D14",
+            "original_id": "14",
+            "uid": "demand:D14",
+            "lon": 115.907578,
+            "lat": 39.0534957
+          },
+          {
+            "id": "D15",
+            "original_id": "15",
+            "uid": "demand:D15",
+            "lon": 115.903772,
+            "lat": 39.0401946
+          },
+          {
+            "id": "D16",
+            "original_id": "16",
+            "uid": "demand:D16",
+            "lon": 115.9352472,
+            "lat": 39.084602
+          },
+          {
+            "id": "D17",
+            "original_id": "17",
+            "uid": "demand:D17",
+            "lon": 115.9536028,
+            "lat": 39.0879775
+          },
+          {
+            "id": "D18",
+            "original_id": "18",
+            "uid": "demand:D18",
+            "lon": 115.9570407,
+            "lat": 39.0573154
+          },
+          {
+            "id": "D19",
+            "original_id": "19",
+            "uid": "demand:D19",
+            "lon": 115.9624495,
+            "lat": 39.0423858
+          },
+          {
+            "id": "D20",
+            "original_id": "20",
+            "uid": "demand:D20",
+            "lon": 115.9356905,
+            "lat": 39.0546398
+          },
+          {
+            "id": "D21",
+            "original_id": "21",
+            "uid": "demand:D21",
+            "lon": 115.9245939,
+            "lat": 39.0499846
+          },
+          {
+            "id": "D22",
+            "original_id": "22",
+            "uid": "demand:D22",
+            "lon": 115.9744289,
+            "lat": 39.0757412
+          },
+          {
+            "id": "D23",
+            "original_id": "23",
+            "uid": "demand:D23",
+            "lon": 115.9731415,
+            "lat": 39.0543618
+          }
+        ],
+        "hospital": [
+          {
+            "id": "H1",
+            "original_id": "H1",
+            "uid": "hospital:H1",
+            "lon": 115.9084792,
+            "lat": 39.0686784
+          },
+          {
+            "id": "H2",
+            "original_id": "H2",
+            "uid": "hospital:H2",
+            "lon": 115.9272669,
+            "lat": 39.0689895
+          },
+          {
+            "id": "H3",
+            "original_id": "H3",
+            "uid": "hospital:H3",
+            "lon": 115.913831,
+            "lat": 39.0655149
+          },
+          {
+            "id": "H4",
+            "original_id": "H4",
+            "uid": "hospital:H4",
+            "lon": 115.9171142,
+            "lat": 39.0614131
+          },
+          {
+            "id": "H5",
+            "original_id": "H5",
+            "uid": "hospital:H5",
+            "lon": 115.9428628,
+            "lat": 39.0710242
+          },
+          {
+            "id": "H6",
+            "original_id": "H6",
+            "uid": "hospital:H6",
+            "lon": 115.9461812,
+            "lat": 39.0668
+          },
+          {
+            "id": "H7",
+            "original_id": "H7",
+            "uid": "hospital:H7",
+            "lon": 115.9463974,
+            "lat": 39.0620579
+          },
+          {
+            "id": "H8",
+            "original_id": "H8",
+            "uid": "hospital:H8",
+            "lon": 115.9356905,
+            "lat": 39.0546398
+          },
+          {
+            "id": "H9",
+            "original_id": "H9",
+            "uid": "hospital:H9",
+            "lon": 115.9601272,
+            "lat": 39.0667701
+          }
+        ]
+      },
+      "id_mappings": {
+        "demand_original_to_source": {
+          "1": "D1",
+          "2": "D2",
+          "3": "D3",
+          "4": "D4",
+          "5": "D5",
+          "6": "D6",
+          "7": "D7",
+          "8": "D8",
+          "9": "D9",
+          "10": "D10",
+          "11": "D11",
+          "12": "D12",
+          "13": "D13",
+          "14": "D14",
+          "15": "D15",
+          "16": "D16",
+          "17": "D17",
+          "18": "D18",
+          "19": "D19",
+          "20": "D20",
+          "21": "D21",
+          "22": "D22",
+          "23": "D23"
+        },
+        "demand_source_to_original": {
+          "D1": "1",
+          "D2": "2",
+          "D3": "3",
+          "D4": "4",
+          "D5": "5",
+          "D6": "6",
+          "D7": "7",
+          "D8": "8",
+          "D9": "9",
+          "D10": "10",
+          "D11": "11",
+          "D12": "12",
+          "D13": "13",
+          "D14": "14",
+          "D15": "15",
+          "D16": "16",
+          "D17": "17",
+          "D18": "18",
+          "D19": "19",
+          "D20": "20",
+          "D21": "21",
+          "D22": "22",
+          "D23": "23"
+        },
+        "hospital_original_to_source": {
+          "H1": "H1",
+          "H2": "H2",
+          "H3": "H3",
+          "H4": "H4",
+          "H5": "H5",
+          "H6": "H6",
+          "H7": "H7",
+          "H8": "H8",
+          "H9": "H9"
+        },
+        "hospital_source_to_original": {
+          "H1": "H1",
+          "H2": "H2",
+          "H3": "H3",
+          "H4": "H4",
+          "H5": "H5",
+          "H6": "H6",
+          "H7": "H7",
+          "H8": "H8",
+          "H9": "H9"
+        }
+      },
+      "files": {
+        "axes": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/matrix_axes.json",
+          "sha256": "01f49458417a810db7c84f7f4afeff9cfe277882507731e5e9cc127020707861",
+          "bytes": 3946
+        },
+        "original_points": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/original_points.csv",
+          "sha256": "6998ac2e12ebede31cf0b0903772702feb9bf181a04a2cd148d25f5912603899",
+          "bytes": 7125
+        },
+        "dd_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/demand_to_demand__fastest_baseline_time_min.csv",
+          "sha256": "85af74c992274d2aa2e400ed376182b855848eef394c6998bfa803f2bc3f47f4",
+          "bytes": 9490
+        },
+        "dd_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/demand_to_demand__status.csv",
+          "sha256": "e4eedc4018f56362420324d9c034b313644ee575231520b93070bb1cc1b5115f",
+          "bytes": 5493
+        },
+        "dd_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/demand_to_demand__accessibility.csv",
+          "sha256": "015ac1d57efa0937e5b66415c79a89b6ee43c196900f53fc4c95b9616a70f656",
+          "bytes": 1261
+        },
+        "dh_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/demand_to_hospital__fastest_baseline_time_min.csv",
+          "sha256": "dad347ccc6d8efe35b2c0f8b923889b5ae15f32a1a35dcda348d021e04f24010",
+          "bytes": 3780
+        },
+        "dh_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/demand_to_hospital__status.csv",
+          "sha256": "7a308ccc18d7ab3a5fc621ee1e81688ec0dcc864d2b5df221ddb71a859c67679",
+          "bytes": 2217
+        },
+        "dh_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/demand_to_hospital__accessibility.csv",
+          "sha256": "2fcae5968be6e67ea43409595366356b060db4fcae9a10f121f9e93a7f51e9b2",
+          "bytes": 561
+        },
+        "summary": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/summary.json",
+          "sha256": "37b33b291e203f602f3fb6ec2b0fa33a8a2624deb999243a32f5e9f1ce153cb8",
+          "bytes": 10232
+        },
+        "access": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/access.csv",
+          "sha256": "ad65b5652ad7611e44096d7b88f6927fa76c2af462ddce5a4ad3874e58239299",
+          "bytes": 13262
+        },
+        "edges_geojson": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/edges.geojson",
+          "sha256": "9b116e1abf23b218b4d5c5524d1b1d8092691246bfe1fcb6e31a731242343409",
+          "bytes": 11117720
+        },
+        "edges_table": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/edges.csv",
+          "sha256": "ec7b649448e04901915d37702b9741772da3a33090cabfd7d944a7c1ce6f555f",
+          "bytes": 4384780
+        },
+        "source_osm": {
+          "path": "outputs/seven_case_osm_20261120/public_packages/xiongan_osm.json",
+          "sha256": "0079ef573f2bf387143df80fa8b9d11ca50f56dc4fb75df05ce529ae4dec5319",
+          "bytes": 934760
+        },
+        "reference_map": {
+          "path": "outputs/emergency_od_integration_20261121/source_audit/reference_maps/xiongan_major_roads.geojson",
+          "sha256": "f217166e2c86b1a1e6dccfba0b255c421f73718ebe2c8636cc136535d6db5ae8",
+          "bytes": 200169
+        }
+      },
+      "counts": {
+        "demand": 23,
+        "hospital": 9,
+        "dd": {
+          "pairs": 529,
+          "status_counts": {
+            "reachable": 529
+          }
+        },
+        "dh": {
+          "pairs": 207,
+          "status_counts": {
+            "reachable": 207
+          }
+        }
+      },
+      "reference_map": {
+        "purpose": "reference_map_only_not_route_geometry",
+        "crs": "EPSG:4326",
+        "source_edges_path": "outputs/seven_case_osm_20261120/results_uniform_20261119/xiongan/edges.csv",
+        "source_edges_sha256": "ec7b649448e04901915d37702b9741772da3a33090cabfd7d944a7c1ce6f555f",
+        "source_snapshot": "2026-11-19T21:22:20Z",
+        "attribution": "© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright",
+        "highway_filter": [
+          "motorway",
+          "motorway_link",
+          "primary",
+          "primary_link",
+          "secondary",
+          "secondary_link",
+          "tertiary",
+          "tertiary_link",
+          "trunk",
+          "trunk_link"
+        ],
+        "coordinate_decimals": 5,
+        "direction": "Direction duplicates removed for background display; consult original directed edges for routing.",
+        "limitations": "Minor roads intentionally omitted. Precision reduced for reference display only. No routes or access paths are synthesized.",
+        "input_directed_rows": 18247,
+        "retained_unique_source_segments": 5628,
+        "feature_count": 546,
+        "vertex_count": 6173
+      },
+      "traffic_state": "固定速度道路基准；未叠加实测交通、拥堵或震后损伤",
+      "access_assumption": "道路接入点之间时间；不计几何接入偏距；接入不代表合法或物理可行入口"
+    },
+    "tianjin": {
+      "slug": "tianjin",
+      "case_name": "天津生态城",
+      "crs": "EPSG:4326",
+      "source_snapshot": "2026-11-19T21:22:20Z",
+      "source_label": "天津生态城 / OSM 2026-11-19T21:22:20Z",
+      "point_fingerprint": "8b08a85df24d48b90040f3899215fde3766fc7d7bbae9700be6a54707b5d6cd2",
+      "points": {
+        "demand": [
+          {
+            "id": "D1",
+            "original_id": "1",
+            "uid": "demand:D1",
+            "lon": 117.7349063,
+            "lat": 39.1343328
+          },
+          {
+            "id": "D2",
+            "original_id": "2",
+            "uid": "demand:D2",
+            "lon": 117.8198596,
+            "lat": 39.1763897
+          },
+          {
+            "id": "D3",
+            "original_id": "3",
+            "uid": "demand:D3",
+            "lon": 117.7828213,
+            "lat": 39.1075337
+          },
+          {
+            "id": "D4",
+            "original_id": "4",
+            "uid": "demand:D4",
+            "lon": 117.7601816,
+            "lat": 39.1692181
+          },
+          {
+            "id": "D5",
+            "original_id": "5",
+            "uid": "demand:D5",
+            "lon": 117.7309354,
+            "lat": 39.106255
+          },
+          {
+            "id": "D6",
+            "original_id": "6",
+            "uid": "demand:D6",
+            "lon": 117.7610404,
+            "lat": 39.128186
+          },
+          {
+            "id": "D7",
+            "original_id": "7",
+            "uid": "demand:D7",
+            "lon": 117.7405843,
+            "lat": 39.1193535
+          },
+          {
+            "id": "D8",
+            "original_id": "8",
+            "uid": "demand:D8",
+            "lon": 117.7631767,
+            "lat": 39.0941596
+          },
+          {
+            "id": "D9",
+            "original_id": "9",
+            "uid": "demand:D9",
+            "lon": 117.7747887,
+            "lat": 39.1472142
+          },
+          {
+            "id": "D10",
+            "original_id": "10",
+            "uid": "demand:D10",
+            "lon": 117.7562563,
+            "lat": 39.1116706
+          },
+          {
+            "id": "D11",
+            "original_id": "11",
+            "uid": "demand:D11",
+            "lon": 117.749227,
+            "lat": 39.0991683
+          },
+          {
+            "id": "D12",
+            "original_id": "12",
+            "uid": "demand:D12",
+            "lon": 117.7480609,
+            "lat": 39.1284012
+          },
+          {
+            "id": "D13",
+            "original_id": "13",
+            "uid": "demand:D13",
+            "lon": 117.7465744,
+            "lat": 39.1131369
+          },
+          {
+            "id": "D14",
+            "original_id": "14",
+            "uid": "demand:D14",
+            "lon": 117.7786972,
+            "lat": 39.10045
+          },
+          {
+            "id": "D15",
+            "original_id": "15",
+            "uid": "demand:D15",
+            "lon": 117.8516213,
+            "lat": 39.1919709
+          },
+          {
+            "id": "D16",
+            "original_id": "16",
+            "uid": "demand:D16",
+            "lon": 117.7399969,
+            "lat": 39.1092826
+          },
+          {
+            "id": "D17",
+            "original_id": "17",
+            "uid": "demand:D17",
+            "lon": 117.75593,
+            "lat": 39.121338
+          },
+          {
+            "id": "D18",
+            "original_id": "18",
+            "uid": "demand:D18",
+            "lon": 117.7531859,
+            "lat": 39.1338887
+          },
+          {
+            "id": "D19",
+            "original_id": "19",
+            "uid": "demand:D19",
+            "lon": 117.7405305,
+            "lat": 39.1251011
+          },
+          {
+            "id": "D20",
+            "original_id": "20",
+            "uid": "demand:D20",
+            "lon": 117.7871357,
+            "lat": 39.0956434
+          },
+          {
+            "id": "D21",
+            "original_id": "21",
+            "uid": "demand:D21",
+            "lon": 117.7656951,
+            "lat": 39.0987239
+          },
+          {
+            "id": "D22",
+            "original_id": "22",
+            "uid": "demand:D22",
+            "lon": 117.7441411,
+            "lat": 39.1043196
+          },
+          {
+            "id": "D23",
+            "original_id": "23",
+            "uid": "demand:D23",
+            "lon": 117.7371774,
+            "lat": 39.1227243
+          }
+        ],
+        "hospital": [
+          {
+            "id": "H1",
+            "original_id": "H1",
+            "uid": "hospital:H1",
+            "lon": 117.75527,
+            "lat": 39.121494
+          },
+          {
+            "id": "H2",
+            "original_id": "H2",
+            "uid": "hospital:H2",
+            "lon": 117.76466,
+            "lat": 39.10621
+          }
+        ]
+      },
+      "id_mappings": {
+        "demand_original_to_source": {
+          "1": "D1",
+          "2": "D2",
+          "3": "D3",
+          "4": "D4",
+          "5": "D5",
+          "6": "D6",
+          "7": "D7",
+          "8": "D8",
+          "9": "D9",
+          "10": "D10",
+          "11": "D11",
+          "12": "D12",
+          "13": "D13",
+          "14": "D14",
+          "15": "D15",
+          "16": "D16",
+          "17": "D17",
+          "18": "D18",
+          "19": "D19",
+          "20": "D20",
+          "21": "D21",
+          "22": "D22",
+          "23": "D23"
+        },
+        "demand_source_to_original": {
+          "D1": "1",
+          "D2": "2",
+          "D3": "3",
+          "D4": "4",
+          "D5": "5",
+          "D6": "6",
+          "D7": "7",
+          "D8": "8",
+          "D9": "9",
+          "D10": "10",
+          "D11": "11",
+          "D12": "12",
+          "D13": "13",
+          "D14": "14",
+          "D15": "15",
+          "D16": "16",
+          "D17": "17",
+          "D18": "18",
+          "D19": "19",
+          "D20": "20",
+          "D21": "21",
+          "D22": "22",
+          "D23": "23"
+        },
+        "hospital_original_to_source": {
+          "H1": "H1",
+          "H2": "H2"
+        },
+        "hospital_source_to_original": {
+          "H1": "H1",
+          "H2": "H2"
+        }
+      },
+      "files": {
+        "axes": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/matrix_axes.json",
+          "sha256": "043dc03b84a5b818b5587846450947c0c5ff876abf00bed138275951dd1bbd98",
+          "bytes": 3190
+        },
+        "original_points": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/original_points.csv",
+          "sha256": "53e7562269c9e7a495002a7850389325102c49d85dd760ae50bfb7cbee0f719e",
+          "bytes": 5555
+        },
+        "dd_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/demand_to_demand__fastest_baseline_time_min.csv",
+          "sha256": "388c2e98ee93d3d3f762f4a8a0e0fb50ffb1c195e700217203bf57363a64c3c8",
+          "bytes": 9535
+        },
+        "dd_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/demand_to_demand__status.csv",
+          "sha256": "e4eedc4018f56362420324d9c034b313644ee575231520b93070bb1cc1b5115f",
+          "bytes": 5493
+        },
+        "dd_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/demand_to_demand__accessibility.csv",
+          "sha256": "015ac1d57efa0937e5b66415c79a89b6ee43c196900f53fc4c95b9616a70f656",
+          "bytes": 1261
+        },
+        "dh_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/demand_to_hospital__fastest_baseline_time_min.csv",
+          "sha256": "c2b7b96aeff31a80ea2d1b73a175ee0a7a9b2a8c6088793fabba33cb0d0c5bc8",
+          "bytes": 973
+        },
+        "dh_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/demand_to_hospital__status.csv",
+          "sha256": "2635b3acbc9bb261725e56f8fd18d281951d747c2b5d9a964a9ae4bc2e48e86b",
+          "bytes": 586
+        },
+        "dh_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/demand_to_hospital__accessibility.csv",
+          "sha256": "79f6b10fa89808c647d4685a09727286cad0c9ac7275198f12ef6cac20dbe38d",
+          "bytes": 218
+        },
+        "summary": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/summary.json",
+          "sha256": "a97972fb9bd5fcbff206a83e9b12e906d7b3b9826bb4c45d7c98def35b26e730",
+          "bytes": 10305
+        },
+        "access": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/access.csv",
+          "sha256": "bfb1651ae3b863c6eb6355f79f9be79cdccf647d90ffd12437d6e3fb06dd3041",
+          "bytes": 9201
+        },
+        "edges_geojson": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/edges.geojson",
+          "sha256": "f8852c1200d5fe8ce3f35d64cfc9c1a830fc5975531de112886edcfbab2b1eb7",
+          "bytes": 17605266
+        },
+        "edges_table": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/edges.csv",
+          "sha256": "c1a04e29c4f5880f61165403a7cc5c50fea6091cc96be1183f57947072265d9b",
+          "bytes": 6935096
+        },
+        "source_osm": {
+          "path": "outputs/seven_case_osm_20261120/public_packages/tianjin_osm.json",
+          "sha256": "09a51bb9c3cb266667b9fb1cc53b254418447f0c13001571b5b5cb86c4efba8a",
+          "bytes": 2153585
+        },
+        "reference_map": {
+          "path": "outputs/emergency_od_integration_20261121/source_audit/reference_maps/tianjin_major_roads.geojson",
+          "sha256": "bf53308d59272eb58c008befe59f0dabff8ad3bcee54fd96ef0beb5da1d26afb",
+          "bytes": 730682
+        }
+      },
+      "counts": {
+        "demand": 23,
+        "hospital": 2,
+        "dd": {
+          "pairs": 529,
+          "status_counts": {
+            "reachable": 529
+          }
+        },
+        "dh": {
+          "pairs": 46,
+          "status_counts": {
+            "reachable": 46
+          }
+        }
+      },
+      "reference_map": {
+        "purpose": "reference_map_only_not_route_geometry",
+        "crs": "EPSG:4326",
+        "source_edges_path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tianjin/edges.csv",
+        "source_edges_sha256": "c1a04e29c4f5880f61165403a7cc5c50fea6091cc96be1183f57947072265d9b",
+        "source_snapshot": "2026-11-19T21:22:20Z",
+        "attribution": "© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright",
+        "highway_filter": [
+          "motorway",
+          "motorway_link",
+          "primary",
+          "primary_link",
+          "secondary",
+          "secondary_link",
+          "tertiary",
+          "tertiary_link",
+          "trunk",
+          "trunk_link"
+        ],
+        "coordinate_decimals": 5,
+        "direction": "Direction duplicates removed for background display; consult original directed edges for routing.",
+        "limitations": "Minor roads intentionally omitted. Precision reduced for reference display only. No routes or access paths are synthesized.",
+        "input_directed_rows": 28917,
+        "retained_unique_source_segments": 19328,
+        "feature_count": 2177,
+        "vertex_count": 21501
+      },
+      "traffic_state": "固定速度道路基准；未叠加实测交通、拥堵或震后损伤",
+      "access_assumption": "道路接入点之间时间；不计几何接入偏距；接入不代表合法或物理可行入口"
+    },
+    "tangshan": {
+      "slug": "tangshan",
+      "case_name": "唐山路南",
+      "crs": "EPSG:4326",
+      "source_snapshot": "2026-11-19T21:22:20Z",
+      "source_label": "唐山路南 / OSM 2026-11-19T21:22:20Z",
+      "point_fingerprint": "24f7974e15fc98562b7ebc7a49d6b4959e865c709099ef89658f2d2408b3d5d4",
+      "points": {
+        "demand": [
+          {
+            "id": "D1",
+            "original_id": "1",
+            "uid": "demand:D1",
+            "lon": 118.14753178454127,
+            "lat": 39.616018052588736
+          },
+          {
+            "id": "D2",
+            "original_id": "2",
+            "uid": "demand:D2",
+            "lon": 118.13550603122951,
+            "lat": 39.61549570241883
+          },
+          {
+            "id": "D3",
+            "original_id": "3",
+            "uid": "demand:D3",
+            "lon": 118.16542372743298,
+            "lat": 39.61664732893814
+          },
+          {
+            "id": "D4",
+            "original_id": "4",
+            "uid": "demand:D4",
+            "lon": 118.18242925552461,
+            "lat": 39.60996998532368
+          },
+          {
+            "id": "D5",
+            "original_id": "5",
+            "uid": "demand:D5",
+            "lon": 118.19368340071036,
+            "lat": 39.6033890288951
+          },
+          {
+            "id": "D6",
+            "original_id": "6",
+            "uid": "demand:D6",
+            "lon": 118.2122263164731,
+            "lat": 39.61854075964426
+          },
+          {
+            "id": "D7",
+            "original_id": "7",
+            "uid": "demand:D7",
+            "lon": 118.14793564434939,
+            "lat": 39.6002099101777
+          },
+          {
+            "id": "D8",
+            "original_id": "8",
+            "uid": "demand:D8",
+            "lon": 118.14167442457497,
+            "lat": 39.58247413405004
+          },
+          {
+            "id": "D9",
+            "original_id": "9",
+            "uid": "demand:D9",
+            "lon": 118.20815223141764,
+            "lat": 39.52807806056109
+          },
+          {
+            "id": "D10",
+            "original_id": "10",
+            "uid": "demand:D10",
+            "lon": 118.1995255374104,
+            "lat": 39.580350896905294
+          }
+        ],
+        "hospital": [
+          {
+            "id": "H1",
+            "original_id": "H1",
+            "uid": "hospital:H1",
+            "lon": 118.20648,
+            "lat": 39.6182339
+          },
+          {
+            "id": "H2",
+            "original_id": "H2",
+            "uid": "hospital:H2",
+            "lon": 118.1428508,
+            "lat": 39.6232848
+          }
+        ]
+      },
+      "id_mappings": {
+        "demand_original_to_source": {
+          "1": "D1",
+          "2": "D2",
+          "3": "D3",
+          "4": "D4",
+          "5": "D5",
+          "6": "D6",
+          "7": "D7",
+          "8": "D8",
+          "9": "D9",
+          "10": "D10"
+        },
+        "demand_source_to_original": {
+          "D1": "1",
+          "D2": "2",
+          "D3": "3",
+          "D4": "4",
+          "D5": "5",
+          "D6": "6",
+          "D7": "7",
+          "D8": "8",
+          "D9": "9",
+          "D10": "10"
+        },
+        "hospital_original_to_source": {
+          "H1": "H1",
+          "H2": "H2"
+        },
+        "hospital_source_to_original": {
+          "H1": "H1",
+          "H2": "H2"
+        }
+      },
+      "files": {
+        "axes": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/matrix_axes.json",
+          "sha256": "11811074eaded8c0b1149ff9d3c24aa3d147a8c3a1a4f39d7efc9a76ee158618",
+          "bytes": 1773
+        },
+        "original_points": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/original_points.csv",
+          "sha256": "4041c08df3d5eeeaefc342935c7408a4d9611c9fd5694e25aad381cc9ee6fc77",
+          "bytes": 2832
+        },
+        "dd_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/demand_to_demand__fastest_baseline_time_min.csv",
+          "sha256": "527e6053ee1a1caf87a6f68267f3c2e5f3510758fa5271c4b25465db2c9a34d6",
+          "bytes": 1429
+        },
+        "dd_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/demand_to_demand__status.csv",
+          "sha256": "75e2e56b76e7cb428e229c02700883ebb2b39f317dd2867801aa1edb1ba1982b",
+          "bytes": 1122
+        },
+        "dd_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/demand_to_demand__accessibility.csv",
+          "sha256": "fd8df9470f0d0d1160fcc8ec7555c767f479d26488ea1378b9821ceb203d8d95",
+          "bytes": 286
+        },
+        "dh_time": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/demand_to_hospital__fastest_baseline_time_min.csv",
+          "sha256": "07bf679943444a284a3b0a8a697fcf33f8c47f6ba2501767663a8f8f4a071117",
+          "bytes": 390
+        },
+        "dh_status": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/demand_to_hospital__status.csv",
+          "sha256": "f2ce6ed6d799d661828b04cfd41857a2ab08db701099d65908bd76823974719e",
+          "bytes": 265
+        },
+        "dh_accessibility": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/demand_to_hospital__accessibility.csv",
+          "sha256": "7285d3f260f7a27c0d536617ef10d3971dba92d34f82bf7b3cadc71aefafef92",
+          "bytes": 101
+        },
+        "summary": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/summary.json",
+          "sha256": "fc3d941d26232dc2baec58cacaa82541f74e6fdf390767829d3dfef7a95a5ed4",
+          "bytes": 10502
+        },
+        "access": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/access.csv",
+          "sha256": "d60d05f77a25186b79f1d0669d2f55c49cc1a2bd23bcbf9943557539d589e607",
+          "bytes": 5198
+        },
+        "edges_geojson": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/edges.geojson",
+          "sha256": "419c5e2e66a3eee5277ef2da92dbdff64ffd6c52159361554eb4ed98dfd4839e",
+          "bytes": 52110490
+        },
+        "edges_table": {
+          "path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/edges.csv",
+          "sha256": "8b6512b9e900c4d7082bfa264f553512c4198d248bb9baa2ae870439629f997f",
+          "bytes": 20370420
+        },
+        "source_osm": {
+          "path": "outputs/seven_case_osm_20261120/public_packages/tangshan_osm.json",
+          "sha256": "74ebc36d99eb8fc473f40519deafb60229f50c9640e44e6e4bc39e545822eafc",
+          "bytes": 6742190
+        },
+        "reference_map": {
+          "path": "outputs/emergency_od_integration_20261121/source_audit/reference_maps/tangshan_major_roads.geojson",
+          "sha256": "da520f5af2e3a9bf5e2ca4e10fd902a6e3796437e985d641dc0bcdf967b32c51",
+          "bytes": 703566
+        }
+      },
+      "counts": {
+        "demand": 10,
+        "hospital": 2,
+        "dd": {
+          "pairs": 100,
+          "status_counts": {
+            "reachable": 82,
+            "unreachable": 18
+          }
+        },
+        "dh": {
+          "pairs": 20,
+          "status_counts": {
+            "reachable": 18,
+            "unreachable": 2
+          }
+        }
+      },
+      "reference_map": {
+        "purpose": "reference_map_only_not_route_geometry",
+        "crs": "EPSG:4326",
+        "source_edges_path": "outputs/seven_case_osm_20261120/results_uniform_20261119/tangshan/edges.csv",
+        "source_edges_sha256": "8b6512b9e900c4d7082bfa264f553512c4198d248bb9baa2ae870439629f997f",
+        "source_snapshot": "2026-11-19T21:22:20Z",
+        "attribution": "© OpenStreetMap contributors; ODbL 1.0; https://www.openstreetmap.org/copyright",
+        "highway_filter": [
+          "motorway",
+          "motorway_link",
+          "primary",
+          "primary_link",
+          "secondary",
+          "secondary_link",
+          "tertiary",
+          "tertiary_link",
+          "trunk",
+          "trunk_link"
+        ],
+        "coordinate_decimals": 5,
+        "direction": "Direction duplicates removed for background display; consult original directed edges for routing.",
+        "limitations": "Minor roads intentionally omitted. Precision reduced for reference display only. No routes or access paths are synthesized.",
+        "input_directed_rows": 86017,
+        "retained_unique_source_segments": 14470,
+        "feature_count": 2672,
+        "vertex_count": 17138
+      },
+      "traffic_state": "固定速度道路基准；未叠加实测交通、拥堵或震后损伤",
+      "access_assumption": "道路接入点之间时间；不计几何接入偏距；接入不代表合法或物理可行入口"
+    }
+  },
+  "cases": {
+    "2a9a63a8aa4b4eb98f5ec7c27d104e41": {
+      "case_id": "2a9a63a8aa4b4eb98f5ec7c27d104e41",
+      "case_name": "朝阳-0.07",
+      "dataset_id": "d8503fa2f100476c81cd00985eac84e8",
+      "source_slug": "chaoyang",
+      "point_fingerprint": "5be7e1c9d51dd093a4e58b5f4aa7c59029d67c9aca4830302075655fec681bda",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/d8503fa2f100476c81cd00985eac84e8/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "f6a5e4cbead9e25d9f341354ac96b1ab2391f0ff2cc182b4ba6f2f746408a48c",
+          "bytes": 68700
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/d8503fa2f100476c81cd00985eac84e8/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "9d77029a4ecd76d36ce80bda40611fc9942de1a3b60e03de961966c58f1281d8",
+          "bytes": 4068
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/d8503fa2f100476c81cd00985eac84e8/模型文件/3 其他输入数据.xlsx",
+          "sha256": "9920099b4d901394221ae1a345946dcd26e0c1e5dad9cf09b1164a16065588be",
+          "bytes": 8074
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/d8503fa2f100476c81cd00985eac84e8/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "365d2a2f1b4242e180df4c2cceffc185": {
+      "case_id": "365d2a2f1b4242e180df4c2cceffc185",
+      "case_name": "朝阳-0.2",
+      "dataset_id": "c2b711244efb4f5bb3ba8d01b49ce24a",
+      "source_slug": "chaoyang",
+      "point_fingerprint": "5be7e1c9d51dd093a4e58b5f4aa7c59029d67c9aca4830302075655fec681bda",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/c2b711244efb4f5bb3ba8d01b49ce24a/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "e4574182bf509c53c6d55f79068d110e332410352a642a5e4fca2131be99e366",
+          "bytes": 65300
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/c2b711244efb4f5bb3ba8d01b49ce24a/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "a7b6ac299658f6271078ee4f08cdcbfeb0a070ead63b8ea3c43c03333d624541",
+          "bytes": 4067
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/c2b711244efb4f5bb3ba8d01b49ce24a/模型文件/3 其他输入数据.xlsx",
+          "sha256": "23d135f5a26644c24176d8936b73b3ac96d4132dd49eb29cdd3d210c905716c7",
+          "bytes": 8080
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/c2b711244efb4f5bb3ba8d01b49ce24a/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "7c4f606bb7494a9c82a259f1761f32e5": {
+      "case_id": "7c4f606bb7494a9c82a259f1761f32e5",
+      "case_name": "朝阳-0.4",
+      "dataset_id": "3fe26a1b77c84fb3afc4c9aa0e7dd2a6",
+      "source_slug": "chaoyang",
+      "point_fingerprint": "5be7e1c9d51dd093a4e58b5f4aa7c59029d67c9aca4830302075655fec681bda",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/3fe26a1b77c84fb3afc4c9aa0e7dd2a6/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "506c6d972887a927782bd53588231834b06ca47dbacd9284a074e230c7d1efdb",
+          "bytes": 65307
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/3fe26a1b77c84fb3afc4c9aa0e7dd2a6/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "f2007234900ca4c455c364e8e8ef2073afa921469ddea0437d72905231bcc998",
+          "bytes": 4066
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/3fe26a1b77c84fb3afc4c9aa0e7dd2a6/模型文件/3 其他输入数据.xlsx",
+          "sha256": "61a075e2a501793ecd7a9ce66d9317102ea7fcb9d128cefa071d0578c2736a46",
+          "bytes": 8079
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/3fe26a1b77c84fb3afc4c9aa0e7dd2a6/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "b6353f6935394b529e3a1234c3c86aa5": {
+      "case_id": "b6353f6935394b529e3a1234c3c86aa5",
+      "case_name": "昌平-0.07",
+      "dataset_id": "1d09dce301bb4986863119458798acc0",
+      "source_slug": "changping",
+      "point_fingerprint": "9f99d9531c45bcc8ac4017ee3809e1783357e7166be1c70993287a9adb80ebd8",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/1d09dce301bb4986863119458798acc0/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "a7562d357296e4a33fd487941a30435c446414ef243514095767059d4d640459",
+          "bytes": 84075
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/1d09dce301bb4986863119458798acc0/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "7e6ac6685d392d4d6883194dc7115cb23ce819022d1c284c017061a64967d67d",
+          "bytes": 11520
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/1d09dce301bb4986863119458798acc0/模型文件/3 其他输入数据.xlsx",
+          "sha256": "0b792170c49c2e27a2f97985bfd58a4ec75675ac796f7d8f9fdd8b2d5bf94463",
+          "bytes": 9711
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/1d09dce301bb4986863119458798acc0/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "31d3b410f1fb4575b5fa8db69e5feb17": {
+      "case_id": "31d3b410f1fb4575b5fa8db69e5feb17",
+      "case_name": "昌平-0.2",
+      "dataset_id": "b0337b1072564e8d8254bd22a925b8c8",
+      "source_slug": "changping",
+      "point_fingerprint": "9f99d9531c45bcc8ac4017ee3809e1783357e7166be1c70993287a9adb80ebd8",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/b0337b1072564e8d8254bd22a925b8c8/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "e0aff5d51d9f3994b034f84956ec3aabe0438fb50acd8d655b0d040ec7c58fef",
+          "bytes": 81281
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/b0337b1072564e8d8254bd22a925b8c8/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "7e6ac6685d392d4d6883194dc7115cb23ce819022d1c284c017061a64967d67d",
+          "bytes": 11520
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/b0337b1072564e8d8254bd22a925b8c8/模型文件/3 其他输入数据.xlsx",
+          "sha256": "0b792170c49c2e27a2f97985bfd58a4ec75675ac796f7d8f9fdd8b2d5bf94463",
+          "bytes": 9711
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/b0337b1072564e8d8254bd22a925b8c8/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "afa30611310c4a6d8e7b96283e439be4": {
+      "case_id": "afa30611310c4a6d8e7b96283e439be4",
+      "case_name": "昌平-0.4",
+      "dataset_id": "4b798f45cff7468382b89e9ffde79915",
+      "source_slug": "changping",
+      "point_fingerprint": "9f99d9531c45bcc8ac4017ee3809e1783357e7166be1c70993287a9adb80ebd8",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/4b798f45cff7468382b89e9ffde79915/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "6200a64782606bafd7794d701e2d4f3f134f4d717c313a329ebf55577eff705e",
+          "bytes": 83944
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/4b798f45cff7468382b89e9ffde79915/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "7e6ac6685d392d4d6883194dc7115cb23ce819022d1c284c017061a64967d67d",
+          "bytes": 11520
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/4b798f45cff7468382b89e9ffde79915/模型文件/3 其他输入数据.xlsx",
+          "sha256": "0b792170c49c2e27a2f97985bfd58a4ec75675ac796f7d8f9fdd8b2d5bf94463",
+          "bytes": 9711
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/4b798f45cff7468382b89e9ffde79915/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "2eed394a88254cf38bdfa4769431c583": {
+      "case_id": "2eed394a88254cf38bdfa4769431c583",
+      "case_name": "深圳-0.05",
+      "dataset_id": "d69da5c325c2405db8013eacb358d74e",
+      "source_slug": "shenzhen",
+      "point_fingerprint": "73483398e041b023965ba04a31262ce5034f169ee4137ab5d52907683fb4b9f6",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/d69da5c325c2405db8013eacb358d74e/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "a2e9b78fb459a53dc08e2d762e1853094e068519c5ba996290bc6ddd6abf6b52",
+          "bytes": 146685
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/d69da5c325c2405db8013eacb358d74e/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "9e9c4fcd4e324f6f1cf0cdc5164a36fbdc80cdf79c2cb6e51b274a9756b192a7",
+          "bytes": 7366
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/d69da5c325c2405db8013eacb358d74e/模型文件/3 其他输入数据.xlsx",
+          "sha256": "08026a4106444d016594572330490f3013024e78eeae1b5bfb2a19e3fd113f8d",
+          "bytes": 6176
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/d69da5c325c2405db8013eacb358d74e/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "7d1a812d6fe3450badaa634a62ef33c0": {
+      "case_id": "7d1a812d6fe3450badaa634a62ef33c0",
+      "case_name": "深圳-0.1",
+      "dataset_id": "f7a6968065ab4c47922a9799d0e3486f",
+      "source_slug": "shenzhen",
+      "point_fingerprint": "73483398e041b023965ba04a31262ce5034f169ee4137ab5d52907683fb4b9f6",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/f7a6968065ab4c47922a9799d0e3486f/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "de0b029ba8445e02c4168b706b38898494a424160475f1560ae21efab521f33b",
+          "bytes": 146663
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/f7a6968065ab4c47922a9799d0e3486f/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "9e9c4fcd4e324f6f1cf0cdc5164a36fbdc80cdf79c2cb6e51b274a9756b192a7",
+          "bytes": 7366
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/f7a6968065ab4c47922a9799d0e3486f/模型文件/3 其他输入数据.xlsx",
+          "sha256": "08026a4106444d016594572330490f3013024e78eeae1b5bfb2a19e3fd113f8d",
+          "bytes": 6176
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/f7a6968065ab4c47922a9799d0e3486f/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "fcc697bb1e594b64992539c3ee6bfb52": {
+      "case_id": "fcc697bb1e594b64992539c3ee6bfb52",
+      "case_name": "深圳-0.2",
+      "dataset_id": "2627bc4b32504aabaa7a3339b4139633",
+      "source_slug": "shenzhen",
+      "point_fingerprint": "73483398e041b023965ba04a31262ce5034f169ee4137ab5d52907683fb4b9f6",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/2627bc4b32504aabaa7a3339b4139633/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "00632c695fb7a60d25b95cb689381407824fccb7dd85493a4949aa0b85ffd068",
+          "bytes": 146597
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/2627bc4b32504aabaa7a3339b4139633/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "9e9c4fcd4e324f6f1cf0cdc5164a36fbdc80cdf79c2cb6e51b274a9756b192a7",
+          "bytes": 7366
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/2627bc4b32504aabaa7a3339b4139633/模型文件/3 其他输入数据.xlsx",
+          "sha256": "08026a4106444d016594572330490f3013024e78eeae1b5bfb2a19e3fd113f8d",
+          "bytes": 6176
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/2627bc4b32504aabaa7a3339b4139633/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "2cd3b75ee0a741fba9ba50f8635e15bc": {
+      "case_id": "2cd3b75ee0a741fba9ba50f8635e15bc",
+      "case_name": "雄安-0.07",
+      "dataset_id": "8beabd0ac4b547968514272ec8ff9c37",
+      "source_slug": "xiongan",
+      "point_fingerprint": "eee6f0178bfbbe8efe8d8ccd9f70b5ba252f26ead3e50824ff0d16b433839a60",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/8beabd0ac4b547968514272ec8ff9c37/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "e650a48b3751ed08a5671b7e2955489d6c0f92c5e57f032af0bc18abefd0d614",
+          "bytes": 62391
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/8beabd0ac4b547968514272ec8ff9c37/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "81c57940eb0c0f0df397428bab875cd03546cc33951338ead9bd5fa99bba4727",
+          "bytes": 7166
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/8beabd0ac4b547968514272ec8ff9c37/模型文件/3 其他输入数据.xlsx",
+          "sha256": "23dde8d6bec652a2ffc5e8a202b7ecbb7554e9729eccd16d9a1ccc1de423a6a6",
+          "bytes": 12501
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/8beabd0ac4b547968514272ec8ff9c37/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "d56cdc4a2fd06dbd223674f7b267d195e09a825b2aacfba254bfb0f8358e97ff",
+          "bytes": 23700
+        }
+      }
+    },
+    "54572c69c5ad4f6f90e6cfe8f1f8457c": {
+      "case_id": "54572c69c5ad4f6f90e6cfe8f1f8457c",
+      "case_name": "雄安-0.2",
+      "dataset_id": "cfea8e1aca9b4d27b15142edfc6abd96",
+      "source_slug": "xiongan",
+      "point_fingerprint": "eee6f0178bfbbe8efe8d8ccd9f70b5ba252f26ead3e50824ff0d16b433839a60",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/cfea8e1aca9b4d27b15142edfc6abd96/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "b61a746fe564d1536e57f513b27c16855322b5c964878fc8a317c161678c7238",
+          "bytes": 67472
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/cfea8e1aca9b4d27b15142edfc6abd96/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "81c57940eb0c0f0df397428bab875cd03546cc33951338ead9bd5fa99bba4727",
+          "bytes": 7166
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/cfea8e1aca9b4d27b15142edfc6abd96/模型文件/3 其他输入数据.xlsx",
+          "sha256": "c0ac35b19b3e61990da33abf84899bd18d529352bab88731e41dda42691c7200",
+          "bytes": 12508
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/cfea8e1aca9b4d27b15142edfc6abd96/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "a10acacebb6b59d1e9d6c2609ab5a7cfb87ac4f3374ccce32774699e6d080f96",
+          "bytes": 23700
+        }
+      }
+    },
+    "bd13611bef2743ac8bdf05a813e10e99": {
+      "case_id": "bd13611bef2743ac8bdf05a813e10e99",
+      "case_name": "雄安-0.4",
+      "dataset_id": "29f4761e53ee40e6a6c4e71a2bf6c1e1",
+      "source_slug": "xiongan",
+      "point_fingerprint": "eee6f0178bfbbe8efe8d8ccd9f70b5ba252f26ead3e50824ff0d16b433839a60",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/29f4761e53ee40e6a6c4e71a2bf6c1e1/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "9ab63f8d35b875816f59994125291a35597b5dea22f94e09b5fb6eebde5ba0b0",
+          "bytes": 67533
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/29f4761e53ee40e6a6c4e71a2bf6c1e1/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "81c57940eb0c0f0df397428bab875cd03546cc33951338ead9bd5fa99bba4727",
+          "bytes": 7166
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/29f4761e53ee40e6a6c4e71a2bf6c1e1/模型文件/3 其他输入数据.xlsx",
+          "sha256": "dd668315615cd0c08c093d1f75d4247562b13ddc4ee826b9462d2ca302933dbe",
+          "bytes": 6133
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/29f4761e53ee40e6a6c4e71a2bf6c1e1/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "a10acacebb6b59d1e9d6c2609ab5a7cfb87ac4f3374ccce32774699e6d080f96",
+          "bytes": 23700
+        }
+      }
+    },
+    "3c6de672c7a440fc840f24a907c66837": {
+      "case_id": "3c6de672c7a440fc840f24a907c66837",
+      "case_name": "天津-0.07",
+      "dataset_id": "e4cf3b7685c34dc896fa230354e015d5",
+      "source_slug": "tianjin",
+      "point_fingerprint": "8b08a85df24d48b90040f3899215fde3766fc7d7bbae9700be6a54707b5d6cd2",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/e4cf3b7685c34dc896fa230354e015d5/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "f7061ce6c06ed5d6a5d69fd78ac3fdd23de6162c4b7a44c5ef5ba0f9e9a6bf4a",
+          "bytes": 85249
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/e4cf3b7685c34dc896fa230354e015d5/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "2782438d05de7d9f3fcd919b8201089c37df00f443b5c60c79325b4b76560813",
+          "bytes": 6466
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/e4cf3b7685c34dc896fa230354e015d5/模型文件/3 其他输入数据.xlsx",
+          "sha256": "17ace8d7e4d5706f1be21e3f2c15d95f4715d7e6bb83c210f53355b39b128976",
+          "bytes": 11052
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/e4cf3b7685c34dc896fa230354e015d5/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "18061e10f2624142a75243423528a32c": {
+      "case_id": "18061e10f2624142a75243423528a32c",
+      "case_name": "天津-0.2",
+      "dataset_id": "a7be55fd18a84ab0bcbf22f5d0124d06",
+      "source_slug": "tianjin",
+      "point_fingerprint": "8b08a85df24d48b90040f3899215fde3766fc7d7bbae9700be6a54707b5d6cd2",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/a7be55fd18a84ab0bcbf22f5d0124d06/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "593ff7bc37a7d0d93d93a044ebb09736e940e3be17acd8d3a5c10e19a2edf705",
+          "bytes": 66337
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/a7be55fd18a84ab0bcbf22f5d0124d06/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "2782438d05de7d9f3fcd919b8201089c37df00f443b5c60c79325b4b76560813",
+          "bytes": 6466
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/a7be55fd18a84ab0bcbf22f5d0124d06/模型文件/3 其他输入数据.xlsx",
+          "sha256": "bacc566f7678d3d413d2c0474eb5cf10c20452ebe8d7dbbfa0e25259afeb901c",
+          "bytes": 5745
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/a7be55fd18a84ab0bcbf22f5d0124d06/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "a3160ba81dae4f2d838e1323449ed498": {
+      "case_id": "a3160ba81dae4f2d838e1323449ed498",
+      "case_name": "天津-0.4",
+      "dataset_id": "2a41962f41cb456686c7ea8649ef0c83",
+      "source_slug": "tianjin",
+      "point_fingerprint": "8b08a85df24d48b90040f3899215fde3766fc7d7bbae9700be6a54707b5d6cd2",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/2a41962f41cb456686c7ea8649ef0c83/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "0cf1f40cbc47fc5f6b1e2a209c0bf64a50dcd2438e7e8a29baeeb056287cc6e1",
+          "bytes": 66279
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/2a41962f41cb456686c7ea8649ef0c83/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "2782438d05de7d9f3fcd919b8201089c37df00f443b5c60c79325b4b76560813",
+          "bytes": 6466
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/2a41962f41cb456686c7ea8649ef0c83/模型文件/3 其他输入数据.xlsx",
+          "sha256": "bacc566f7678d3d413d2c0474eb5cf10c20452ebe8d7dbbfa0e25259afeb901c",
+          "bytes": 5745
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/2a41962f41cb456686c7ea8649ef0c83/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "0020bf86d8b54ea0a76f8c3cc4805714": {
+      "case_id": "0020bf86d8b54ea0a76f8c3cc4805714",
+      "case_name": "唐山-0.1",
+      "dataset_id": "bd4d29a1498440dd9a6931278a7a9210",
+      "source_slug": "tangshan",
+      "point_fingerprint": "24f7974e15fc98562b7ebc7a49d6b4959e865c709099ef89658f2d2408b3d5d4",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/bd4d29a1498440dd9a6931278a7a9210/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "3b4151ec7f49a67964ba645d6ff08ec3d40d8ac059f83a16baf63b14941e0781",
+          "bytes": 63081
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/bd4d29a1498440dd9a6931278a7a9210/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "34181232ffef5d238907d04672afb029cbf23b8d32edd23c02c4111f9fb396af",
+          "bytes": 6480
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/bd4d29a1498440dd9a6931278a7a9210/模型文件/3 其他输入数据.xlsx",
+          "sha256": "9b25b6264274967790f6ad333a83f027df68c5361c43028319b8d10bf71d1bf6",
+          "bytes": 5766
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/bd4d29a1498440dd9a6931278a7a9210/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "837c58c3d900488088ff2cbb911f685d": {
+      "case_id": "837c58c3d900488088ff2cbb911f685d",
+      "case_name": "唐山-0.3",
+      "dataset_id": "057c4a74cb8945a4a1a79bff6a510873",
+      "source_slug": "tangshan",
+      "point_fingerprint": "24f7974e15fc98562b7ebc7a49d6b4959e865c709099ef89658f2d2408b3d5d4",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/057c4a74cb8945a4a1a79bff6a510873/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "b81ce7a3b1e5d7b00d3a606ef29e4f14f6bbe2c52edb2bc5208ae98e1dcff7f3",
+          "bytes": 62969
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/057c4a74cb8945a4a1a79bff6a510873/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "34181232ffef5d238907d04672afb029cbf23b8d32edd23c02c4111f9fb396af",
+          "bytes": 6480
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/057c4a74cb8945a4a1a79bff6a510873/模型文件/3 其他输入数据.xlsx",
+          "sha256": "9b25b6264274967790f6ad333a83f027df68c5361c43028319b8d10bf71d1bf6",
+          "bytes": 5766
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/057c4a74cb8945a4a1a79bff6a510873/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    },
+    "cb7a7dc2477d45889331715f57fd2264": {
+      "case_id": "cb7a7dc2477d45889331715f57fd2264",
+      "case_name": "唐山-0.5",
+      "dataset_id": "e78ce5e5e4ac4eada4c6d6ad6b9aa54d",
+      "source_slug": "tangshan",
+      "point_fingerprint": "24f7974e15fc98562b7ebc7a49d6b4959e865c709099ef89658f2d2408b3d5d4",
+      "dataset_files": {
+        "1 医疗系统基础信息.xlsx": {
+          "path": "outputs/medical-datasets/e78ce5e5e4ac4eada4c6d6ad6b9aa54d/模型文件/1 医疗系统基础信息.xlsx",
+          "sha256": "e1c1a0c0d0fb676798106e4444b86c18d78e7bc28a6fd1a66bb4cabee06ad13a",
+          "bytes": 63057
+        },
+        "2 震后医院修复时间.xlsx": {
+          "path": "outputs/medical-datasets/e78ce5e5e4ac4eada4c6d6ad6b9aa54d/模型文件/2 震后医院修复时间.xlsx",
+          "sha256": "34181232ffef5d238907d04672afb029cbf23b8d32edd23c02c4111f9fb396af",
+          "bytes": 6480
+        },
+        "3 其他输入数据.xlsx": {
+          "path": "outputs/medical-datasets/e78ce5e5e4ac4eada4c6d6ad6b9aa54d/模型文件/3 其他输入数据.xlsx",
+          "sha256": "9b25b6264274967790f6ad333a83f027df68c5361c43028319b8d10bf71d1bf6",
+          "bytes": 5766
+        },
+        "构件地震易损性数据.xlsx": {
+          "path": "outputs/medical-datasets/e78ce5e5e4ac4eada4c6d6ad6b9aa54d/模型文件/构件地震易损性数据.xlsx",
+          "sha256": "119f7485f746574ec144cbe1cb14f8e1425036b61b7ac0228973b951520ee2ee",
+          "bytes": 28464
+        }
+      }
+    }
+  },
+  "unbound_sources": [
+    "yangpu"
+  ],
+  "policy": {
+    "binding": "Exact case ID AND dataset ID AND four input hashes AND ordered point identity; never infer city by dimensions, names, or D labels.",
+    "hospital_times": "Preserve original hospital time table; OSM D-to-hospital values are comparative audit only.",
+    "yangpu": "Source exists but no matching actual medical case identity is registered; must remain unbound."
+  }
+}

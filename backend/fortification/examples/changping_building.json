@@ -1,0 +1,14 @@
+{
+  "asset_id": "CP-B001",
+  "system_type": "medical",
+  "profile": "building_2016",
+  "location": {
+    "province": "北京市",
+    "county": "昌平区",
+    "town": "南邵镇",
+    "scope": "township_seat"
+  },
+  "scope_confirmed": true,
+  "site": {"class": "III", "evidence": "演示输入：假定已按勘察报告确认Ⅲ类场地；非真实工程勘察结论"},
+  "hazard_level": "rare"
+}

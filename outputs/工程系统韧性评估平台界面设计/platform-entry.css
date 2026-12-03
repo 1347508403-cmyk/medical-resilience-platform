@@ -1,0 +1,73 @@
+html.platform-entry-page, body.platform-entry-page { min-width: 0; height: auto; overflow: auto; }
+body.platform-entry-page #app { display: block; width: 100%; height: auto; min-height: 100vh; }
+.platform-entry {
+  min-height: 100vh;
+  padding: 54px 24px;
+  background: #edf3f8;
+  color: #183b58;
+  font-family: "Microsoft YaHei", "PingFang SC", sans-serif;
+}
+.platform-entry-brand {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto 28px;
+  color: #074c9d;
+  font-size: 22px;
+  font-weight: 700;
+}
+.platform-entry-brand > span {
+  display: grid;
+  place-items: center;
+  width: 42px;
+  height: 42px;
+  border-radius: 9px;
+  background: #1264df;
+  color: white;
+  font-size: 30px;
+}
+.platform-entry-card {
+  max-width: 720px;
+  margin: 0 auto;
+  padding: 38px;
+  border: 1px solid #d5e1ed;
+  border-radius: 16px;
+  background: white;
+  box-shadow: 0 12px 40px #143b5910;
+}
+.platform-entry-eyebrow { margin: 0 0 12px; color: #1264df; font-size: 13px; }
+.platform-entry-card h1 { margin: 0 0 18px; font-size: 28px; line-height: 1.4; }
+.platform-entry-intro { margin: 0; color: #637a91; line-height: 1.8; }
+.platform-entry-steps { margin: 28px 0; padding-left: 24px; }
+.platform-entry-steps li { margin: 18px 0; padding-left: 8px; line-height: 1.8; }
+.platform-entry-steps strong { display: block; }
+.platform-entry-steps span { color: #637a91; }
+.platform-entry-status { padding: 14px 16px; border-radius: 8px; background: #f1f6ff; color: #49688b; line-height: 1.7; font-size: 14px; }
+.platform-entry-status[data-state="ready"] { background: #edf9f5; color: #137b65; }
+.platform-entry-actions { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 24px; }
+.platform-entry-actions a, .platform-entry-actions button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 44px;
+  padding: 10px 22px;
+  border: 1px solid #ccdced;
+  border-radius: 7px;
+  background: white;
+  color: #215b9b;
+  font: inherit;
+  font-size: 14px;
+  text-decoration: none;
+  cursor: pointer;
+}
+.platform-entry-actions .platform-entry-primary { background: #1264df; border-color: #1264df; color: white; }
+.platform-entry-actions button:disabled { opacity: .6; cursor: wait; }
+.platform-entry-actions :focus-visible { outline: 3px solid #91bdff; outline-offset: 3px; }
+.platform-entry-tip { margin: 22px 0 0; color: #7a8da1; font-size: 12px; line-height: 1.8; }
+@media (max-width: 600px) {
+  .platform-entry { padding: 28px 16px; }
+  .platform-entry-brand { font-size: 18px; }
+  .platform-entry-card { padding: 24px; }
+  .platform-entry-card h1 { font-size: 23px; }
+}

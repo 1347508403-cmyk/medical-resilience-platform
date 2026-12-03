@@ -1,0 +1,92 @@
+/* Give geographic topology enough room to read streets and facility labels. */
+.medical-workspace .med-columns.input,
+.road-shell .med-columns.road-input-columns {
+  grid-template-columns: minmax(320px, .68fr) minmax(0, 1.32fr);
+  align-items: start;
+}
+.medical-workspace .med-columns.input > div:last-child,
+.road-input-visuals {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  gap: 0;
+}
+.medical-workspace .med-columns.input > div:first-child { grid-column: auto; }
+.medical-workspace .med-columns > div { min-width: 0; }
+.medical-workspace .med-scene-compact { flex-wrap: wrap; align-items: flex-start; }
+.medical-workspace .med-scene-compact label { min-width: 0; max-width: 100%; flex-wrap: wrap; }
+.medical-workspace .med-scene-compact select { max-width: 100%; }
+.medical-workspace .med-scene-compact input[type="file"] { width: 100%; height: auto; }
+.medical-workspace .med-scene-compact .med-primary { flex: 0 0 auto; max-width: 100%; white-space: normal; }
+.road-shell .road-scene-compact { grid-template-columns: repeat(auto-fit, minmax(min(100%, 130px), 1fr)); }
+.road-shell .road-scene-compact label { min-width: 0; }
+.road-shell .road-scene-compact .road-scenario-upload { grid-column: 1 / -1; }
+.road-map-canvas:has(.geo-map) { min-height: 0; overflow: visible; }
+.road-panel h2 .geo-map svg { width: auto; height: auto; }
+
+html:is(.road-mode, :has(.medical-workspace)),
+body:is(.road-mode, :has(.medical-workspace)) { min-width: 0; }
+
+@media (max-width: 1200px) {
+  body:is(.road-mode, :has(.medical-workspace)) #app { grid-template-rows: 76px auto minmax(0, 1fr) 156px; }
+  body:is(.road-mode, :has(.medical-workspace)) .topbar { grid-template-columns: 280px minmax(0, 1fr); gap: 12px; }
+  body:is(.road-mode, :has(.medical-workspace)) .brand-copy strong { font-size: 18px; }
+  body:is(.road-mode, :has(.medical-workspace)) .module-nav { gap: 4px; }
+  body:is(.road-mode, :has(.medical-workspace)) .module-tab { flex: 1 1 0; width: 100%; gap: 6px; padding: 6px; }
+  body:is(.road-mode, :has(.medical-workspace)) .module-tab span { font-size: 14px; }
+  body:is(.road-mode, :has(.medical-workspace)) .module-tab svg { width: 18px; height: 18px; }
+  body:is(.road-mode, :has(.medical-workspace)) .contextbar { grid-template-columns: minmax(0, 1fr) auto; padding: 8px 16px; gap: 8px 12px; }
+  body:is(.road-mode, :has(.medical-workspace)) .project-context { flex-wrap: wrap; }
+  body:is(.road-mode, :has(.medical-workspace)) .project-context strong { white-space: normal; overflow-wrap: anywhere; }
+  body:is(.road-mode, :has(.medical-workspace)) .system-switch { grid-column: 1 / -1; order: 3; justify-content: flex-start; overflow-x: auto; }
+  body:is(.road-mode, :has(.medical-workspace)) .system-chip { flex: 0 0 auto; }
+  body:is(.road-mode, :has(.medical-workspace)) .context-meta { flex-wrap: wrap; }
+}
+
+@media (max-width: 1000px) {
+  .medical-workspace .med-columns,
+  .medical-workspace .med-columns.input,
+  .road-shell .med-columns,
+  .road-shell .med-columns.road-input-columns { grid-template-columns: minmax(0, 1fr); }
+  .medical-workspace .med-columns.input > div:last-child,
+  .road-shell .road-input-visuals { order: -1; }
+}
+
+@media (max-width: 780px) {
+  html:is(.road-mode, :has(.medical-workspace)),
+  body:is(.road-mode, :has(.medical-workspace)) { height: auto; overflow: auto; }
+  body:is(.road-mode, :has(.medical-workspace)) #app { width: 100%; height: auto; min-height: 100vh; display: block; }
+  body:is(.road-mode, :has(.medical-workspace)) .topbar { display: flex; flex-direction: column; align-items: stretch; gap: 12px; padding: 15px 12px; }
+  body:is(.road-mode, :has(.medical-workspace)) .brand { gap: 10px; }
+  body:is(.road-mode, :has(.medical-workspace)) .brand-mark { width: 35px; height: 35px; flex: 0 0 35px; }
+  body:is(.road-mode, :has(.medical-workspace)) .brand-copy strong { font-size: 18px; white-space: normal; }
+  body:is(.road-mode, :has(.medical-workspace)) .brand-copy span { font-size: 10px; }
+  body:is(.road-mode, :has(.medical-workspace)) .module-nav { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); height: auto; gap: 4px; }
+  body:is(.road-mode, :has(.medical-workspace)) .module-tab { width: 100%; height: 44px; padding: 10px 3px; gap: 0; }
+  body:is(.road-mode, :has(.medical-workspace)) .module-tab span { min-width: 0; font-size: 13px; line-height: 20px; white-space: nowrap; }
+  body:is(.road-mode, :has(.medical-workspace)) .module-tab svg,
+  body:is(.road-mode, :has(.medical-workspace)) .module-tab em { display: none; }
+  body:is(.road-mode, :has(.medical-workspace)) .contextbar { display: flex; flex-direction: column; align-items: stretch; gap: 8px; padding: 10px 12px; }
+  body:is(.road-mode, :has(.medical-workspace)) .project-context { align-items: flex-start; }
+  body:is(.road-mode, :has(.medical-workspace)) .project-context svg { flex: 0 0 17px; }
+  body:is(.road-mode, :has(.medical-workspace)) .project-context strong { flex: 1; }
+  body:is(.road-mode, :has(.medical-workspace)) .project-context span { display: none; }
+  body:is(.road-mode, :has(.medical-workspace)) .context-meta { justify-content: flex-start; }
+  body:is(.road-mode, :has(.medical-workspace)) .workspace[data-view] { width: 100%; min-width: 0; padding: 12px !important; }
+  .medical-workspace .med-card,
+  .road-shell .med-card { padding: 12px; }
+  .medical-workspace .med-kpis { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; }
+  .medical-workspace .med-kpis > div { min-width: 0; padding: 12px; }
+  .medical-workspace .med-kpis strong { font-size: 22px; overflow-wrap: anywhere; }
+  .medical-workspace .med-controls label { flex: 1 1 130px; min-width: 0; }
+  .medical-workspace .med-controls input,
+  .medical-workspace .med-controls select { width: 100%; max-width: 100%; }
+  .medical-workspace .med-columns.assessment .med-card { min-height: 0; }
+  .medical-workspace .med-ratios { flex-wrap: wrap; gap: 8px 16px; }
+  .medical-workspace .assessment-reference { flex-wrap: wrap; }
+  body:is(.road-mode, :has(.medical-workspace)) .ai-dock { height: auto; grid-template-columns: minmax(0, 1fr); gap: 12px; padding: 16px 12px; }
+  body:is(.road-mode, :has(.medical-workspace)) .assistant-id small { margin-top: 5px; }
+  body:is(.road-mode, :has(.medical-workspace)) .suggestion-row { flex-wrap: wrap; overflow: visible; }
+  body:is(.road-mode, :has(.medical-workspace)) .assistant-context-note { display: none; }
+  body:is(.road-mode, :has(.medical-workspace)) .assistant-footnote { line-height: 1.6; }
+}

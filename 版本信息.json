@@ -1,0 +1,43 @@
+{
+  "edition": "medical-portable-20261124",
+  "systems": [
+    "medical"
+  ],
+  "cases": 18,
+  "case_ids": [
+    "0020bf86d8b54ea0a76f8c3cc4805714",
+    "18061e10f2624142a75243423528a32c",
+    "2a9a63a8aa4b4eb98f5ec7c27d104e41",
+    "2cd3b75ee0a741fba9ba50f8635e15bc",
+    "2eed394a88254cf38bdfa4769431c583",
+    "31d3b410f1fb4575b5fa8db69e5feb17",
+    "365d2a2f1b4242e180df4c2cceffc185",
+    "3c6de672c7a440fc840f24a907c66837",
+    "54572c69c5ad4f6f90e6cfe8f1f8457c",
+    "7c4f606bb7494a9c82a259f1761f32e5",
+    "7d1a812d6fe3450badaa634a62ef33c0",
+    "837c58c3d900488088ff2cbb911f685d",
+    "a3160ba81dae4f2d838e1323449ed498",
+    "afa30611310c4a6d8e7b96283e439be4",
+    "b6353f6935394b529e3a1234c3c86aa5",
+    "bd13611bef2743ac8bdf05a813e10e99",
+    "cb7a7dc2477d45889331715f57fd2264",
+    "fcc697bb1e594b64992539c3ee6bfb52"
+  ],
+  "supported_os": "Windows 10/11 x64",
+  "python": "3.12.14",
+  "report_dependencies": {
+    "python-docx": "1.2.0",
+    "reportlab": "4.4.9",
+    "pillow": "13.0.0",
+    "lxml": "6.1.1",
+    "typing_extensions": "4.16.0",
+    "charset-normalizer": "3.5.2"
+  },
+  "secrets_included": false,
+  "commercial_solver_included": false,
+  "scipy": "1.16.3",
+  "launch": "启动医疗平台.cmd",
+  "archive_root": "MedicalPlatform",
+  "verification": "results/self-check.json"
+}

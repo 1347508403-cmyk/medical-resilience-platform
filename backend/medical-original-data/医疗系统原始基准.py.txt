@@ -1,0 +1,1590 @@
+import os
+import re
+import time
+from copy import deepcopy
+from datetime import datetime
+
+import numpy as np
+import pandas as pd
+from scipy.stats import norm
+import argparse
+import copy
+import json
+
+
+# ========================================================================
+# 模块1：医疗可达性计算（两步移动搜寻法 2SFCA）
+# ========================================================================
+def Accessibility_2SFCA(Node_pop, HTC, tt, hos_r):
+    """
+    两步移动搜寻法（Enhanced Two-Step Floating Catchment Area Method）计算医疗可达性。
+    考虑供需双方的服务半径和距离衰减效应，评估区域内医疗资源的空间可达性。
+
+    Parameters:
+        Node_pop : ndarray, shape (num_Node, 1) - 各需求点（居民区）人口数量
+        HTC      : ndarray, shape (num_hos, 1)   - 各供给点（医院）救治能力
+        tt       : ndarray, shape (num_Node, num_hos) - 各需求点到各医院的通行时间矩阵
+        hos_r    : ndarray, shape (num_hos, 1)   - 各医院服务半径（分钟）
+
+    Returns:
+        Acc : float - 区域整体医疗可达性指标
+        A   : ndarray, shape (num_Node, 1) - 各需求点的可达性
+    """
+    # 获取需求点（居民区）和供给点（医院）的数量
+    num_Node = Node_pop.shape[0]  # 区域内居民区数量
+    num_hos = HTC.shape[0]        # 区域内医院数量
+
+    # --- 第一步：计算各医院的供需比 R ---
+    hos_Demand = np.zeros((num_hos, 1))  # 各医院服务范围内的人口总需求
+    with np.errstate(divide='ignore', invalid='ignore'):
+        for i in range(num_hos):         # 遍历每家医院
+            for j in range(num_Node):    # 遍历每个居民区
+                # 如果居民区j在医院i的服务半径内，将其人口计入该医院的需求
+                if tt[j, i] <= hos_r[i, 0]:
+                    hos_Demand[i, 0] = hos_Demand[i, 0] + Node_pop[j, 0]
+
+        # 供需比 = 医院救治能力 / 服务范围内总人口
+        # 除零和无穷大情况替换为0（医院服务范围内无人口时）
+        R = HTC / hos_Demand
+        R = np.nan_to_num(R, nan=0.0, posinf=0.0, neginf=0.0)
+
+    # --- 第二步：计算距离衰减函数 f ---
+    # 采用高斯衰减函数：f = exp(-0.5*(t/r)^2) / (1 - exp(-0.5))
+    # 其中 t 为通行时间，r 为服务半径
+    f = np.zeros((num_Node, num_hos))  # 距离衰减矩阵
+    with np.errstate(divide='ignore', invalid='ignore'):
+        for i in range(num_Node):      # 遍历每个居民区
+            for j in range(num_hos):   # 遍历每家医院
+                if tt[i, j] <= hos_r[j, 0]:  # 在服务半径内
+                    if hos_r[j, 0] > 0:
+                        # 高斯衰减函数
+                        f[i, j] = np.exp(-0.5 * (tt[i, j] / hos_r[j, 0]) ** 2) / (1 - np.exp(-0.5))
+                    else:
+                        f[i, j] = 0  # 服务半径为0，不可达
+                else:
+                    f[i, j] = 0  # 超出服务半径，不可达
+
+    # --- 第三步：计算各居民区的加权可达性 ---
+    A = np.zeros((num_Node, 1))  # 各居民区的可达性指标
+    for i in range(num_Node):
+        # 加权求和：衰减函数 × 各医院供需比
+        A[i, 0] = np.dot(f[i, :], R.flatten())
+
+    # 区域整体可达性 = 各居民区可达性之和
+    Acc = np.sum(A)
+
+    return Acc, A
+
+
+# ========================================================================
+# 模块2：医疗子系统失效概率计算
+# ========================================================================
+
+def CT(E1, E2, E3, E4, E5, E6, E7, E8, E9):
+    """
+    计算CT室失效概率。
+    CT室由建筑空间、供电系统、控制系统、CT设备四部分串联组成。
+
+    Parameters:
+        E1, E2, E3 - 建筑空间组件可用概率（结构/非结构/基础）
+        E4          - 市电供电可用概率
+        E5          - 配电盘可用概率
+        E6          - 备用电源可用概率
+        E7, E8, E9  - CT设备组件可用概率（控制台/发生器/机架）
+
+    Returns:
+        fp : float - CT室失效概率
+    """
+    # 建筑空间不可用概率 = 1 - 三个建筑组件同时可用的概率
+    P_UnavailableBuildingSpace = 1 - E1 * E2 * E3
+
+    # 电源中断概率 = 市电断电 AND 备用电源故障（串联）
+    P4 = 1 - E4  # 市电不可用概率
+    P6 = 1 - E6  # 备用电源不可用概率
+    P_PowerOutage = P4 * P6
+
+    # 控制系统失效概率 = 配电盘故障 OR 电源中断
+    P_ControlSystemFailure = 1 - E5 * (1 - P_PowerOutage)
+
+    # CT设备损坏概率 = 三个CT组件中至少一个故障（串联）
+    P_CTdamage = 1 - E7 * E8 * E9
+
+    # CT室失效概率 = 1 - (建筑可用 AND 供电可用 AND 控制可用 AND CT设备可用)
+    fp = 1 - (1 - P_UnavailableBuildingSpace) * E4 * (1 - P_ControlSystemFailure) * (1 - P_CTdamage)
+
+    return fp
+
+
+def DR(E1, E2, E3, E4, E5, E6, E7, E8, E9, E10):
+    """
+    计算DR室（数字化X射线摄影室）失效概率。
+    DR室由建筑空间、供电系统、控制系统、DR设备四部分串联组成。
+
+    Parameters:
+        E1, E2, E3   - 建筑空间组件可用概率
+        E4            - 市电供电可用概率
+        E5            - 配电盘可用概率
+        E6            - 备用电源可用概率
+        E7, E8, E9, E10 - DR设备组件可用概率（控制台/发生器/检查床/吊架）
+
+    Returns:
+        fp : float - DR室失效概率
+    """
+    # 建筑空间不可用概率
+    P_UnavailableBuildingSpace = 1 - E1 * E2 * E3
+
+    # 电源中断概率
+    P4 = 1 - E4
+    P6 = 1 - E6
+    P_PowerOutage = P4 * P6
+
+    # 控制系统失效概率
+    P_ControlSystemFailure = 1 - E5 * (1 - P_PowerOutage)
+
+    # DR设备损坏概率 = 四个DR组件中至少一个故障
+    P_DRdamage = 1 - E7 * E8 * E9 * E10
+
+    # DR室失效概率
+    fp = 1 - (1 - P_UnavailableBuildingSpace) * E4 * (1 - P_ControlSystemFailure) * (1 - P_DRdamage)
+
+    return fp
+
+
+def OR(E1, E2, E3, E4, E5, E6, E7, E8, E9, E10, E11, E12, E13):
+    """
+    计算OR室（手术室）失效概率。
+    OR室由建筑空间、医疗设备、供电系统、医疗气体四部分串联组成。
+
+    Parameters:
+        E1~E3        - 建筑空间组件可用概率
+        E4~E10       - 手术设备组件可用概率（除颤仪/监护仪/麻醉机/手术灯/电刀/吸引器/手术床）
+        E11, E12     - 供电组件可用概率（市电/备用电源）
+        E13          - 医疗气体可用概率
+
+    Returns:
+        fp : float - OR室失效概率
+    """
+    # 建筑空间不可用概率
+    P_UnavailableBuildingSpace = 1 - E1 * E2 * E3
+
+    # 手术设备损坏概率 = 七个设备组件中至少一个故障
+    P_EquipmentDamage = 1 - E4 * E5 * E6 * E7 * E8 * E9 * E10
+
+    # 供电中断概率 = 市电 AND 备用电源同时故障
+    P11 = 1 - E11
+    P12 = 1 - E12
+    P_PowerInterruption = P11 * P12
+
+    # OR室失效概率
+    fp = 1 - (1 - P_UnavailableBuildingSpace) * (1 - P_EquipmentDamage) * (1 - P_PowerInterruption) * E13
+
+    return fp
+
+
+def MGP(E1, E2, E3, E4, E5):
+    """
+    计算医疗气体系统失效概率。
+    气体系统由气源和输配管道两部分串联组成。
+
+    Parameters:
+        E1, E2 - 气源组件可用概率（两个气源互为备份）
+        E3, E4, E5 - 输配管道组件可用概率
+
+    Returns:
+        fp : float - 医疗气体系统失效概率
+    """
+    # 气源损坏概率 = 两个气源同时故障（并联取"与"）
+    P1 = 1 - E1
+    P2 = 1 - E2
+    P_GasStoreDamage = P1 * P2
+
+    # 气体系统失效概率 = 气源损坏 OR 管道故障
+    fp = 1 - (1 - P_GasStoreDamage) * E3 * E4 * E5
+
+    return fp
+
+
+def HVAC(E1, E2, E3, E4, E5, E6, E7, E8, E9):
+    """
+    计算暖通空调系统（HVAC）失效概率。
+    暖通系统各组件串联，任一组件故障则系统失效。
+
+    Parameters:
+        E1~E9 - 暖通系统各组件可用概率（新风机组/空调机组/风机/风管/水管/阀门/温控器/过滤器/消声器）
+
+    Returns:
+        fp : float - 暖通系统失效概率
+    """
+    # 所有组件串联，任一故障即系统失效
+    fp = 1 - E1 * E2 * E3 * E4 * E5 * E6 * E7 * E8 * E9
+
+    return fp
+
+
+def PS(E1, E2, E3, E4, E5, E6):
+    """
+    计算供电系统失效概率。
+    供电系统由外部电源和内部配电两部分串联组成。
+
+    Parameters:
+        E1, E2, E3 - 外部电源可用概率（市电/备用电源1/备用电源2）
+        E4, E5, E6 - 内部配电组件可用概率
+
+    Returns:
+        fp : float - 供电系统失效概率
+    """
+    # 外部电源中断概率 = 三个电源同时故障
+    P1 = 1 - E1
+    P2 = 1 - E2
+    P3 = 1 - E3
+    P_PowerOutage = P1 * P2 * P3
+
+    # 内部配电损坏概率 = 三个配电组件中至少一个故障
+    P_ElectricityDistributionDamage = 1 - E4 * E5 * E6
+
+    # 供电系统失效概率 = 外部电源中断 OR 内部配电损坏
+    fp = 1 - (1 - P_PowerOutage) * (1 - P_ElectricityDistributionDamage)
+
+    return fp
+
+
+# ========================================================================
+# 模块3：医院救治能力计算
+# ========================================================================
+
+def Hospitalcure(HTC, D, Sp, numHos):
+    """
+    计算各医院在给定时段内的实际治愈伤员数。
+    根据各医院救治能力和伤员需求，分时段（伤情严重系数递减）计算治愈量。
+
+    Parameters:
+        HTC    : ndarray, shape (numHos, 3) - 各医院各伤情等级的救治能力
+        D      : ndarray, shape (numHos, 3) - 各医院各伤情等级的伤员需求
+        Sp     : ndarray, shape (3, 72)     - 各伤情等级在不同时段的伤员生存概率
+        numHos : int - 医院数量
+
+    Returns:
+        Realcure : ndarray, shape (numHos, 3) - 各医院各伤情等级的实际治愈数
+    """
+    Realcure = np.zeros((numHos, 3))  # 实际治愈人数矩阵
+
+    for i in range(numHos):     # 遍历每家医院
+        for j in range(3):      # 遍历三种伤情等级（轻/中/重）
+            if (D[i, j] == 0) or (HTC[i, j] == 0):
+                # 伤员为0或救治能力为0，治愈数为0
+                Realcure[i, j] = 0
+            elif D[i, j] > HTC[i, j]:
+                # 伤员需求超过救治能力，需要多个时段才能处理完
+                n = int(np.ceil(D[i, j] / HTC[i, j])) - 1  # 所需完整时段数
+                if n < 72:
+                    # 未超过72小时：前n个完整时段 + 最后一个不完整时段
+                    cured_full_periods = np.sum(Sp[j, 0:n]) * HTC[i, j]     # 完整时段治愈数
+                    cured_last_period = Sp[j, n] * (D[i, j] - HTC[i, j] * n)  # 最后时段治愈数
+                    Realcure[i, j] = cured_full_periods + cured_last_period
+                else:
+                    # 超过72小时：全部按72小时生存概率计算
+                    Realcure[i, j] = np.sum(Sp[j, 0:72]) * HTC[i, j]
+            else:
+                # 伤员需求不超过救治能力，一个时段内全部处理
+                Realcure[i, j] = Sp[j, 0] * D[i, j]
+
+    return Realcure
+
+
+def Hospitaltreatmentcapability(A, T, numHos):
+    """
+    计算单体医院在各伤情等级上的救治能力（人/小时）。
+    基于各类医务人员和医疗资源的数量、工作系数和单次救治时间确定。
+
+    Parameters:
+        A      : ndarray, shape (numHos, 7) - 各医院的医疗资源数量
+                 列顺序：医生, 护士, 麻醉医生, 放射医生, 放射科室, 手术室, 病床
+        T      : float - 救治时段长度（小时）
+        numHos : int - 医院数量
+
+    Returns:
+        c : ndarray, shape (numHos, 3) - 各医院在时段T内各伤情的救治能力
+           列顺序：轻度, 中度, 重度伤员
+    """
+    # B矩阵：各类资源在不同伤情等级上的参与系数
+    #   原始为7行（资源类型）×3列（伤情等级），转置后为3行×7列
+    #   资源类型：医生, 护士, 麻醉医生, 放射医生, 放射科室, 手术室, 病床
+    #   伤情等级：轻度(行0), 中度(行1), 重度(行2)
+    B = np.array([
+        [1, 1, 2],     # 医生
+        [1, 2, 3],     # 护士
+        [0, 0, 1],     # 麻醉医生
+        [0, 1, 1],     # 放射医生
+        [0, 1, 1],     # 放射科室
+        [0, 0, 1],     # 手术室
+        [0, 1, 1]      # 病床
+    ]).T  # 转置后 shape: (3, 7)
+
+    # t矩阵：各类资源对不同伤情的单次救治耗时（小时）
+    t = np.array([
+        [0.25, 0.5, 3],     # 医生
+        [0.25, 0.5, 3],     # 护士
+        [0, 0, 3],          # 麻醉医生
+        [0, 0.25, 0.25],    # 放射医生
+        [0, 0.25, 0.25],    # 放射科室
+        [0, 0, 2.5],        # 手术室
+        [0, 24, 72]         # 病床
+    ]).T  # 转置后 shape: (3, 7)
+
+    c = np.zeros((numHos, 3))  # 各医院各伤情等级的救治能力
+
+    for i in range(numHos):
+        with np.errstate(divide='ignore', invalid='ignore'):  # 忽略除以0警告
+            # 救治能力 = (资源数量 / 参与系数 / 单次耗时) × 时段长度
+            # 取所有资源中的最小值（短板效应）
+            capability3 = (A[i, :] / B[2, :] / t[2, :]) * T  # 重度伤员
+            capability2 = (A[i, :] / B[1, :] / t[1, :]) * T  # 中度伤员
+            capability1 = (A[i, :] / B[0, :] / t[0, :]) * T  # 轻度伤员
+
+        # 取各资源中能力最小的（瓶颈资源决定上限）
+        # 用np.nanmin忽略0/0产生的NaN值，用np.where将inf替换为nan
+        c[i, 2] = np.nanmin(np.where(np.isinf(capability3), np.nan, capability3))
+        c[i, 1] = np.nanmin(np.where(np.isinf(capability2), np.nan, capability2))
+        c[i, 0] = np.nanmin(np.where(np.isinf(capability1), np.nan, capability1)) / 20  # 轻度除以20
+
+    return c
+
+
+# ========================================================================
+# 模块4：伤员调度分配
+# ========================================================================
+
+def patientdispatch(HTC_ori, P, tt, numNode, numHos):
+    """
+    基于引力模型进行伤员调度分配。
+    伤员倾向于去救治能力强且通行时间短的医院，分配比例与（能力/时间^2）成正比。
+
+    Parameters:
+        HTC_ori  : ndarray, shape (numHos, 3) - 各医院各伤情等级的救治能力
+        P        : ndarray, shape (numNode, 3) - 各需求点各伤情等级的伤员数
+        tt       : ndarray, shape (numNode, numHos) - 通行时间矩阵
+        numNode  : int - 需求点数量
+        numHos   : int - 医院数量
+
+    Returns:
+        a : ndarray, shape (numNode, numHos, 3) - 引力值矩阵
+        e : ndarray, shape (numNode, numHos, 3) - 分配矩阵（分配到各医院的伤员数）
+    """
+    HTC = HTC_ori.copy()
+
+    # 若某类伤情所有医院的救治能力为0，赋予一个默认值以避免除零
+    if np.sum(HTC[:, 0]) == 0:
+        HTC[:, 0] = np.ones(numHos) * 100
+    if np.sum(HTC[:, 1]) == 0:
+        HTC[:, 1] = np.ones(numHos) * 100
+    if np.sum(HTC[:, 2]) == 0:
+        HTC[:, 2] = np.ones(numHos) * 100
+
+    # --- 计算引力值：a = 伤员数 × 医院能力 / 通行时间^2 ---
+    a = np.zeros((numNode, numHos, 3))
+    with np.errstate(divide='ignore', invalid='ignore'):
+        for i in range(numNode):      # 遍历每个需求点
+            for j in range(numHos):   # 遍历每家医院
+                denominator = tt[i, j] ** 2
+                a[i, j, 0] = P[i, 0] * HTC[j, 0] / denominator  # 轻度
+                a[i, j, 1] = P[i, 1] * HTC[j, 1] / denominator  # 中度
+                a[i, j, 2] = P[i, 2] * HTC[j, 2] / denominator  # 重度
+
+    # --- 按引力比例分配伤员（向下取整） ---
+    e = np.zeros((numNode, numHos, 3))
+    for i in range(numNode):
+        for j in range(numHos):
+            # 对每种伤情等级分别分配
+            for k in range(3):
+                total_a = np.sum(a[i, :, k])  # 该需求点对某类伤情的引力总和
+                if P[i, k] == 0 or total_a == 0:
+                    e[i, j, k] = 0
+                else:
+                    # 按引力比例分配，向下取整
+                    e[i, j, k] = np.floor(P[i, k] * a[i, j, k] / total_a)
+
+    # --- 处理取整余数：将余数分配给引力最大的医院 ---
+    for i in range(numNode):
+        for k in range(3):
+            j = np.argmax(a[i, :, k])  # 引力最大的医院
+            remainder = P[i, k] - np.sum(e[i, :, k])  # 取整后的余数
+            e[i, j, k] = e[i, j, k] + remainder
+
+    return a, e
+
+
+# ========================================================================
+# 模块5：震后恢复过程模拟
+# ========================================================================
+
+def RECOVERY(RS_H, teamH_num, RT_H, Node_pop, HTC, HTC_pre, tt, hos_r, tk, numHos):
+    """
+    模拟震后医疗系统恢复过程。
+    采用贪心算法将修复工程队分配给受损医院，模拟逐步恢复的动态过程。
+
+    Parameters:
+        RS_H       : ndarray, shape (numHos,) - 医院修复优先级排序（按重要性降序）
+        teamH_num  : int - 修复工程队数量
+        RT_H       : ndarray, shape (numHos,) - 各医院修复时间（天）
+        Node_pop   : ndarray, shape (num_Node, 1) - 各居民区人口
+        HTC        : ndarray, shape (numHos, 1) - 震后各医院救治能力
+        HTC_pre    : ndarray, shape (numHos, 1) - 震前各医院救治能力
+        tt         : ndarray, shape (num_Node, num_hos) - 通行时间矩阵
+        hos_r      : ndarray, shape (numHos, 1) - 服务半径
+        tk         : int - 模拟时间步数（天）
+        numHos     : int - 医院数量
+
+    Returns:
+        R    : float - 系统韧性指标（功能曲线下面积归一化值）
+        FFC  : ndarray, shape (2, tk) - 功能曲线（时间轴 + 功能值）
+        TRT  : float - 系统恢复时间（天）
+    """
+    # 计算震后和震前的系统可达性
+    Qpost, _ = Accessibility_2SFCA(Node_pop, HTC, tt, hos_r)    # 震后可达性
+    Qpre, _ = Accessibility_2SFCA(Node_pop, HTC_pre, tt, hos_r) # 震前可达性
+
+    # --- 构建修复优先级表 ---
+    H = np.zeros((numHos, 2))
+    H[:, 0] = RS_H  # 第一列：医院索引（按优先级排序）
+    hospital_indices = RS_H.astype(int)
+    H[:, 1] = RT_H[hospital_indices]  # 第二列：对应修复时间
+
+    # 剔除修复时间为0（完好无需修复）的医院
+    HH = H[H[:, 1] != 0]
+    HH_num = HH.shape[0]  # 需要修复的医院数量
+
+    # --- 贪心算法分配工程队 ---
+    HH_rp = np.zeros((HH_num, teamH_num)) - 1  # 各工程队负责的医院序列
+    HH_rt = np.zeros((HH_num, teamH_num)) - 1  # 各工程队对应的修复时间
+
+    j_team = 0  # 当前待分配的工程队索引
+    for i in range(HH_num):
+        HH_rp[i, j_team] = HH[i, 0]  # 将医院分配给当前工程队
+        HH_rt[i, j_team] = HH[i, 1]  # 记录修复时间
+        # 选择累计工作时间最短的工程队接收下一个任务
+        team_total_times = np.sum(HH_rt, axis=0)
+        j_team = np.argmin(team_total_times)
+
+    # 提取各工程队的医院分配和累计时间
+    NN = [HH_rp[:, i][HH_rp[:, i] != -1] for i in range(teamH_num)]  # 各队负责的医院
+    OO = [HH_rt[:, i][HH_rt[:, i] != -1] for i in range(teamH_num)]  # 各队修复时间
+    PP = [np.cumsum(o) for o in OO]  # 各队累计完成时间
+
+    # 合并所有工程队的修复计划
+    HH_line = np.concatenate(NN)       # 所有医院的修复顺序
+    HH_line_rt = np.concatenate(PP)    # 各医院的完成时间
+
+    # 按完成时间升序排列
+    index = np.argsort(HH_line_rt)
+    AHH = np.vstack((HH_line[index], HH_line_rt[index])).T
+
+    # --- 构建区域整体修复计划表 ---
+    BH = np.zeros((AHH.shape[0], 4))
+    BH[:, 1] = AHH[:, 0]  # 第2列：医院ID
+    BH[:, 2] = AHH[:, 1]  # 第3列：完成时间
+
+    # --- 逐步模拟恢复过程 ---
+    htc = HTC.copy()
+    for k in range(BH.shape[0]):
+        hospital_id = int(BH[k, 1])
+        # 该医院修复完成，恢复其震前救治能力
+        htc[hospital_id] = HTC_pre[hospital_id]
+        # 重新计算系统可达性，并归一化
+        A_ave_k, _ = Accessibility_2SFCA(Node_pop, htc, tt, hos_r)
+        BH[k, 3] = A_ave_k / Qpre  # 恢复率
+
+    # 系统恢复时间 = 最后一个医院修复完成的时间
+    TRT = np.max(BH[:, 2])
+
+    # --- 构造功能曲线 ---
+    Q_data_slice = BH[:, [2, 3]]  # 提取完成时间和恢复率
+    Q = np.zeros_like(Q_data_slice)
+    Q[:, 0] = np.sort(Q_data_slice[:, 0])[::-1]  # 时间降序
+    Q[:, 1] = np.sort(Q_data_slice[:, 1])[::-1]  # 恢复率降序
+
+    # 获取唯一时间节点及其在恢复率数组中的索引
+    m, n = np.unique(Q[:, 0], return_index=True)
+
+    # 初始化功能曲线矩阵 (时间轴 + 功能值)
+    FC = np.zeros((2, tk + 1))
+    FC[0, :] = np.arange(tk + 1)  # 时间轴：0 ~ tk
+    # 从震后到第一个修复完成前，功能保持初始水平
+    FC[1, 0: int(np.ceil(m[0]))] = Qpost / Qpre
+
+    # 各修复节点之间的功能值
+    for i in range(len(m) - 1):
+        t_start_step = int(np.ceil(m[i]))
+        t_end_step = int(np.ceil(m[i + 1]))
+        FC[1, t_start_step:t_end_step] = Q[n[i], 1]
+
+    # 最后一个修复节点到模拟结束，功能值保持不变
+    last_t_start = int(np.ceil(m[-1]))
+    last_level = Q[n[-1], 1]
+    FC[1, last_t_start:1000] = last_level
+
+    # 截取前tk个时间步
+    FFC = FC[:, 0:tk]
+
+    # 计算韧性指标 R = 功能曲线下面积 / 完好状态面积
+    R = np.trapz(FFC[1, :], x=np.arange(tk)) / tk
+    return R, FFC, TRT
+
+
+# ========================================================================
+# 模块6：辅助函数
+# ========================================================================
+
+def parse_value_from_raw(cell_value, unit_to_remove=None):
+    """
+    解析原始DataFrame中的单元格值。
+    处理字符串（去除单位）、数字和特殊值（'-'、空值）。
+
+    Parameters:
+        cell_value    : 单元格值（字符串或数字）
+        unit_to_remove : 要去除的单位字符串（当前未使用）
+
+    Returns:
+        float - 解析后的数值，无效值返回NaN
+    """
+    if isinstance(cell_value, str):
+        if cell_value == '-':
+            return np.nan
+        # 用正则表达式去除所有非数字字符（保留小数点和负号）
+        cleaned_str = re.sub(r'[^\d.\-]', '', cell_value)
+        return float(cleaned_str) if cleaned_str else np.nan
+    elif isinstance(cell_value, (int, float)):
+        return float(cell_value)
+    return np.nan
+
+
+def ensure_list_length(lst, length, fill_value=None):
+    """确保列表长度达到指定值，不足时用fill_value填充。"""
+    while len(lst) < length:
+        lst.append(fill_value)
+
+
+# ========================================================================
+# 模块7：震后科室可用性计算
+# ========================================================================
+
+def DepartmentAvailability(raw_df, FragilitiesParameters, PFA, PFV, PFD, IDR, E_waibu):
+    """
+    基于地震易损性曲线计算各类医疗科室的失效概率。
+    通过46类建筑和设备构件的易损性参数，结合地震工程需求参数（EDP），
+    逐层计算供电、暖通、医疗气体等子系统，最终得到CT室/DR室/OR室/病床的失效概率。
+
+    Parameters:
+        raw_df               : DataFrame - 构件易损性数据表（46行，含θ和β参数）
+        FragilitiesParameters : ndarray - 各构件的易损性参数组数
+        PFA, PFV, PFD, IDR   : float - 各类地震工程需求参数
+        E_waibu              : float - 外部供电可用概率
+
+    Returns:
+        fp_DR  : float - DR室失效概率
+        fp_CT  : float - CT室失效概率
+        fp_OR  : float - OR室失效概率
+        fp_BED : float - 病床失效概率
+    """
+    component = []
+
+    # --- 遍历46类构件，计算各自的失效概率 ---
+    for i in range(46):
+        excel_row_index = i + 2  # Excel行号（跳过标题行）
+        row_data = []
+
+        # 获取构件名称和类型
+        comp_name = raw_df.iloc[excel_row_index, 1]
+        comp_type = raw_df.iloc[excel_row_index, 2]
+        row_data.append(comp_name)
+        row_data.append(comp_type)
+
+        probabilities = []
+
+        # 根据构件类型（PFA/PFV/PFD/IDR）和易损性参数，计算超越概率
+        # 采用对数正态分布：P(DS|EDP) = Φ((1/β) × ln(EDP/θ))
+        num_params = int(FragilitiesParameters[i])  # 该构件的参数组数
+
+        if comp_type == 'PFA':
+            for j in range(1, num_params + 1):
+                beta = parse_value_from_raw(raw_df.iloc[excel_row_index, 10 - j])
+                theta_y = parse_value_from_raw(raw_df.iloc[excel_row_index, 7 - j])
+                probabilities.append(norm.cdf(1 / beta * np.log(PFA / theta_y)))
+
+        elif comp_type == 'PFV':
+            for j in range(1, num_params + 1):
+                beta = parse_value_from_raw(raw_df.iloc[excel_row_index, 10 - j])
+                theta_y = parse_value_from_raw(raw_df.iloc[excel_row_index, 7 - j])
+                probabilities.append(norm.cdf(1 / beta * np.log(PFV / theta_y)))
+
+        elif comp_type == 'PFD':
+            for j in range(1, num_params + 1):
+                beta = parse_value_from_raw(raw_df.iloc[excel_row_index, 10 - j])
+                theta_y = parse_value_from_raw(raw_df.iloc[excel_row_index, 7 - j])
+                probabilities.append(norm.cdf(1 / beta * np.log(PFD / theta_y)))
+
+        elif comp_type == 'IDR':
+            for j in range(1, num_params + 1):
+                beta = parse_value_from_raw(raw_df.iloc[excel_row_index, 10 - j])
+                theta_y = parse_value_from_raw(raw_df.iloc[excel_row_index, 7 - j])
+                probabilities.append(norm.cdf(1 / beta * np.log(IDR / theta_y)))
+
+        row_data.append(probabilities)  # 各损伤状态的超越概率列表
+
+        # 取最小值作为构件失效概率（保守估计）
+        failure_prob = np.nanmin(probabilities)
+        row_data.append(failure_prob)       # 构件失效概率
+
+        # 组件可用概率 = 1 - 失效概率
+        availability_prob = 1 - failure_prob
+        row_data.append(availability_prob)  # 组件可用概率
+
+        component.append(row_data)
+
+    # ==================== 计算各子系统失效概率 ====================
+
+    # --- 供电系统（PS）失效概率 ---
+    # MATLAB索引: 27(外部供电), 24(配电盘1), 25(配电盘2), 26(备用电源)
+    # Python索引: 26, 23, 24, 25
+    fp_PS = PS(E_waibu, E_waibu, component[26][4], component[23][4], component[24][4], component[25][4])
+
+    # --- 各子系统共用的电源中断概率 ---
+    # 外部供电故障 AND 市电配电故障
+    P_PowerInterruption = (1 - E_waibu) * component[26][3]
+    E_PowerInterruption = 1 - P_PowerInterruption  # 供电可用概率
+
+    # --- 暖通系统（HVAC）失效概率 ---
+    # MATLAB索引: 16-23 → Python索引: 15-22，加上1-fp_PS作为供电输入
+    fp_HVAC = HVAC(component[15][4], component[16][4], component[17][4], component[18][4], component[19][4],
+                   component[20][4], component[21][4], component[22][4], 1 - fp_PS)
+
+    # --- 医疗气体系统（MGP）失效概率 ---
+    # 气源(45)、空气压缩机(16)、输气管道(10)、供电(1-fp_PS)
+    fp_MGP = MGP(component[45][4], component[45][4], component[16][4], component[10][4], 1 - fp_PS)
+
+    # --- DR室失效概率 ---
+    # 建筑空间(2,0,1-fp_HVAC)、供电(E_PowerInterruption)、设备(28,39,29,42,44)、配电(25)
+    fp_DR = DR(component[2][4], component[0][4], 1 - fp_HVAC, E_PowerInterruption, component[28][4], component[39][4],
+               component[29][4], component[42][4], component[44][4], component[25][4])
+
+    # --- CT室失效概率 ---
+    # 建筑空间(2,0,1-fp_HVAC)、供电(E_PowerInterruption)、设备(28,39,43,42)、配电(23)
+    fp_CT = CT(component[2][4], component[0][4], 1 - fp_HVAC, E_PowerInterruption, component[28][4], component[39][4],
+               component[43][4], component[42][4], component[23][4])
+
+    # --- OR室（手术室）失效概率 ---
+    # 建筑空间(2,0,1-fp_HVAC)、设备(41,38,36,44,37,33,35,39)、供电(1-fp_PS,39)、气体(1-fp_MGP)
+    fp_OR = OR(component[2][4], component[0][4], 1 - fp_HVAC, component[41][4], component[38][4], component[36][4],
+               component[44][4], component[37][4], component[33][4], component[35][4], 1 - fp_PS, component[39][4],
+               1 - fp_MGP)
+
+    # --- 病床失效概率 ---
+    # 直接取病床构件(42)的失效概率
+    fp_BED = component[42][3]
+
+    return fp_DR, fp_CT, fp_OR, fp_BED
+
+
+# ========================================================================
+# 模块8：MCS随机模拟震后可用科室数量
+# ========================================================================
+
+def AvailableDepartmentNumber_randomness(data_floor, raw_hospital, raw_dedis, raw_EDP, EDP1, EDP2, EDP3, EDP4,
+                                         InfrasAvail, Nmcs, numHos):
+    """
+    蒙特卡洛模拟（MCS）震后各医院可用医疗科室数量。
+    对每家医院每个楼层的科室，通过构件易损性分析得到失效概率后，
+    进行1000次随机抽样，得到震后可用科室数量的概率分布。
+
+    Parameters:
+        data_floor   : ndarray - 医院楼层信息
+        raw_hospital : list - 医院原始数据（含表头）
+        raw_dedis    : list - 科室分布原始数据（含表头）
+        raw_EDP      : list - EDP原始数据（含表头）
+        EDP1~EDP4    : int - EDP在数据表中的列索引
+        InfrasAvail  : ndarray - 外部基础设施可用性
+        Nmcs         : int - MCS模拟次数
+        numHos       : int - 医院数量
+
+    Returns:
+        MedicalDepartment : list - 各医院震后可用科室数量（含Nmcs次模拟结果）
+        Department_A      : list - 各楼层科室的不可用概率
+    """
+    # 读取构件地震易损性参数数据
+    current_path = os.path.dirname(os.path.abspath(__file__))
+    df_fragility = pd.read_excel(os.path.join(current_path, '构件地震易损性数据.xlsx'), sheet_name='Sheet4', header=None)
+
+    # FragilitiesParameters：各构件的易损性参数组数（对应不同损伤状态的控制点数）
+    FragilitiesParameters = np.array(
+        [3, 1, 3, 3, 2, 2, 1, 1, 2, 1, 2, 2, 2, 2, 1, 1, 1, 1, 2] + [1] * 11 + [2] + [1] * 5 + [2, 2] + [1] * 8)
+
+    # 初始化三个核心变量（深拷贝）
+    Department = deepcopy(raw_dedis)      # 科室分布数据（将扩展EDP列）
+    Department_A = deepcopy(raw_dedis)     # 科室不可用概率
+    Department_post = deepcopy(raw_dedis)  # 震后可用科室数量（MCS结果）
+
+    # 扩展表头
+    ensure_list_length(Department[0], 11)
+    Department[0][7:11] = ['PFA_1', 'PFV_1', 'PFD_1', 'IDR_1']  # EDP均值
+    ensure_list_length(Department_A[0], 11)
+    Department_A[0][7:11] = ['DR室不可用性', 'CT室不可用性', 'OR室不可用性', '病床不可用性']
+    ensure_list_length(Department_post[0], 11)
+    Department_post[0][7:11] = ['DR室/个', 'CT室/个', 'OR室/个', '病床/个']
+
+    # 预计算各医院楼层的累计起始索引
+    floor_cumsum = np.cumsum(data_floor[:, 2])
+
+    # --- 为每个科室分配其所在楼层的EDP均值和外部供电可用性 ---
+    for i in range(1, len(raw_dedis)):
+        for j in range(numHos):
+            if raw_hospital[j + 1][0] == Department[i][0]:  # 医院名称匹配
+                k = Department[i][2]  # 科室所在楼层
+                # 计算该楼层在EDP数据表中的行索引
+                start_row_index = floor_cumsum[j - 1] if j > 0 else 0
+                edp_row = int(start_row_index + k + 1)
+                ensure_list_length(Department[i], 12)
+                Department[i][7] = raw_EDP[edp_row][EDP1 - 1]   # PFA均值
+                Department[i][8] = raw_EDP[edp_row][EDP2 - 1]   # PFV均值
+                Department[i][9] = raw_EDP[edp_row][EDP3 - 1]   # PFD均值
+                Department[i][10] = raw_EDP[edp_row][EDP4 - 1]  # IDR均值
+                Department[i][11] = InfrasAvail[j, 0]           # 外部供电可用性
+
+    # --- 计算各楼层医疗科室的不可用概率 ---
+    for i in range(1, len(raw_dedis)):
+        ensure_list_length(Department_A[i], 11)
+        # 调用DepartmentAvailability计算各科室失效概率
+        Department_A[i][7], Department_A[i][8], Department_A[i][9], Department_A[i][10] = DepartmentAvailability(
+            df_fragility, FragilitiesParameters,
+            Department[i][7], Department[i][8], Department[i][9], Department[i][10], Department[i][11]
+        )
+
+    # --- MCS随机模拟：生成各科室震后可用数量的概率分布 ---
+    for i in range(1, len(raw_dedis)):
+        # 初始化Nmcs次模拟结果数组
+        dr_post_mcs = np.zeros((Nmcs, 1))
+        ct_post_mcs = np.zeros((Nmcs, 1))
+        or_post_mcs = np.zeros((Nmcs, 1))
+        bed_post_mcs = np.zeros((Nmcs, 1))
+
+        # 提取该楼层的科室数量和可用概率
+        num_dr = int(Department[i][3])
+        num_ct = int(Department[i][4])
+        num_or = int(Department[i][5])
+        num_bed = int(Department[i][6])
+
+        prob_dr_available = 1 - Department_A[i][7]   # DR室可用概率
+        prob_ct_available = 1 - Department_A[i][8]   # CT室可用概率
+        prob_or_available = 1 - Department_A[i][9]   # OR室可用概率
+        prob_bed_available = 1 - Department_A[i][10] # 病床可用概率
+
+        # 进行Nmcs次蒙特卡洛模拟
+        for k in range(Nmcs):
+            # 每个科室独立进行伯努利试验：随机数 < 可用概率 → 该科室可用
+            dr_post_mcs[k, 0] = np.sum(np.random.rand(num_dr) < prob_dr_available)
+            ct_post_mcs[k, 0] = np.sum(np.random.rand(num_ct) < prob_ct_available)
+            or_post_mcs[k, 0] = np.sum(np.random.rand(num_or) < prob_or_available)
+            bed_post_mcs[k, 0] = np.sum(np.random.rand(num_bed) < prob_bed_available)
+
+        # 保存MCS结果
+        ensure_list_length(Department_post[i], 11)
+        Department_post[i][7] = dr_post_mcs
+        Department_post[i][8] = ct_post_mcs
+        Department_post[i][9] = or_post_mcs
+        Department_post[i][10] = bed_post_mcs
+
+    # --- 汇总各医院所有楼层的可用科室数量 ---
+    MedicalDepartment = deepcopy(raw_hospital)
+    ensure_list_length(MedicalDepartment[0], 9)
+    MedicalDepartment[0][5:9] = ['震后DR室/个', '震后CT室/个', '震后OR室/个', '震后病床/个']
+
+    for j in range(numHos):
+        for k in range(Nmcs):
+            if k == 0:
+                # 初始化累加器
+                ensure_list_length(MedicalDepartment[j + 1], 9)
+                MedicalDepartment[j + 1][5] = np.zeros((Nmcs, 1))
+                MedicalDepartment[j + 1][6] = np.zeros((Nmcs, 1))
+                MedicalDepartment[j + 1][7] = np.zeros((Nmcs, 1))
+                MedicalDepartment[j + 1][8] = np.zeros((Nmcs, 1))
+
+            # 累加该医院所有楼层的可用科室数
+            for i in range(1, len(raw_dedis)):
+                if MedicalDepartment[j + 1][0] == Department_post[i][0]:
+                    MedicalDepartment[j + 1][5][k, 0] += Department_post[i][7][k, 0]  # DR
+                    MedicalDepartment[j + 1][6][k, 0] += Department_post[i][8][k, 0]  # CT
+                    MedicalDepartment[j + 1][7][k, 0] += Department_post[i][9][k, 0]  # OR
+                    MedicalDepartment[j + 1][8][k, 0] += Department_post[i][10][k, 0] # 病床
+
+    return MedicalDepartment, Department_A
+
+
+# ========================================================================
+# 模块9：EDP样本扩充（对数正态分布）
+# ========================================================================
+
+def EDP_MatrixExtension(EDPs):
+    """
+    将少量地震动的EDP样本扩充至大量随机样本。
+    假设ln(EDP)服从多元正态分布，通过特征值分解生成新的随机样本。
+
+    Parameters:
+        EDPs : ndarray, shape (n_gm, n_var) - 原始EDP矩阵
+               n_gm=20（原始地震动数），n_var=4×楼层数
+
+    Returns:
+        W : ndarray, shape (1000, n_var) - 扩充后的EDP矩阵
+    """
+    num_realization = 1000  # 目标样本数
+
+    # Step 1: 取自然对数（确保正值）
+    if np.any(EDPs <= 0):
+        raise ValueError("EDP values must be positive for log-transformation.")
+    lnEDPs = np.log(EDPs)
+
+    n_gm, n_var = lnEDPs.shape
+
+    # Step 2: 计算对数EDP的均值向量
+    lnEDPs_mean = np.mean(lnEDPs, axis=0)
+
+    # Step 3: 计算协方差矩阵（按列计算变量）
+    lnEDPs_cov = np.cov(lnEDPs, rowvar=False)
+
+    # Step 4: 计算协方差矩阵的秩（处理秩亏情况）
+    lnEDPs_cov_rank = np.linalg.matrix_rank(lnEDPs_cov, tol=1e-10)
+
+    # Step 5: 不做协方差膨胀（与原始MATLAB代码一致）
+    lnEDPs_cov_inflated = lnEDPs_cov
+
+    # Step 6: 特征值分解
+    D2_total, L_total = np.linalg.eigh(lnEDPs_cov_inflated)
+
+    # Step 7: 提取非零特征值对应的子空间
+    if lnEDPs_cov_rank >= n_var:
+        L_use = L_total  # 满秩，使用全部
+        D2_use = D2_total
+    else:
+        idx = slice(-lnEDPs_cov_rank, None)  # 取最后rank个（最大）
+        L_use = L_total[:, idx]
+        D2_use = D2_total[idx]
+
+    # Step 8: 构造 Λ^(1/2) = L_use @ diag(sqrt(D2_use))
+    D_use = np.diag(np.sqrt(np.maximum(D2_use, 0)))  # 防止负特征值
+
+    # Step 9: 生成标准正态随机数
+    if lnEDPs_cov_rank >= n_var:
+        U = np.random.randn(n_var, num_realization)
+    else:
+        U = np.random.randn(lnEDPs_cov_rank, num_realization)
+
+    # Step 10: 生成新样本 Z = L_use @ D_use @ U + mean
+    Lambda = L_use @ D_use
+    Z = Lambda @ U + lnEDPs_mean[:, np.newaxis]
+
+    # Step 11: 指数还原到原始尺度
+    W = np.exp(Z).T
+
+    return W
+
+
+# ========================================================================
+# 模块10：读取韧性评估参数（从Excel读取，替代硬编码）
+# ========================================================================
+
+def load_resilience_parameters(current_path):
+    """
+    从"韧性指标目标值及韧性等级划分.xlsx"读取韧性评估参数。
+    包括各地震水准的目标值和韧性等级划分区间。
+
+    Parameters:
+        current_path : str - 代码文件所在目录（用于定位Excel文件）
+
+    Returns:
+        target_F_loss       : float - 功能损失目标值
+        target_recoverytime : float - 恢复时间目标值（天）
+        Interval_F_loss     : ndarray - 功能损失指标等级区间
+        Interval_recoverytime : ndarray - 恢复时间指标等级区间
+        level_classify_matrix : ndarray - 韧性等级判定矩阵
+    """
+    # 读取韧性指标目标值
+    df_target = pd.read_excel(os.path.join(current_path, '韧性指标目标值及韧性等级划分.xlsx'),
+                              sheet_name='韧性指标目标值', header=0)
+    # 表结构：韧性指标 | 指标名称 | 目标值
+    # 提取功能损失目标值和恢复时间目标值
+    target_F_loss = float(df_target[df_target['指标名称'] == '功能损失']['目标值'].values[0])
+    target_recoverytime = float(df_target[df_target['指标名称'] == '恢复时间(天)']['目标值'].values[0])
+
+    # 读取韧性等级划分区间
+    df_level = pd.read_excel(os.path.join(current_path, '韧性指标目标值及韧性等级划分.xlsx'),
+                             sheet_name='韧性等级划分', header=0)
+    # 表结构：韧性等级 | 功能损失韧性指标 | 恢复时间韧性指标
+    # 示例数据：一级(≤0.8, ≤0.9)  二级(0.8-1.1, 0.9-1.2)  三级(>1.1, >1.2)
+
+    num_levels = len(df_level)
+
+    # 解析等级区间边界
+    Interval_F_loss = np.zeros((num_levels, 2))
+    Interval_recoverytime = np.zeros((num_levels, 2))
+    level_labels = []
+
+    for idx in range(num_levels):
+        level_labels.append(str(df_level.iloc[idx, 0]))  # 韧性等级名称
+
+        # 解析功能损失区间（如 "≤0.8"、"0.8-1.1"、">1.1"）
+        f_str = str(df_level.iloc[idx, 1])
+        Interval_F_loss[idx, 0], Interval_F_loss[idx, 1] = parse_interval(f_str)
+
+        # 解析恢复时间区间
+        t_str = str(df_level.iloc[idx, 2])
+        Interval_recoverytime[idx, 0], Interval_recoverytime[idx, 1] = parse_interval(t_str)
+
+    # 构建韧性等级判定矩阵
+    # 行：功能损失指标等级索引；列：恢复时间指标等级索引
+    # 值：韧性等级编号（1=一级, 2=二级, 3=三级）
+    # 规则：取两个指标中等级较低（编号较大）的值
+    level_classify_matrix = np.zeros((num_levels, num_levels), dtype=int)
+    for i in range(num_levels):
+        for j in range(num_levels):
+            level_classify_matrix[i, j] = max(i + 1, j + 1)  # 取等级较低者（编号较大）
+
+    return target_F_loss, target_recoverytime, Interval_F_loss, Interval_recoverytime, level_classify_matrix, level_labels
+
+
+def parse_interval(interval_str):
+    """
+    解析等级区间字符串为(下界, 上界)元组。
+
+    Parameters:
+        interval_str : str - 区间字符串，如 "≤0.8"、"0.8-1.1"、">1.1"
+
+    Returns:
+        (low, high) : tuple - 区间下界和上界
+    """
+    interval_str = interval_str.strip()
+
+    if interval_str.startswith('≤') or interval_str.startswith('<='):
+        # "≤0.8" → (0, 0.8)
+        value = float(interval_str.lstrip('≤<=').strip())
+        return (0, value)
+    elif interval_str.startswith('>') or interval_str.startswith('>='):
+        # ">1.1" → (1.1, +∞)
+        value = float(interval_str.lstrip('>').strip())
+        return (value, np.inf)
+    elif '-' in interval_str:
+        # "0.8-1.1" → (0.8, 1.1)
+        parts = interval_str.split('-')
+        return (float(parts[0].strip()), float(parts[1].strip()))
+    else:
+        # 单个数值，视为精确匹配
+        value = float(interval_str)
+        return (value, value)
+
+
+# ========================================================================
+# 主函数：医疗系统韧性评估完整流程
+# ========================================================================
+
+def main(currentFolder):
+    """
+    医疗系统韧性评估主函数。
+    完成从数据读取、EDP扩充、科室可用性分析、救治能力计算、
+    恢复过程模拟到韧性等级评定的完整计算流程。
+
+    Parameters:
+        currentFolder : str - 算例数据目录路径（包含"模型文件"子目录）
+
+    Returns:
+        str - 执行状态（"ok"表示成功）
+    """
+    print("currentFolder:", currentFolder)
+
+    # 创建结果输出目录
+    results_path = os.path.join(currentFolder, '结果文件')
+    print("results_path:", results_path)
+    os.makedirs(results_path, exist_ok=True)
+
+    # 初始化日志文件
+    output_log_path = os.path.join(currentFolder, 'output.txt')
+    with open(output_log_path, 'w', encoding='utf-8') as fid:
+        timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        fid.write(f'[{timestamp}] 开始执行...\n')
+
+        # 开始计时
+        tic = time.time()
+        np.random.seed(0)  # 固定随机种子，保证结果可重复
+
+        # ================================================================
+        # 第1步：读取基础输入数据
+        # ================================================================
+        model_files_path = os.path.join(currentFolder, '模型文件')
+
+        # 医院基本信息（名称、等级、经纬度、楼层数）
+        df_floor = pd.read_excel(os.path.join(model_files_path, '1 医疗系统基础信息.xlsx'),
+                                 sheet_name='区域医疗医院基本信息', header=None)
+        data_floor = df_floor.iloc[1:, 2:].to_numpy(dtype=float)
+
+        # 科室分布（医院名、楼层、DR/CT/OR/病床数量）
+        df_dedis = pd.read_excel(os.path.join(model_files_path, '1 医疗系统基础信息.xlsx'),
+                                 sheet_name='区域医疗医院科室分布', header=None)
+        data_dedis = df_dedis.iloc[1:, 1:7].to_numpy(dtype=float)
+        raw_dedis = df_dedis.values.tolist()
+
+        # 楼层工程需求参数（EDP原始数据，含表头）
+        df_EDP = pd.read_excel(os.path.join(model_files_path, '1 医疗系统基础信息.xlsx'),
+                               sheet_name='区域医疗医院楼层工程需求参数', header=None)
+        raw_EDP = df_EDP.values.tolist()
+        data_EDP = df_EDP.iloc[2:, 1:].to_numpy(dtype=float)
+
+        # 各医院震前科室数量
+        df_A1 = pd.read_excel(os.path.join(model_files_path, '1 医疗系统基础信息.xlsx'),
+                              sheet_name='区域医疗医疗科室数量', header=None)
+        raw_A1 = df_A1.values.tolist()
+
+        # 各医院震前医务人员数量
+        df_A2 = pd.read_excel(os.path.join(model_files_path, '1 医疗系统基础信息.xlsx'),
+                              sheet_name='区域医疗医务人员数量', header=None)
+        raw_A2 = df_A2.values.tolist()
+
+        # 人口数据（各受灾点人口数）
+        Node_pop_df = pd.read_excel(os.path.join(model_files_path, '1 医疗系统基础信息.xlsx'),
+                                    sheet_name='人口数据', header=0)
+        Node_pop = Node_pop_df.iloc[:, 3].to_numpy(dtype=float)
+
+        # 通行时间矩阵（各受灾点到各医院）
+        traveltime = pd.read_excel(os.path.join(model_files_path, '1 医疗系统基础信息.xlsx'),
+                                   sheet_name='区域医院通行距离（时间）', header=0).to_numpy()
+
+        # 外部市政供电系统可用性
+        InfrasAvail_df = pd.read_excel(os.path.join(model_files_path, '3 其他输入数据.xlsx'),
+                                       sheet_name='区域基础设施可用性', header=0)
+        InfrasAvail = InfrasAvail_df.iloc[0:, 1:].to_numpy(dtype=float)
+
+        # 各医院在各损伤状态下的修复时间
+        recoverytime1_df = pd.read_excel(os.path.join(model_files_path, '2 震后医院修复时间.xlsx'),
+                                         sheet_name='医院修复时间', header=None)
+        recoverytime1 = recoverytime1_df.iloc[1:, 1:].to_numpy(dtype=float)
+        RTstructure_med = recoverytime1[:]       # 修复时间均值
+        RTstructure_std = np.zeros_like(RTstructure_med)  # 修复时间标准差（当前为0）
+
+        # ================================================================
+        # 第2步：参数设置
+        # ================================================================
+        severitylevel = np.array([0.2, 0.3, 0.5])  # 伤情严重系数（轻/中/重）
+        numNode = len(Node_pop)    # 受灾点数量
+        numHos = len(data_floor)   # 医院数量
+        Nmcs = 1000                # MCS蒙特卡洛模拟次数
+        team = 3                   # 修复工程队数量
+        tk = 500                   # 模拟时间步数（天）
+
+        # ================================================================
+        # 第3步：输入数据一致性检查
+        # ================================================================
+        floor_cumsum = [int(x) for x in np.cumsum(data_floor[:, 2])]
+
+        # 验证科室分布数据与科室数量数据一致
+        AA_exam = np.zeros((numHos, 4))
+        AA_exam[0, :] = np.sum(data_dedis[0:floor_cumsum[0], 2:6], axis=0)
+        for i in range(1, numHos):
+            start_row = floor_cumsum[i - 1]
+            end_row = floor_cumsum[i]
+            AA_exam[i, :] = np.sum(data_dedis[start_row:end_row, 2:6], axis=0)
+
+        data_A1_numeric = df_A1.iloc[1:, 1:].to_numpy(dtype=float)
+        if np.sum(np.sum(AA_exam - data_A1_numeric)) != 0:
+            print('医疗科室数据输入不一致')
+        else:
+            print('医疗科室数据输入一致')
+
+        # 震前医疗资源数量
+        A2 = df_A2.iloc[1:, 1:].to_numpy(dtype=float)  # 医务人员
+        A1 = df_A1.iloc[1:, 1:].to_numpy(dtype=float)  # 科室数量
+
+        # ================================================================
+        # 第4步：提取各医院的EDP数据
+        # ================================================================
+
+        # 构建每家医院在EDP数据中的行索引范围
+        edp_start_end = np.zeros((2, numHos), dtype=int)
+        cumulative_floors = np.cumsum(data_floor[:, 2])
+        for i in range(numHos):
+            end_row_1based = cumulative_floors[i]
+            start_row_1based = end_row_1based - data_floor[i, 2] + 1
+            edp_start_end[0, i] = start_row_1based - 1  # 0-based起始行
+            edp_start_end[1, i] = end_row_1based         # 0-based结束行（不含）
+
+        # 提取20条地震动的PFA/PFV/PFD/IDR数据
+        numGM = 20
+        PFA = [None] * numHos
+        PFV = [None] * numHos
+        PFD = [None] * numHos
+        IDR = [None] * numHos
+
+        for i in range(numHos):
+            start_row = edp_start_end[0, i]
+            end_row = edp_start_end[1, i]
+            data_block = data_EDP[start_row:end_row, 1:]  # 去掉第一列
+            k_i = data_block.shape[0]  # 该医院楼层数
+            # 每4列一组，分别对应PFA/PFV/PFD/IDR，转置后shape为(numGM, k_i)
+            PFA[i] = data_block[:, 0::4].T
+            PFV[i] = data_block[:, 1::4].T
+            PFD[i] = data_block[:, 2::4].T
+            IDR[i] = data_block[:, 3::4].T
+
+        # 计算20条地震动的EDP均值
+        PFA_ave = [np.mean(PFA[i], axis=0) for i in range(numHos)]
+        PFV_ave = [np.mean(PFV[i], axis=0) for i in range(numHos)]
+        PFD_ave = [np.mean(PFD[i], axis=0) for i in range(numHos)]
+        IDR_ave = [np.mean(IDR[i], axis=0) for i in range(numHos)]
+
+        # 用EDP均值替换raw_EDP中对应的列（用于后续科室可用性计算）
+        raw_EDP_input = [copy.deepcopy(row[0:6]) for row in raw_EDP]
+        all_PFA_vals, all_PFV_vals, all_PFD_vals, all_IDR_vals = [], [], [], []
+        for i in range(numHos):
+            all_PFA_vals.extend(PFA_ave[i])
+            all_PFV_vals.extend(PFV_ave[i])
+            all_PFD_vals.extend(PFD_ave[i])
+            all_IDR_vals.extend(IDR_ave[i])
+
+        edp_mean_matrix = np.column_stack([all_PFA_vals, all_PFV_vals, all_PFD_vals, all_IDR_vals])
+        num_data_rows = edp_mean_matrix.shape[0]
+        assert len(raw_EDP_input) - 2 == num_data_rows, "EDP数据行数与raw_EDP不匹配！"
+
+        for row_idx in range(num_data_rows):
+            raw_EDP_input[2 + row_idx][2] = edp_mean_matrix[row_idx, 0]  # PFA均值
+            raw_EDP_input[2 + row_idx][3] = edp_mean_matrix[row_idx, 1]  # PFV均值
+            raw_EDP_input[2 + row_idx][4] = edp_mean_matrix[row_idx, 2]  # PFD均值
+            raw_EDP_input[2 + row_idx][5] = edp_mean_matrix[row_idx, 3]  # IDR均值
+
+        # ================================================================
+        # 第5步：EDP样本扩充（20条 → 1000条）
+        # ================================================================
+        PFA_ex = [None] * numHos
+        PFV_ex = [None] * numHos
+        PFD_ex = [None] * numHos
+        IDR_ex = [None] * numHos
+
+        for i in range(numHos):
+            k_i = int(data_floor[i, 2])
+            # 拼接四类EDP为一个矩阵
+            EDP_original = np.hstack([PFA[i], PFV[i], PFD[i], IDR[i]])  # (20, 4*k_i)
+            # 使用对数正态分布扩充至1000条
+            EDPs_extended = EDP_MatrixExtension(EDP_original)  # (1000, 4*k_i)
+            # 分割回四类指标
+            PFA_ex[i] = EDPs_extended[:, 0:k_i]
+            PFV_ex[i] = EDPs_extended[:, k_i:2 * k_i]
+            PFD_ex[i] = EDPs_extended[:, 2 * k_i:3 * k_i]
+            IDR_ex[i] = EDPs_extended[:, 3 * k_i:4 * k_i]
+
+        # ================================================================
+        # 第6步：震后可用医疗科室数量（MCS模拟）
+        # ================================================================
+        print('震后可用医疗科室数量开始计算')
+        EDP1, EDP2, EDP3, EDP4 = 3, 4, 5, 6  # EDP在数据表中的列索引
+        MedicalDepartment, _ = AvailableDepartmentNumber_randomness(
+            data_floor, raw_A1, raw_dedis, raw_EDP, EDP1, EDP2, EDP3, EDP4,
+            InfrasAvail[:, [0]], Nmcs, numHos
+        )
+
+        # ================================================================
+        # 第7步：震后可工作医务人员数量（基于建筑损伤状态DS）
+        # ================================================================
+        print('震后可工作医务人员数量开始计算')
+
+        # 计算每家医院在1000次MCS中的最大层间位移角（MIDR）
+        MIDR = []
+        for i in range(numHos):
+            midr_i = np.max(IDR_ex[i], axis=1)  # 每次MCS取各楼层最大IDR
+            MIDR.append(midr_i)
+
+        # 根据MIDR判定建筑损伤状态DS（1=完好, 2=轻微, 3=中等, 4=严重, 5=完全破坏）
+        DS = []
+        for i in range(numHos):
+            midr = MIDR[i]
+            ds_i = np.ones_like(midr, dtype=int)  # 默认DS=1
+            ds_i[midr >= 1 / 550] = 2  # IDR ≥ 1/550 → 轻微
+            ds_i[midr >= 1 / 250] = 3  # IDR ≥ 1/250 → 中等
+            ds_i[midr >= 1 / 120] = 4  # IDR ≥ 1/120 → 严重
+            ds_i[midr >= 1 / 50] = 5   # IDR ≥ 1/50  → 完全破坏
+            DS.append(ds_i)
+
+        # 根据DS分配医务人员伤亡率
+        ds_to_params = {
+            1: [0.0, 0.0, 0.0, 0.0],      # 完好：无伤亡
+            2: [0.0005, 0.0, 0.00005, 0.0],  # 轻微
+            3: [0.001, 0.0, 0.0001, 0.0],     # 中等
+            4: [0.005, 0.0, 0.0005, 0.0],     # 严重
+            5: [0.01, 0.0, 0.005, 0.0]        # 完全破坏
+        }
+
+        cas_rate = []
+        for i in range(numHos):
+            ds_i = DS[i]
+            cr_i = np.zeros((1000, 4))
+            for ds_val in [1, 2, 3, 4, 5]:
+                mask = (ds_i == ds_val)
+                if np.any(mask):
+                    cr_i[mask, :] = ds_to_params[ds_val]
+            cas_rate.append(cr_i)
+        cas_rate = np.array(cas_rate)
+
+        # 计算可工作率 = 1 - 伤亡率
+        working_rate_random = np.zeros((numHos, 1, Nmcs))
+        for i in range(Nmcs):
+            for ii in range(numHos):
+                working_rate_random[ii, 0, i] = 1 - np.random.normal(cas_rate[ii, i, 0], cas_rate[ii, i, 1]) \
+                                                     - np.random.normal(cas_rate[ii, i, 2], cas_rate[ii, i, 3])
+        working_rate_random = np.clip(working_rate_random, 0, 1)
+
+        # 震后可工作医务人员数量
+        medicalstaff_random = np.zeros((numHos, 4, Nmcs))
+        for ii in range(Nmcs):
+            medicalstaff_random[:, :, ii] = np.floor(A2 * working_rate_random[:, :, ii])
+
+        # ================================================================
+        # 第8步：震后医疗资源整合
+        # ================================================================
+        print('震后可医疗资源整合')
+        # AA: 震前资源矩阵 [医生, 护士, 麻醉, 放射医生, 放射科室(DR+CT), 手术室, 病床]
+        AA = np.c_[A2, A1[:, 0] + A1[:, 1], A1[:, 2:4]]
+
+        # AA_random: 震后资源矩阵（含Nmcs次MCS结果）
+        AA_random = np.zeros((numHos, AA.shape[1], Nmcs))
+        for k in range(Nmcs):
+            for j in range(numHos):
+                rad_rooms_1 = MedicalDepartment[j + 1][5][k, 0] + MedicalDepartment[j + 1][6][k, 0]  # DR+CT
+                or_rooms_1 = MedicalDepartment[j + 1][7][k, 0]   # OR
+                beds_1 = MedicalDepartment[j + 1][8][k, 0]       # 病床
+                AA_random[j, :, k] = np.hstack([medicalstaff_random[j, :, k], rad_rooms_1, or_rooms_1, beds_1])
+
+        # ================================================================
+        # 第9步：通行时间矩阵构建
+        # ================================================================
+        print('通行时间开始计算')
+        tt = np.zeros((numNode, numHos))
+        for i in range(numNode):
+            for j in range(numHos):
+                row_idx = numHos * i + j
+                tt[i, j] = traveltime[row_idx, 2]
+
+        # ================================================================
+        # 第10步：震前单体医院救治能力
+        # ================================================================
+        print('震前单体医院救治能力开始计算')
+        HTC_pre_72 = Hospitaltreatmentcapability(AA, 72, numHos)  # 72小时救治能力
+        HTC_pre = np.round(HTC_pre_72) / 72  # 转换为每小时救治能力
+        # 加权救治能力 = 各伤情救治能力 × 对应伤情严重系数
+        HTC_pre_72_with_sev = np.c_[HTC_pre_72, np.sum(np.ones((numHos, 1)) * severitylevel * HTC_pre_72, axis=1)]
+
+        # ================================================================
+        # 第11步：震后医院救治能力（MCS）
+        # ================================================================
+        print('震后医院救治能力开始计算')
+        HTC_random = np.zeros((numHos, 3, Nmcs))   # 每小时救治能力
+        HTC_72_random = np.zeros((numHos, 4, Nmcs)) # 72小时救治能力（第4列为加权值）
+
+        for ii in range(Nmcs):
+            HTC_random[:, :, ii] = Hospitaltreatmentcapability(AA_random[:, :, ii], 1, numHos)
+            HTC_72_random[:, 0:3, ii] = Hospitaltreatmentcapability(AA_random[:, :, ii], 72, numHos)
+            # 严重损伤（DS=4或5）的医院救治能力清零
+            for i in range(numHos):
+                if DS[i][ii] in (4, 5):
+                    HTC_random[i, :3, ii] = 0.0
+                    HTC_72_random[i, :3, ii] = 0.0
+
+        # ================================================================
+        # 第12步：震后系统功能与恢复过程计算
+        # ================================================================
+        print('震后恢复期系统功能开始计算')
+        hos_r = np.ones((numHos, 1)) * 25  # 服务半径：25分钟
+
+        # 震前系统可达性（作为归一化基准）
+        htc_pre_weighted = (HTC_pre * severitylevel).sum(axis=1, keepdims=True)
+        Acc_pre, _ = Accessibility_2SFCA(Node_pop.reshape(-1, 1), htc_pre_weighted, tt, hos_r)
+
+        # 各MCS场景下的系统功能折减值
+        Qre_random = np.zeros((Nmcs, 1))
+        htc_weights = severitylevel.reshape(1, 3)
+
+        for ii in range(Nmcs):
+            htc_1_weighted = (HTC_random[:, :, ii] @ htc_weights.T)
+            Acc, _ = Accessibility_2SFCA(Node_pop.reshape(-1, 1), htc_1_weighted, tt, hos_r)
+            Qre_random[ii, 0] = Acc / Acc_pre  # 功能折减比
+
+        # ================================================================
+        # 第13步：震后恢复时间计算
+        # ================================================================
+        print('震后单体医院恢复时间开始计算')
+
+        # 建筑结构修复时间（基于DS对应的修复时间参数）
+        RT1 = np.zeros((numHos, Nmcs))
+        DS = np.asarray(DS)
+        for ii in range(Nmcs):
+            for i in range(numHos):
+                RT1[i, ii] = abs(np.random.normal(RTstructure_med[i, DS[i, ii] - 1],
+                                                   RTstructure_std[i, DS[i, ii] - 1]))
+
+        # 非结构构件修复时间
+        RTnonstructure_med = np.array([2, 3, 3])    # 修复时间均值
+        RTnonstructure_std = np.array([0.5, 1, 1])   # 修复时间标准差
+        RT2 = np.zeros((numHos, Nmcs))
+        for ii in range(Nmcs):
+            for i in range(numHos):
+                a = np.maximum(np.random.normal(RTnonstructure_med, RTnonstructure_std), 0)
+                # 损失的科室数 × 修复时间 / 5
+                RT2[i, ii] = np.dot((AA[i, 4:7] - AA_random[i, 4:7, ii]), a) / 5
+
+        # 总修复时间 = 结构修复 + 非结构修复 + 1（最小1天）
+        recoverytime = np.round(RT1 + RT2) + 1
+
+        # 修复优先级排序（基于：重要性增益 / 修复时间）
+        HTC_72_random[:, 3, :] = np.einsum('ijk,j->ik', HTC_72_random[:, 0:3, :], severitylevel)
+        with np.errstate(divide='ignore', invalid='ignore'):
+            ID = (HTC_pre_72_with_sev[:, 3].reshape(-1, 1) - HTC_72_random[:, 3, :]) / recoverytime
+        RS = np.argsort(-ID, axis=0)  # 按重要性降序排列
+
+        # 对每个MCS场景模拟恢复过程
+        R_re = np.zeros((Nmcs, 1))    # 韧性指标
+        TRT = np.zeros((Nmcs, 1))     # 系统恢复时间
+        FC = np.zeros((2, tk, Nmcs))  # 功能曲线
+
+        for ii in range(Nmcs):
+            R_re[ii, 0], FC[:, :, ii], TRT[ii] = RECOVERY(
+                RS[:, ii], team, recoverytime[:, ii], Node_pop.reshape(-1, 1),
+                HTC_72_random[:, 3, ii].reshape(-1, 1), HTC_pre_72_with_sev[:, [3]],
+                tt, hos_r, tk, numHos
+            )
+
+        elapsedTime = time.time() - tic
+        print(f'计算耗时：{elapsedTime:.4f} 秒')
+
+        # ================================================================
+        # 第14步：结果数据提取
+        # ================================================================
+
+        # 单体医院功能折减 = 震后救治能力 / 震前救治能力
+        QHos = HTC_72_random[:, 3, :] / HTC_pre_72_with_sev[:, 3].reshape(-1, 1)
+        S_QHos_ave = np.mean(QHos, axis=1)          # 各医院功能折减均值
+        S_QHosFL_ave = 1 - S_QHos_ave               # 各医院功能损失均值
+        S_Qre_ave = np.mean(Qre_random).item()       # 系统功能折减均值
+        S_QreFL_ave = 1.0 - S_Qre_ave               # 系统功能损失均值
+
+        # 选取最接近平均恢复时间的场景作为代表性场景
+        TRT_ave = np.mean(TRT)
+        TRT_dist = np.abs(TRT.flatten() - TRT_ave)
+        temp_row = int(np.argsort(TRT_dist)[0])
+        
+        S_QreFL_ave=1.0-FC[1, 1, temp_row].copy()            # 代表场景的系统功能损失
+        S_TRT = float(TRT[temp_row, 0])                      # 代表场景的系统恢复时间
+        S_FC = FC[:, :, temp_row].copy()                     # 代表场景的功能曲线
+        S_recoverytime = recoverytime[:, temp_row].copy()     # 代表场景的各医院修复时间
+        S_RS = RS[:, temp_row].astype(int).copy()            # 代表场景的修复顺序
+
+        # 构建修复日程表
+        schedule = np.zeros((numHos + 1, tk), dtype=int)
+        schedule[0, :] = np.arange(tk)  # 第一行：时间轴
+
+        # 初始化医院状态矩阵：0=未修复, 1=修复中, 2=已修复
+        hospitalStatus = np.zeros((numHos, tk), dtype=int)
+
+        # 用贪心算法安排工程队施工
+        teamAvailableTime = np.zeros(team, dtype=int)
+        startTime = np.full(numHos, -1, dtype=int)
+        endTime = np.full(numHos, -1, dtype=int)
+
+        for i in range(numHos):
+            hosID = int(S_RS[i])
+            duration = int(S_recoverytime[hosID])
+
+            if duration <= 0:
+                startTime[hosID] = 0
+                endTime[hosID] = -1  # 立即完成
+                continue
+
+            teamIdx = int(np.argmin(teamAvailableTime))
+            startDay = int(teamAvailableTime[teamIdx])
+
+            if startDay >= tk:
+                continue
+
+            endDay = startDay + duration - 1
+            if endDay >= tk:
+                endDay = tk - 1
+
+            teamAvailableTime[teamIdx] = startDay + duration
+            startTime[hosID] = startDay
+            endTime[hosID] = endDay
+
+        # 填充医院状态矩阵
+        for h in range(numHos):
+            if startTime[h] == -1:
+                continue
+            if endTime[h] == -1:
+                hospitalStatus[h, :] = 2  # 立即完成
+            else:
+                startDay = startTime[h]
+                endDay = endTime[h]
+                if startDay < tk:
+                    hospitalStatus[h, startDay:min(endDay + 1, tk)] = 1  # 修复中
+                if endDay + 1 < tk:
+                    hospitalStatus[h, endDay + 1:] = 2  # 已修复
+
+        schedule[1:, :] = hospitalStatus
+
+        # 提取代表性场景的功能曲线和关键时间节点
+        S_FC_plot = S_FC[1, :].copy()
+
+        # 收集各医院修复完成时间节点
+        time_plot_2 = np.zeros(numHos, dtype=int)
+        for h in range(numHos):
+            idx_array = np.where(hospitalStatus[h, :] == 2)[0]
+            time_plot_2[h] = idx_array[0] if idx_array.size > 0 else tk
+
+        time_plot_2.sort()
+        time_plot = np.concatenate(([0], time_plot_2))
+        S_H_situation = hospitalStatus[:, time_plot]
+        S_FC_plot = S_FC[1, time_plot].copy()
+
+        # ================================================================
+        # 第15步：韧性等级评定（从Excel读取参数，替代硬编码）
+        # ================================================================
+
+        # 从Excel文件读取韧性评估参数
+        code_path = os.path.dirname(os.path.abspath(__file__))
+        target_F_loss, target_recoverytime, Interval_F_loss, Interval_recoverytime, \
+            level_classify_matrix, level_labels = load_resilience_parameters(code_path)
+
+        # 计算 R_F = 系统功能损失 / 功能损失目标值
+        R_F = float(S_QreFL_ave / target_F_loss)
+
+        # 计算 R_T = 系统恢复时间 / 恢复时间目标值
+        R_T = float(S_TRT / target_recoverytime)
+
+        # 判断R_F落入哪个等级区间
+        idx_row = None
+        for i in range(Interval_F_loss.shape[0]):
+            low, high = Interval_F_loss[i]
+            if low <= R_F < high:
+                idx_row = i + 1  # 1-based索引
+                break
+        if idx_row is None:
+            idx_row = Interval_F_loss.shape[0]
+
+        # 判断R_T落入哪个等级区间
+        idx_col = None
+        for j in range(Interval_recoverytime.shape[0]):
+            low, high = Interval_recoverytime[j]
+            if low <= R_T < high:
+                idx_col = j + 1  # 1-based索引
+                break
+        if idx_col is None:
+            idx_col = Interval_recoverytime.shape[0]
+
+        # 查询韧性等级判定矩阵
+        resilience_level_idx = level_classify_matrix[idx_row - 1, idx_col - 1]
+        resilience_level = level_labels[resilience_level_idx - 1]
+
+        # ================================================================
+        # 第16步：准备输出数据
+        # ================================================================
+
+        # 单体医院损伤状态（基于EDP均值）
+        output_DS = []
+        hospital_names = [row[0] for row in raw_A1[1:]]
+        for i in range(numHos):
+            midr_val = np.max(IDR_ave[i])
+            if midr_val < 1 / 550:
+                ds_str = "基本完好"
+            elif midr_val < 1 / 250:
+                ds_str = "轻微破坏"
+            elif midr_val < 1 / 120:
+                ds_str = "中等破坏"
+            elif midr_val < 1 / 50:
+                ds_str = "严重破坏"
+            else:
+                ds_str = "完全破坏"
+            output_DS.append(ds_str)
+
+        output_QHos = S_QHosFL_ave.tolist()  # 各医院功能损失
+        output_Qre = float(S_QreFL_ave)      # 系统功能损失
+        output_time_plot = time_plot.tolist()
+        output_FC_plot = S_FC_plot.tolist()
+        output_TRT = [''] * len(time_plot)
+        output_TRT[0] = S_TRT
+
+        # 构建各时间点的医院状态JSON
+        output_H_situation = []
+        for t_idx in range(len(time_plot)):
+            currentStates = S_H_situation[:, t_idx]
+            H_dict = {}
+            for h in range(numHos):
+                hos_key = f"H{h + 1}"
+                if currentStates[h] == 2:
+                    status_str = "完好"
+                else:
+                    status_str = output_DS[h]
+                H_dict[hos_key] = status_str
+            json_str = json.dumps(H_dict, ensure_ascii=False)
+            output_H_situation.append(json_str)
+
+        output_R_F = R_F
+        output_R_T = R_T
+        output_R_F_level = level_labels[idx_row - 1]
+        output_R_T_level = level_labels[idx_col - 1]
+
+        # ================================================================
+        # 第17步：写入输出Excel文件
+        # ================================================================
+        result_excel_path = os.path.join(results_path, '医疗系统输出文件.xlsx')
+        with pd.ExcelWriter(result_excel_path, engine='openpyxl') as writer:
+            # Sheet1: 单体医院损伤状态
+            sheet1_data = [['医院名称', '单体医院损伤状态']] + [[hospital_names[i], output_DS[i]] for i in range(numHos)]
+            pd.DataFrame(sheet1_data).to_excel(writer, sheet_name='单体医院损伤状态', index=False, header=False)
+
+            # Sheet2: 单体医院功能损失
+            sheet2_data = [['医院名称', '单体医院功能损失']] + [[hospital_names[i], output_QHos[i]] for i in range(numHos)]
+            pd.DataFrame(sheet2_data).to_excel(writer, sheet_name='单体医院功能损失', index=False, header=False)
+
+            # Sheet3: 医疗系统功能损失
+            sheet3_data = [['医疗系统功能损失'], [output_Qre]]
+            pd.DataFrame(sheet3_data).to_excel(writer, sheet_name='医疗系统功能损失', index=False, header=False)
+
+            # Sheet4: 医疗系统恢复时间
+            max_len = len(output_time_plot)
+            sheet4_data = [['时间（天）', '震后功能', '医院损伤状态', '医疗系统恢复时间（天）']]
+            for i in range(max_len):
+                row = [
+                    output_time_plot[i],
+                    output_FC_plot[i],
+                    output_H_situation[i],
+                    output_TRT[i] if i < len(output_TRT) else ''
+                ]
+                sheet4_data.append(row)
+            pd.DataFrame(sheet4_data).to_excel(writer, sheet_name='医疗系统恢复时间', index=False, header=False)
+
+            # Sheet5: 医疗系统韧性等级
+            sheet5_data = [
+                ['韧性指标类别', '韧性指标', '指标韧性等级', '韧性等级'],
+                ['震后损失', output_R_F, output_R_F_level, resilience_level],
+                ['恢复时间', output_R_T, output_R_T_level, '']
+            ]
+            pd.DataFrame(sheet5_data).to_excel(writer, sheet_name='医疗系统韧性等级', index=False, header=False)
+
+        # 写入完成日志
+        timestamp = datetime.now().strftime('%Y-%m-%d %H:%M:%S')
+        fid.write(f'[{timestamp}] 执行完成。\n')
+
+    return "ok"
+
+
+# ========================================================================
+# 程序入口
+# ========================================================================
+
+if __name__ == '__main__':
+    current_path = os.path.dirname(os.path.abspath(__file__))
+    parser = argparse.ArgumentParser(description="医疗系统韧性评估")
+    parser.add_argument("path_folder", type=str, help="算例数据目录路径")
+    args = parser.parse_args()
+    path_folder = args.path_folder.strip("'")
+    #path_folder = r'F:\学术相关\5-任务\11-上海软件\python转码代码\2025年12月15日\6-算例测试\浦东区\数据\算例1'
+    print("path_folder:", path_folder)
+    result = main(path_folder)
+    print(f"Script finished with result: {result}")

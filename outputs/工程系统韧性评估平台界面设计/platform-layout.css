@@ -1,0 +1,172 @@
+/* Shared shell: navigation and task input occupy their own grid cells. */
+html, body { min-width: 0; height: 100%; overflow: hidden; }
+body #app.platform-layout {
+  --sidebar-width: 192px;
+  display: grid;
+  width: 100%; height: 100dvh; min-height: 0;
+  grid-template-columns: var(--sidebar-width) 7px minmax(0, 1fr);
+  grid-template-rows: 82px 46px minmax(0, 1fr) 7px var(--assistant-height, auto);
+  grid-template-areas: "header header header" "sidebar vertical context" "sidebar vertical workspace" "sidebar vertical horizontal" "sidebar vertical assistant";
+  overflow: hidden;
+}
+#app.platform-layout > .topbar {
+  grid-area: header;
+  display: grid; grid-template-columns: 320px minmax(0, 1fr) auto;
+  gap: 22px; padding: 0 24px; min-width: 0;
+  border-bottom: 1px solid #d7e3ef; box-shadow: none;
+}
+#app.platform-layout .brand { gap: 12px; }
+#app.platform-layout .brand-copy strong { font-size: 22px; white-space: nowrap; }
+#app.platform-layout .brand-copy span { font-size: 11px; }
+#app.platform-layout .brand-mark { flex: 0 0 42px; width: 42px; height: 42px; border-radius: 10px; }
+#app.platform-layout .system-switch {
+  display: flex; grid-column: auto; order: initial; gap: 5px;
+  justify-content: flex-start; overflow-x: auto; padding: 6px 0;
+  scrollbar-width: thin; min-width: 0;
+}
+#app.platform-layout .system-chip {
+  flex: 0 0 auto; min-width: 0; height: 36px; padding: 0 12px;
+  font-size: 12px; border-radius: 6px;
+}
+#app.platform-layout .system-chip.is-selected {
+  border: 1px solid #2e7ce4; background: #edf5ff; color: #075bc3;
+  box-shadow: inset 0 0 0 1px #2e7ce414;
+}
+#app.platform-layout .system-chip:disabled { color: #6d8199; cursor: default; }
+#app.platform-layout .top-actions { min-width: 0; }
+#app.platform-layout .scenario-status { font-size: 11px; white-space: nowrap; }
+.platform-sidebar {
+  grid-area: sidebar; min-height: 0; overflow: auto;
+  padding: 23px 14px; background: #fff; border-right: 0;
+}
+.platform-resizer {
+  position: relative; touch-action: none; user-select: none;
+  background: #e5edf7; outline: none;
+  transition: background-color 120ms ease;
+}
+.sidebar-resizer { grid-area: vertical; cursor: col-resize; border-inline: 1px solid #d4e0ee; }
+.assistant-resizer { grid-area: horizontal; cursor: row-resize; border-block: 1px solid #b6cce5; }
+.platform-resizer::after {
+  content: ""; position: absolute; border-radius: 3px; background: #9ab3d0;
+  pointer-events: none;
+}
+.sidebar-resizer::after { width: 3px; height: 38px; left: 1px; top: calc(50% - 19px); }
+.assistant-resizer::after { width: 44px; height: 3px; top: 1px; left: calc(50% - 22px); }
+.platform-resizer:hover, .platform-resizer:focus-visible, .platform-resizer.is-dragging { background: #c9ddf5; }
+.platform-resizer:hover::after, .platform-resizer:focus-visible::after, .platform-resizer.is-dragging::after { background: #2474ce; }
+#app[data-resize-axis] { user-select: none; }
+#app[data-resize-axis] * { cursor: inherit !important; user-select: none; }
+#app[data-resize-axis="sidebar"] { cursor: col-resize; }
+#app[data-resize-axis="assistant"] { cursor: row-resize; }
+#app[data-resize-axis="sidebar"] > .sidebar-resizer,
+#app[data-resize-axis="assistant"] > .assistant-resizer { background: #c9ddf5; }
+#app[data-resize-axis="sidebar"] > .sidebar-resizer::after,
+#app[data-resize-axis="assistant"] > .assistant-resizer::after { background: #2474ce; }
+.sidebar-label { margin: 0 14px 16px; font-size: 11px; letter-spacing: 2px; color: #8799ac; }
+#app.platform-layout .module-nav {
+  display: flex; flex-direction: column; align-items: stretch; justify-content: flex-start;
+  height: auto; gap: 10px; min-width: 0;
+}
+#app.platform-layout .module-tab {
+  flex: 0 0 auto; align-self: stretch; width: 100%; min-width: 0; max-width: none; height: 54px;
+  justify-content: flex-start; gap: 12px; padding: 0 13px;
+  border-radius: 8px; border: 1px solid transparent; color: #4c6581; background: transparent;
+}
+#app.platform-layout .module-tab svg { display: block; flex: 0 0 19px; width: 19px; height: 19px; }
+#app.platform-layout .module-tab span { font-size: 14px; white-space: nowrap; }
+#app.platform-layout .module-tab em { display: none; }
+#app.platform-layout .module-tab:hover:not(:disabled) { background: #f1f6fc; color: #1267d9; }
+#app.platform-layout .module-tab.is-active {
+  color: #fff; background: #1267d9; border-color: #1267d9;
+  box-shadow: 0 4px 10px #1267d91c;
+}
+#app.platform-layout .module-tab.is-active:hover { color: #fff; background: #0c5bc5; }
+#app.platform-layout .module-tab:disabled { opacity: .45; cursor: default; }
+#app.platform-layout .module-tab:focus-visible { outline: 2px solid #398df2; outline-offset: 3px; }
+#app.platform-layout > .contextbar {
+  grid-area: context; display: grid; grid-template-columns: minmax(0, 1fr) auto;
+  min-width: 0; padding: 0 22px; gap: 12px; background: #f8fafc;
+}
+#app.platform-layout .project-context { flex-wrap: nowrap; overflow: hidden; }
+#app.platform-layout .project-context strong { white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+#app.platform-layout .project-context svg { flex: 0 0 17px; }
+#app.platform-layout .context-meta { justify-content: flex-end; flex-wrap: nowrap; }
+#app.platform-layout > .workspace {
+  grid-area: workspace; width: 100%; min-width: 0; min-height: 0;
+  overflow: auto; overscroll-behavior: contain;
+}
+#app.platform-layout > .ai-dock {
+  grid-area: assistant; position: relative; inset: auto; z-index: auto;
+  min-width: 0; min-height: 0; height: auto;
+  border-top: 0; box-shadow: none; background: #fff;
+}
+#app.platform-layout.assistant-height-set > .ai-dock { height: 100%; max-height: none; overflow: auto; }
+#app.platform-layout.assistant-height-set > .medical-agent-dock { overflow: auto; }
+#app.platform-layout.assistant-height-set .medical-agent-history[open]:not([hidden]) {
+  position: relative; display: block; flex: 1 1 0; min-height: 25px; overflow: hidden;
+}
+#app.platform-layout.assistant-height-set .medical-agent-history > summary {
+  white-space: nowrap; overflow: hidden; text-overflow: ellipsis;
+}
+#app.platform-layout.assistant-height-set .medical-agent-history[open] > .medical-agent-log {
+  position: absolute; inset: 25px 0 0; min-height: 0; max-height: none; margin-top: 0;
+}
+#app.platform-layout.assistant-height-set .medical-agent-dock:not(:has(.medical-agent-history[open]:not([hidden]))) .prompt-box {
+  flex: 1 1 58px; min-height: 58px; align-items: stretch;
+}
+#app.platform-layout.assistant-height-set .medical-agent-dock .prompt-box textarea { height: auto; max-height: none; align-self: stretch; }
+#app.platform-layout.assistant-height-set .medical-agent-send-area { align-self: flex-end; }
+#app.platform-layout > .ai-dock:not(.medical-agent-dock) {
+  grid-template-columns: 190px minmax(0, 1fr); gap: 20px; padding: 17px 22px;
+}
+#app.platform-layout .assistant-compose { min-width: 0; }
+#app.platform-layout .prompt-box { min-width: 0; }
+#app.platform-layout .prompt-box textarea { min-width: 0; }
+body.case-library #app.platform-layout {
+  grid-template-rows: 82px minmax(0, 1fr);
+  grid-template-areas: "header header header" "sidebar vertical workspace";
+}
+body.case-library #app.platform-layout > .contextbar,
+body.case-library #app.platform-layout > .assistant-resizer,
+body.case-library #app.platform-layout > .ai-dock { display: none; }
+
+@media (max-width: 1500px) {
+  #app.platform-layout > .topbar { grid-template-columns: 295px minmax(0, 1fr); gap: 18px; }
+  #app.platform-layout .top-actions { display: none; }
+  #app.platform-layout .brand-copy strong { font-size: 20px; }
+  #app.platform-layout .system-chip { padding: 0 10px; }
+}
+@media (max-width: 1100px) {
+  body #app.platform-layout { --sidebar-width: 160px; }
+  #app.platform-layout > .topbar { grid-template-columns: 260px minmax(0, 1fr); padding: 0 18px; gap: 14px; }
+  #app.platform-layout .brand-copy strong { font-size: 18px; }
+  #app.platform-layout .brand-mark { width: 35px; height: 35px; flex-basis: 35px; }
+  .platform-sidebar { padding: 20px 10px; }
+  #app.platform-layout .module-tab { gap: 9px; padding: 0 12px; }
+  #app.platform-layout .project-context span { display: none; }
+}
+@media (max-width: 760px) {
+  body #app.platform-layout {
+    --sidebar-width: 88px;
+    grid-template-rows: 112px 44px minmax(0, 1fr) 7px var(--assistant-height, auto);
+  }
+  body.case-library #app.platform-layout { grid-template-rows: 112px minmax(0, 1fr); }
+  #app.platform-layout > .topbar {
+    display: grid; grid-template-columns: minmax(0, 1fr); grid-template-rows: 48px 48px;
+    gap: 0; padding: 7px 12px;
+  }
+  #app.platform-layout .brand-copy strong { font-size: 18px; }
+  #app.platform-layout .system-switch { width: 100%; padding: 3px 0; gap: 4px; }
+  #app.platform-layout .system-chip { height: 32px; padding: 0 10px; }
+  .platform-sidebar { padding: 14px 7px; }
+  .sidebar-label { margin: 0 0 12px; font-size: 10px; text-align: center; letter-spacing: 1px; }
+  #app.platform-layout .module-nav { gap: 8px; }
+  #app.platform-layout .module-tab { flex-direction: column; height: 66px; padding: 9px 2px; gap: 7px; justify-content: center; }
+  #app.platform-layout .module-tab span { font-size: 11px; line-height: 16px; }
+  #app.platform-layout > .contextbar { padding: 0 10px; gap: 8px; }
+  #app.platform-layout .project-context strong { font-size: 12px; }
+  #app.platform-layout .project-context svg, #app.platform-layout .case-save-status { display: none; }
+  #app.platform-layout .context-meta button { min-height: 29px; padding: 5px 7px; font-size: 11px; }
+  #app.platform-layout > .ai-dock:not(.medical-agent-dock) { grid-template-columns: minmax(0, 1fr); gap: 8px; padding: 12px; }
+  #app.platform-layout .case-center { padding: 20px 14px; }
+}

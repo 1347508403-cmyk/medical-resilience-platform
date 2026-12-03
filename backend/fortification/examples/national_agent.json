@@ -1,0 +1,11 @@
+{
+  "message": "查询河北省石家庄市正定县正定镇",
+  "context": {
+    "profile": "regional_2015",
+    "location": {
+      "scope": "township_seat"
+    },
+    "scope_confirmed": true
+  },
+  "confirm_extracted_location": true
+}

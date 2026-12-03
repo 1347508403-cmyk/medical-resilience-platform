@@ -1,0 +1,10 @@
+{
+  "asset_id": "DEMO-QS-001",
+  "system_type": "water",
+  "profile": "regional_2015",
+  "location": {"province": "北京市", "county": "门头沟区", "town": "清水镇", "scope": "township_seat"},
+  "scope_confirmed": true,
+  "site": {"class": "III", "evidence": "演示输入：假定已取得场地类别确认资料"},
+  "apply_appendix_e": true,
+  "hazard_level": "basic"
+}

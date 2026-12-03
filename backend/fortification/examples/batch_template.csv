@@ -1,0 +1,4 @@
+asset_id,system_type,profile,province,prefecture,county,town,scope,scope_confirmed,site_class,site_evidence,hazard_level,apply_appendix_e
+DEMO-CP-001,medical,building_2016,北京市,,昌平区,南邵镇,township_seat,true,III,演示假设：勘察确认Ⅲ类场地,rare,false
+DEMO-QS-001,water,regional_2015,北京市,,门头沟区,清水镇,township_seat,true,III,演示假设：勘察确认Ⅲ类场地,basic,true
+DEMO-MTG-CENTER,medical,building_2016,北京市,,门头沟区,,county_center,true,II,演示假设：勘察确认Ⅱ类场地,basic,false

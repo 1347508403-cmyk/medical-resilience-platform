@@ -1,0 +1,12 @@
+{
+  "asset_id": "DEMO-c-489d4d627bd05bb24ad6",
+  "profile": "regional_2015",
+  "location": {
+    "province": "河北省",
+    "prefecture": "石家庄市",
+    "county": "正定县",
+    "town": "正定镇",
+    "scope": "township_seat"
+  },
+  "scope_confirmed": true
+}

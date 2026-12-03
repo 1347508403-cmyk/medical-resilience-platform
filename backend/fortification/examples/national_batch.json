@@ -1,0 +1,74 @@
+[
+  {
+    "asset_id": "DEMO-c-489d4d627bd05bb24ad6",
+    "profile": "regional_2015",
+    "location": {
+      "province": "河北省",
+      "prefecture": "石家庄市",
+      "county": "正定县",
+      "town": "正定镇",
+      "scope": "township_seat"
+    },
+    "scope_confirmed": true
+  },
+  {
+    "asset_id": "DEMO-c-eaa16de3978c13f311d8",
+    "profile": "regional_2015",
+    "location": {
+      "province": "四川省",
+      "prefecture": "阿坝藏族羌族自治州",
+      "county": "汶川县",
+      "town": "映秀镇",
+      "scope": "township_seat"
+    },
+    "scope_confirmed": true
+  },
+  {
+    "asset_id": "DEMO-c-2a1a1beceec329487eb7",
+    "profile": "regional_2015",
+    "location": {
+      "province": "广东省",
+      "prefecture": "广州市",
+      "county": "越秀区",
+      "town": "北京街道",
+      "scope": "township_seat"
+    },
+    "scope_confirmed": true
+  },
+  {
+    "asset_id": "DEMO-c-b99f56c82319e5e08880",
+    "profile": "regional_2015",
+    "location": {
+      "province": "新疆维吾尔自治区",
+      "prefecture": "",
+      "county": "北屯市",
+      "town": "",
+      "scope": "city_seat"
+    },
+    "scope_confirmed": true
+  },
+  {
+    "asset_id": "DEMO-a-85c51db70f34373c6bfc",
+    "profile": "building_2016",
+    "location": {
+      "province": "香港特别行政区",
+      "prefecture": "",
+      "county": "香港",
+      "town": "",
+      "scope": "county_center"
+    },
+    "scope_confirmed": true
+  },
+  {
+    "asset_id": "DEMO-a-5512e16e2b9ba0548a8f",
+    "profile": "building_2016",
+    "location": {
+      "province": "台湾省",
+      "prefecture": "",
+      "county": "台北市",
+      "town": "",
+      "scope": "county_center"
+    },
+    "scope_confirmed": true
+  }
+]

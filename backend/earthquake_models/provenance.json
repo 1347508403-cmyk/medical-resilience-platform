@@ -1,0 +1,45 @@
+{
+  "source_root": "F:\\学术相关\\5-任务\\29-数据底座\\7-地震动模块",
+  "attenuation": {
+    "file": "F:\\学术相关\\5-任务\\29-数据底座\\7-地震动模块\\2-设定地震场景地震动参数\\dizhendong_main(1).py",
+    "sha256": "2c0c096f79f07c08180bba4d9b7a51d2929330e962ca947c32360f24292f769b",
+    "adaptation": "Copied numerical functions through calculate; omitted raster and CLI I/O. Corrected degree-to-radian conversion in GMPE term5 and term12. Other supplied numerical formulas retained. GeographicLib falls back to local vendored package. Platform random fields use a local NumPy Generator.",
+    "license": "No explicit license file supplied; user-provided local integration.",
+    "review_notes": [
+      "Source random field draws inter-event residuals independently per site and samples PGA/PGV independently; retained and disclosed, not reinterpreted as a fully correlated event residual model.",
+      "Only the documented dip-angle unit defect was corrected; full model validation against observations or other implementations remains outside this integration."
+    ],
+    "adaptation_revision": "earthquake-fields-v2",
+    "corrections": [
+      {
+        "id": "dip-angle-degrees-to-radians",
+        "terms": [
+          "term5",
+          "term12"
+        ],
+        "change": "Replace np.cos(delta) by np.cos(np.radians(delta)); delta comes from degree-valued fault-type geometry.",
+        "reference": "https://docs.openquake.org/oq-engine/manual/latest/_modules/openquake/hazardlib/gsim/chiou_youngs_2014.html",
+        "verification": "At Vs30=1130, Hw=0, M=6, lnPGA(delta=90)-lnPGA(delta=0)=0.4536/cosh(3). Vertical-fault hanging-wall cosine also vanishes.",
+        "scope": "Unit correction only; no claim that the entire supplied GMPE is equivalent to OpenQuake."
+      }
+    ],
+    "adapter_sha256": "a23a9d6bf9a16e576256d7a5d760d1b7aebbc19cb07008283bc517b6d411b6a5"
+  },
+  "selection": {
+    "file": "F:\\学术相关\\5-任务\\29-数据底座\\7-地震动模块\\3-地震动时程拟合挑选\\conditional_selection_arbitrary.rar",
+    "sha256": "eeab1cd9c1fc74b1908453b0b83ce238554a92a098f50b02e7426af6cce3dbc1",
+    "authors": "Nirmal Jayaram, Ting Lin, Jack W. Baker",
+    "dated": "2010-06-07",
+    "method": "Conditional response-spectrum mean/variance matching through record selection and scalar amplitude scaling",
+    "raw_time_histories_included": false,
+    "license": "No explicit license file in supplied archive; original author headers preserved."
+  },
+  "geographiclib": {
+    "source": "D:\\Program Files\\QGIS 4.2.2\\apps\\Python312\\Lib\\site-packages\\geographiclib",
+    "integration": "Copied already-installed pure Python library; no network download. License retained in dist-info.",
+    "license": "MIT/X11",
+    "version_files": [
+      "geographiclib-2.1.dist-info"
+    ]
+  }
+}

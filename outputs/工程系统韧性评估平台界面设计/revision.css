@@ -1,0 +1,18 @@
+#app{grid-template-rows:76px 48px minmax(0,1fr) 156px}
+.ai-dock{grid-template-columns:270px minmax(0,1fr);gap:20px;padding:14px 22px;height:156px}
+.assistant-id small{display:block;font-size:11px;color:#7790a8;margin-top:10px}
+.assistant-compose{gap:8px}
+.prompt-box{height:68px;grid-template-columns:22px minmax(0,1fr) 38px;padding:8px 10px 8px 13px;align-items:start}
+.prompt-box>svg{margin-top:7px}
+.prompt-box textarea{width:100%;height:50px;resize:none;background:transparent;border:0;padding:5px 3px;font:13px/1.65 'Microsoft YaHei UI','Microsoft YaHei',sans-serif;color:#294d73;outline-offset:2px}
+.prompt-box textarea::placeholder{color:#7b91a8}
+.prompt-box .send-button{align-self:end;margin-bottom:2px}
+.assistant-suggestion{flex:0 0 auto;border:1px solid #cdddec;background:#f5f9ff;border-radius:4px;padding:4px 10px;color:#47729b;font-size:11px;cursor:pointer}
+.suggestion-row .assistant-context-note{margin-left:auto;padding:0;border:none;background:none;color:#8ca0b5;font-size:10px}
+.assistant-footnote{color:#8a9eb2;font-size:10px;line-height:1.2}
+.assistant-id span::before{background:#86a2bc}
+.workspace[data-view="analysis"]{grid-template-columns:320px minmax(520px,1fr) minmax(560px,1.04fr)}
+.workspace[data-view="assessment"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+.bridge-marker.status-normal{fill:#1f9d62}.bridge-marker.status-minor{fill:#e1a01e}.bridge-marker.status-moderate{fill:#eb742c}.bridge-marker.status-severe{fill:#d83d49}.bridge-marker.status-destroyed{fill:#8f2433}
+.topology-edges.analysis .status-destroyed{stroke:#8f2433;stroke-dasharray:4 4}.topology-nodes.analysis .status-destroyed{fill:#8f2433;stroke:#fff}
+@media(max-width:1550px){.workspace[data-view="analysis"]{grid-template-columns:280px minmax(390px,1fr) minmax(440px,1.05fr)}.workspace[data-view="assessment"]{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}.ai-dock{grid-template-columns:230px minmax(0,1fr)}}

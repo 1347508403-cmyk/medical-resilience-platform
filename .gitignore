@@ -1,0 +1,18 @@
+# 便携运行时和本机生成的状态
+/runtime/
+/logs/
+/results/
+/outputs/*
+!/outputs/工程系统韧性评估平台界面设计/
+/医疗系统韧性评估与提升智能体平台/
+__pycache__/
+*.py[cod]
+*.log
+
+# 本机助手密钥与求解器许可
+助手配置.json
+.env
+.env.*
+*.pem
+*.key
+gurobi.lic

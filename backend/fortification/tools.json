@@ -1,0 +1,348 @@
+{
+  "contract_version": "2.0",
+  "format": "vendor_neutral_tool_contract",
+  "note": "全国版中立工具契约。将input_schema映射到模型供应商参数结构；本地执行端调用python_entrypoint，保留结果状态和来源。",
+  "tools": [
+    {
+      "name": "get_fortification_catalog",
+      "description": "获取规范版本、全国覆盖范围、结构校验与图核数量、原文索引和空间数据覆盖；应首先调用。",
+      "input_schema": {
+        "type": "object",
+        "properties": {},
+        "additionalProperties": false
+      },
+      "python_entrypoint": "backend.fortification.matcher.catalog"
+    },
+    {
+      "name": "match_fortification_parameters",
+      "description": "按确认的规则、范围及勘察信息匹配全国启用参数；返回字段出处、核查级别和缺项，异常或待核原文不用于数值计算。",
+      "input_schema": {
+        "$schema": "https://json-schema.org/draft/2020-12/schema",
+        "title": "设防参数匹配输入",
+        "description": "明确选择规范方案。未提供位置或场地资料时，程序返回缺项状态。嵌套输入的相容性和来源适用范围由执行程序进一步校验。",
+        "type": "object",
+        "additionalProperties": false,
+        "required": [
+          "profile",
+          "location"
+        ],
+        "properties": {
+          "asset_id": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "基础信息模块中的资产编号"
+          },
+          "system_type": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "系统类型，仅用于追溯，不自动选择规范"
+          },
+          "profile": {
+            "type": "string",
+            "enum": [
+              "regional_2015",
+              "building_2016"
+            ],
+            "description": "通用区划基准或GB50011建筑规则；不代表已经核查当前工程所有适用条件"
+          },
+          "location": {
+            "type": "object",
+            "additionalProperties": false,
+            "properties": {
+              "province": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "prefecture": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "county": {
+                "type": "string",
+                "maxLength": 200,
+                "description": "规范中的区县原名；大兴安岭原表未列县名的条目可留空，不补造归属"
+              },
+              "town": {
+                "type": "string",
+                "maxLength": 200
+              },
+              "scope": {
+                "type": "string",
+                "enum": [
+                  "township_seat",
+                  "county_center",
+                  "city_seat",
+                  "project_site"
+                ],
+                "description": "乡镇政府所在地、县级城镇中心、附录C单列市政府所在地或普通工程场址；city_seat仅适用于三沙、北屯、铁门关。表格参数不能外推至行政辖区"
+              },
+              "longitude": {
+                "type": "number",
+                "minimum": -180,
+                "maximum": 180
+              },
+              "latitude": {
+                "type": "number",
+                "minimum": -90,
+                "maximum": 90
+              },
+              "crs": {
+                "type": "string",
+                "enum": [
+                  "EPSG:4326",
+                  "EPSG:4490",
+                  "GCJ-02",
+                  "BD-09"
+                ]
+              }
+            },
+            "dependentRequired": {
+              "longitude": [
+                "latitude",
+                "crs"
+              ],
+              "latitude": [
+                "longitude",
+                "crs"
+              ],
+              "crs": [
+                "longitude",
+                "latitude"
+              ]
+            }
+          },
+          "scope_confirmed": {
+            "type": "boolean",
+            "default": false,
+            "description": "调用方已明确确认规范表列位置适用范围；不是程序执行了空间验证"
+          },
+          "site": {
+            "type": "object",
+            "additionalProperties": false,
+            "description": "直接输入类别与勘察依据，或选择附录D并输入经确认的覆盖层厚度及波速资料；不能两种方法混用",
+            "properties": {
+              "class": {
+                "type": "string",
+                "enum": [
+                  "I0",
+                  "I1",
+                  "II",
+                  "III",
+                  "IV"
+                ]
+              },
+              "evidence": {
+                "type": "string",
+                "maxLength": 4000,
+                "description": "勘察报告编号、页码等依据；示例资料不能用于真实工程结论"
+              },
+              "allow_appendix_d": {
+                "type": "boolean",
+                "default": false
+              },
+              "cover_depth_m": {
+                "type": "number",
+                "minimum": 0
+              },
+              "equivalent_vs_m_s": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "rock_vs_m_s": {
+                "type": "number",
+                "exclusiveMinimum": 0
+              },
+              "layers": {
+                "type": "array",
+                "minItems": 1,
+                "maxItems": 1000,
+                "items": {
+                  "type": "object",
+                  "additionalProperties": false,
+                  "required": [
+                    "thickness_m",
+                    "vs_m_s"
+                  ],
+                  "properties": {
+                    "thickness_m": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    },
+                    "vs_m_s": {
+                      "type": "number",
+                      "exclusiveMinimum": 0
+                    }
+                  }
+                }
+              }
+            }
+          },
+          "hazard_level": {
+            "type": "string",
+            "enum": [
+              "basic",
+              "frequent",
+              "rare",
+              "very_rare"
+            ],
+            "default": "basic"
+          },
+          "apply_appendix_e": {
+            "type": "boolean",
+            "default": false,
+            "description": "显式选用GB18306资料性附录E，调整基本PGA；不覆盖地区基准"
+          },
+          "rare_tg_increment_s": {
+            "type": "number",
+            "minimum": 0.05,
+            "description": "仅罕遇水准；建筑方案须为0.05，通用方案按依据选择不低于0.05"
+          }
+        },
+        "dependentSchemas": {
+          "rare_tg_increment_s": {
+            "required": [
+              "hazard_level"
+            ],
+            "properties": {
+              "hazard_level": {
+                "const": "rare"
+              }
+            }
+          }
+        },
+        "allOf": [
+          {
+            "if": {
+              "properties": {
+                "profile": {
+                  "const": "building_2016"
+                }
+              }
+            },
+            "then": {
+              "properties": {
+                "rare_tg_increment_s": {
+                  "const": 0.05
+                }
+              }
+            }
+          }
+        ]
+      },
+      "python_entrypoint": "backend.fortification.matcher.match_parameters"
+    },
+    {
+      "name": "search_standard_sources",
+      "description": "检索两份规范全部774页原文，包括全国建筑规范附录A；返回页码、版本和原文，未经核对的OCR数值不能直接用于计算。",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "query": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "原文关键词，多个词以空格分隔；按命中次数排序"
+          },
+          "document_id": {
+            "type": "string",
+            "enum": [
+              "gb18306",
+              "gb50011"
+            ],
+            "description": "省略时检索两份规范"
+          },
+          "province": {
+            "type": "string",
+            "maxLength": 200,
+            "description": "规范原省级名称；仅筛选参数附录，查其他条款应省略"
+          },
+          "pdf_page": {
+            "type": "integer",
+            "minimum": 1,
+            "description": "PDF文件页码，非印刷页码"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 50,
+            "default": 5
+          }
+        },
+        "anyOf": [
+          {
+            "required": [
+              "query"
+            ]
+          },
+          {
+            "required": [
+              "province"
+            ]
+          },
+          {
+            "required": [
+              "pdf_page"
+            ]
+          }
+        ],
+        "description": "至少提供非空关键词、非空省级地区或PDF页码。结果含原文/OCR，不自动转为计算参数。"
+      },
+      "python_entrypoint": "backend.fortification.knowledge.search_sources"
+    },
+    {
+      "name": "list_fortification_locations",
+      "description": "检索全国已启用的规范地名、行政层级和位置范围，或生成去重下拉选项；保留历史原名，不自动改为现代地名。",
+      "input_schema": {
+        "type": "object",
+        "additionalProperties": false,
+        "properties": {
+          "province": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "prefecture": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "county": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "town": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "query": {
+            "type": "string",
+            "maxLength": 200
+          },
+          "applicability": {
+            "type": "string",
+            "enum": [
+              "township_seat",
+              "county_center",
+              "city_seat"
+            ]
+          },
+          "field": {
+            "type": "string",
+            "enum": [
+              "province",
+              "prefecture",
+              "county",
+              "town"
+            ],
+            "description": "传入时仅返回去重名称，供表单级联；省略时返回位置记录"
+          },
+          "limit": {
+            "type": "integer",
+            "minimum": 1,
+            "maximum": 2000,
+            "default": 100
+          }
+        }
+      },
+      "python_entrypoint": "backend.fortification.knowledge.list_locations"
+    }
+  ]
+}

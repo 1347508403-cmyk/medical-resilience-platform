@@ -1,0 +1,5 @@
+{
+  "MEDICAL_AGENT_API_KEY": "",
+  "MEDICAL_AGENT_API_BASE": "https://api.deepseek.com",
+  "MEDICAL_AGENT_MODEL": "deepseek-flash"
+}

@@ -1,0 +1,11 @@
+{
+  "message": "请查询北京市昌平区南邵镇的设防参数。",
+  "confirm_extracted_location": true,
+  "context": {
+    "profile": "building_2016",
+    "location": {"scope": "township_seat"},
+    "scope_confirmed": true,
+    "site": {"class": "III", "evidence": "演示输入：假定勘察确认Ⅲ类场地"},
+    "hazard_level": "rare"
+  }
+}

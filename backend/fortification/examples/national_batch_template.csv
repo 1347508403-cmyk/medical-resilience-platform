@@ -1,0 +1,7 @@
+﻿asset_id,profile,province,prefecture,county,town,scope,scope_confirmed,site_class,site_evidence,hazard_level
+DEMO-c-489d4d627bd05bb24ad6,regional_2015,河北省,石家庄市,正定县,正定镇,township_seat,true,,,basic
+DEMO-c-eaa16de3978c13f311d8,regional_2015,四川省,阿坝藏族羌族自治州,汶川县,映秀镇,township_seat,true,,,basic
+DEMO-c-2a1a1beceec329487eb7,regional_2015,广东省,广州市,越秀区,北京街道,township_seat,true,,,basic
+DEMO-c-b99f56c82319e5e08880,regional_2015,新疆维吾尔自治区,,北屯市,,city_seat,true,,,basic
+DEMO-a-85c51db70f34373c6bfc,building_2016,香港特别行政区,,香港,,county_center,true,,,basic
+DEMO-a-5512e16e2b9ba0548a8f,building_2016,台湾省,,台北市,,county_center,true,,,basic

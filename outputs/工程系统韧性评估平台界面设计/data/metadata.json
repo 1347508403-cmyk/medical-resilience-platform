@@ -1,0 +1,36 @@
+{
+  "case": {
+    "caseId": "SH-YANGPU-ROAD-001",
+    "caseName": "上海市杨浦区道路交通系统",
+    "coordinateSystem": "WGS84 / EPSG:4326",
+    "bounds": {
+      "west": 121.477079,
+      "south": 31.249723,
+      "east": 121.560274,
+      "north": 31.355685
+    },
+    "topologySource": "杨浦区__道路交通系统基础信息.xlsx",
+    "topologySheets": [
+      "节点信息",
+      "线路信息",
+      "组件信息"
+    ],
+    "scenarioSource": "0 地震动水准.xlsx",
+    "scenarioMode": "uniform",
+    "scenarioLabel": "统一输入 PGA 0.22 g",
+    "pgaG": 0.22,
+    "osmSource": "OpenStreetMap contributors",
+    "osmRetrieved": "2026-09-21",
+    "analysisStatusNote": "损伤样式为界面演示；节点、边和坐标来自上传文件"
+  },
+  "counts": {
+    "nodes": 55,
+    "edges": 91,
+    "bridges": 2,
+    "hospitals": 7,
+    "powerStations": 108,
+    "osmRoads": 5360,
+    "osmBuildings": 5703
+  },
+  "license": "OpenStreetMap data is available under the Open Database License (ODbL)."
+}

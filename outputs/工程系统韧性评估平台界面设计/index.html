@@ -1,0 +1,110 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>医疗系统韧性评估平台</title>
+  <link rel="icon" href="data:,">
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="revision.css">
+  <link rel="stylesheet" href="input-ui.css">
+  <link rel="stylesheet" href="analysis-ui.css">
+  <link rel="stylesheet" href="assessment-ui.css">
+  <link rel="stylesheet" href="medical-ui.css?v=20261117-structural6">
+  <link rel="stylesheet" href="case-ui.css">
+  <link rel="stylesheet" href="vendor/leaflet.css">
+  <link rel="stylesheet" href="geo-map.css">
+  <link rel="stylesheet" href="geo-map-layout.css">
+  <link rel="stylesheet" href="platform-entry.css">
+  <link rel="stylesheet" href="medical-enhancement.css?v=20261121-directed-od">
+  <link rel="stylesheet" href="medical-agent.css?v=20261123-sidebar">
+  <link rel="stylesheet" href="platform-layout.css?v=20261123-resize">
+  <link rel="stylesheet" href="earthquake-workspace.css?v=20261124-scene3">
+  <link rel="stylesheet" href="medical-motion-ui.css?v=20261124">
+<link rel="stylesheet" href="assessment-unified.css?v=20261124-unified1">
+</head>
+<body>
+  <div id="app" class="platform-layout" data-ready="false">
+    <header class="topbar">
+      <div class="brand">
+        <div class="brand-mark" aria-hidden="true"><i data-lucide="blocks"></i></div>
+        <div class="brand-copy">
+          <strong>医疗系统韧性评估平台</strong>
+          <span>医疗独立版 · 场景驱动</span>
+        </div>
+      </div>
+
+      <div class="system-switch" id="systemSwitch" aria-label="系统选择"></div>
+
+      <div class="top-actions">
+        <div class="scenario-status"><span class="status-dot"></span><span id="runStatus">数据底座已就绪</span></div>
+      </div>
+    </header>
+
+    <aside id="platform-sidebar" class="platform-sidebar" aria-label="功能导航">
+      <div class="sidebar-label">工作空间</div>
+      <nav class="module-nav" aria-label="主要模块">
+        <button class="module-tab" data-view="cases" type="button">
+          <i data-lucide="folders"></i><span>案例中心</span><em>00</em>
+        </button>
+        <button class="module-tab" data-view="input" type="button">
+          <i data-lucide="database-zap"></i><span>数据接入</span><em>01</em>
+        </button>
+        <button class="module-tab" data-view="scenario" type="button">
+          <i data-lucide="activity"></i><span>地震场景</span><em>02</em>
+        </button>
+        <button class="module-tab" data-view="analysis" type="button">
+          <i data-lucide="workflow"></i><span>功能分析</span><em>03</em>
+        </button>
+        <button class="module-tab" data-view="assessment" type="button">
+          <i data-lucide="chart-no-axes-combined"></i><span>韧性评估</span><em>04</em>
+        </button>
+        <button class="module-tab" data-view="enhancement" type="button">
+          <i data-lucide="trending-up"></i><span>韧性提升</span><em>05</em>
+        </button>
+      </nav>
+    </aside>
+    <div id="sidebar-resizer" class="platform-resizer sidebar-resizer" role="separator" tabindex="0"
+      aria-label="调整左侧工作空间宽度" aria-orientation="vertical" aria-controls="platform-sidebar"
+      title="左右拖动调整宽度；双击恢复默认。也可使用左右方向键。"></div>
+
+    <section class="contextbar">
+      <div class="project-context">
+        <i data-lucide="map-pinned"></i>
+        <strong>医疗系统当前案例</strong>
+        <span>医疗数据 · 功能 · 韧性</span>
+      </div>
+      <div class="context-meta"><i data-lucide="cloud-check"></i><span>已同步</span><b>14:32</b></div>
+    </section>
+
+    <main id="workspace" class="workspace" aria-live="polite"></main>
+    <div id="assistant-resizer" class="platform-resizer assistant-resizer" role="separator" tabindex="0"
+      aria-label="调整任务助手高度" aria-orientation="horizontal" aria-controls="aiDock"
+      title="上下拖动调整高度；双击恢复默认。也可使用上下方向键。"></div>
+    <footer id="aiDock" class="ai-dock"></footer>
+  </div>
+
+  <script src="vendor/lucide.min.js"></script>
+  <script src="data/yangpu-real-map.js"></script>
+  <script src="vendor/leaflet.js"></script>
+  <script src="geo-map-data.js"></script>
+  <script src="geo-map.js?v=20261122-emergency-heat"></script>
+  <script src="case-ui.js?v=20261124-buildings"></script>
+  <script src="input-ui.js"></script>
+  <script src="analysis-ui.js"></script>
+  <script src="assessment-ui.js"></script>
+  <script src="medical-pga.js"></script>
+  <script src="admin-boundary.js"></script>
+  <script src="medical-accessibility.js?v=20261117-structural6"></script>
+  <script src="resilience-assessment.js?v=20261124-unified1"></script>
+  <script src="medical-motion-ui.js?v=20261124"></script>
+  <script src="earthquake-workspace.js?v=20261124-scene3"></script>
+  <script src="medical-ui.js?v=20261124-scene3"></script>
+  <script src="medical-recovery-playback.js?v=20261120"></script>
+  <script src="medical-emergency-od.js?v=20261122-compact"></script>
+  <script src="medical-enhancement.js?v=20261122-compact"></script>
+  <script src="medical-agent.js?v=20261123-sidebar"></script>
+  <script src="platform-resize.js?v=20261123"></script>
+  <script src="platform-entry.js?v=20261124-buildings"></script>
+</body>
+</html>

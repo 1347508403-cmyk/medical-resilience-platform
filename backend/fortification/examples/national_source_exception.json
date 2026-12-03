@@ -1,0 +1,11 @@
+{
+  "profile": "regional_2015",
+  "scope_confirmed": true,
+  "location": {
+    "province": "广东省",
+    "prefecture": "广州市",
+    "county": "越秀区",
+    "town": "东山街道",
+    "scope": "township_seat"
+  }
+}

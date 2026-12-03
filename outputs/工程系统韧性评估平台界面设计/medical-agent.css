@@ -1,0 +1,41 @@
+/* A separate workspace row: the task composer never covers the page above it. */
+#app > .ai-dock.medical-agent-dock {position:static;display:flex;flex-direction:column;align-items:stretch;height:auto;min-height:0;max-height:300px;gap:6px;padding:12px 22px;background:#fff;border-top:2px solid #9ebcde;box-shadow:none;overflow:hidden}
+.medical-agent-header {display:flex;align-items:center;justify-content:space-between;gap:12px;min-height:25px;flex:0 0 auto}
+.medical-agent-heading {display:flex;align-items:baseline;flex-wrap:wrap;gap:12px;min-width:0}
+.medical-agent-heading strong {font-size:16px;font-weight:700;color:#173f6b;white-space:nowrap}
+#medical-agent-mode {font-size:11px;line-height:1.4;color:#6c829a;overflow-wrap:anywhere}
+#medical-agent-status {font-size:12px;color:#58718a;line-height:1.5;margin:0;max-height:36px;overflow:auto;flex:0 0 auto;overflow-wrap:anywhere}
+.medical-agent-session-actions {display:flex;gap:6px;flex:0 0 auto}
+.medical-agent-session-actions button {border:0;background:transparent;padding:3px 6px;font-size:12px;color:#486e98;cursor:pointer;white-space:nowrap}
+.medical-agent-session-actions button:hover {background:#f0f5fb;border-radius:4px}
+.medical-agent-session-actions button:disabled {opacity:.55;cursor:default}
+.medical-agent-history {min-width:0;min-height:0;margin:0;font-size:12px;flex:0 0 auto}
+.medical-agent-history[hidden] {display:none}
+.medical-agent-history>summary {cursor:pointer;color:#4d6d8e;line-height:22px;list-style-position:inside}
+.medical-agent-log {min-height:0;max-height:105px;overflow:auto;overscroll-behavior:contain;border-top:1px solid #e4ebf3;margin-top:3px;padding:8px 8px 2px 0;font-size:13px;line-height:1.5;scrollbar-width:thin}
+.medical-agent-message {display:grid;grid-template-columns:56px minmax(0,1fr);gap:8px;margin:0 0 8px}
+.medical-agent-message b {color:#284d78;font-size:12px}
+.medical-agent-message p,.medical-agent-result p {white-space:pre-wrap;overflow-wrap:anywhere;margin:0 0 6px}
+.medical-agent-message.is-user {border-bottom:1px solid #edf1f6;padding-bottom:5px}
+.medical-agent-result {padding:8px 10px;background:#f7faff;border-left:3px solid #7ca1cb;border-radius:3px}
+.medical-agent-result>strong {display:block;color:#234e7b;margin-bottom:5px;font-size:13px}
+.medical-agent-result details {font-size:12px;margin:5px 0}
+.medical-agent-result summary {cursor:pointer;color:#496884}
+.medical-agent-result ol {padding-left:22px;margin:6px 0}
+.medical-agent-result small {margin-left:9px;color:#627a90;font-size:11px}
+.medical-agent-question {font-weight:600;color:#7b4f13}
+.medical-agent-links {display:flex;gap:7px;flex-wrap:wrap;margin-top:7px}
+.medical-agent-links a,.medical-agent-links button {border:1px solid #b9ccdf;background:#fff;border-radius:4px;padding:4px 9px;font-size:12px;color:#245587;text-decoration:none;cursor:pointer}
+.medical-agent-dock .prompt-box {flex:0 0 auto;padding:8px 10px;min-height:58px;height:auto;display:flex;align-items:center;gap:12px;border:1px solid #b9cee6;border-radius:7px;background:#fbfdff;box-shadow:none}
+.medical-agent-dock .prompt-box:focus-within {border-color:#2475cc;box-shadow:0 0 0 2px #2475cc12}
+.medical-agent-dock .prompt-box textarea {width:100%;min-width:0;font-size:14px;line-height:1.5;min-height:40px;height:42px;max-height:76px;flex:1;border:0;outline:0;resize:none;background:transparent;color:#203f60}
+.medical-agent-dock .prompt-box textarea::placeholder {color:#8295ac}
+.medical-agent-send-area {display:flex;align-items:center;gap:14px;flex:0 0 auto}
+.medical-agent-send-area>span {font-size:11px;color:#8a9bb0;white-space:nowrap}
+#medical-agent-send {border:0;border-radius:5px;background:#1765bd;color:#fff;font-size:13px;padding:8px 20px;cursor:pointer;flex:0 0 auto}
+#medical-agent-send:disabled {opacity:.55;cursor:default}
+.medical-agent-dock button:focus-visible,.medical-agent-dock a:focus-visible,.medical-agent-history>summary:focus-visible {outline:2px solid #216ab5;outline-offset:2px}
+@media(max-width:1000px) {#app > .ai-dock.medical-agent-dock {padding:10px 15px}.medical-agent-send-area>span {display:none}}
+@media(max-width:600px) {#app > .ai-dock.medical-agent-dock {padding:9px 12px}.medical-agent-heading {gap:3px;flex-direction:column}.medical-agent-header {align-items:flex-start}.medical-agent-log {max-height:80px}.medical-agent-dock .prompt-box {gap:8px}#medical-agent-send {padding:8px 12px}}
+@media(max-height:700px) {.medical-agent-log {max-height:96px}}
+

@@ -1,0 +1,70 @@
+.topbar{grid-template-columns:minmax(280px,1fr) minmax(630px,1.9fr) minmax(150px,.6fr)}
+.module-nav .module-tab{width:auto;min-width:112px;flex:1;max-width:178px;gap:8px}
+.enh-shell{max-width:1900px;margin:0 auto;color:#263f59;font-size:14px}
+.enh-title{display:flex;align-items:center;justify-content:space-between;gap:18px;margin:0 0 14px}
+.enh-title h1{font-size:22px;color:#154f93;margin:0 0 5px}.enh-title p{margin:0;color:#627b94;font-size:13px}
+.enh-tabs{display:flex;gap:7px}.enh-shell .enh-tabs button{padding:11px 23px;font-size:15px}
+.enh-shell .enh-tabs button.active{background:#1467d8;color:white;border-color:#1467d8}
+.enh-context{padding:11px 14px;background:#eef6ff;border-left:3px solid #2477cf;border-radius:5px;margin-bottom:16px;color:#365d85;line-height:1.7;display:flex;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.enh-columns{display:grid;grid-template-columns:minmax(350px,.85fr) minmax(480px,1.25fr);gap:18px;align-items:start}
+.enh-shell .med-card{padding:17px;margin-bottom:16px}.enh-shell .med-card h2{font-size:16px;margin-bottom:13px;padding-bottom:10px}
+.enh-shell .med-fields{gap:12px}.enh-shell .med-fields label{font-size:14px;line-height:1.5}
+.enh-shell input,.enh-shell select{width:100%;font-size:14px;min-height:36px}.enh-shell input[readonly]{background:#f4f7fa;color:#688099}
+.enh-three{grid-template-columns:repeat(3,minmax(0,1fr))}.enh-full{grid-column:1/-1}
+.enh-note{font-size:13px;line-height:1.75;color:#657e96;margin:9px 0}.enh-status{padding:11px 14px;border-radius:6px;background:#eef6ff;margin-bottom:14px;color:#245988;line-height:1.7}
+.enh-error{background:#fff0f0;color:#ab2e42}.enh-stale{background:#fff7e8;color:#926421}
+.enh-buttons{display:flex;gap:9px;flex-wrap:wrap;margin-top:15px}.enh-buttons button{min-height:38px}.enh-buttons .med-primary{flex:1}
+.enh-input-status{background:#f5f8fb;border:1px solid #dce6ef;padding:10px 12px;border-radius:6px;margin:12px 0;overflow-wrap:anywhere}
+.enh-table-scroll{max-height:300px;overflow:auto}.enh-shell table{font-size:13px}.enh-shell th{white-space:nowrap;position:sticky;top:0}
+.enh-select-row{cursor:pointer}.enh-select-row:hover,.enh-select-row.selected{background:#edf5ff}
+.enh-kpis{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin-bottom:16px}
+.enh-kpi{background:#f6f9fd;border:1px solid #dbe5f0;padding:12px 14px;border-radius:6px}.enh-kpi>span{font-size:13px;color:#617d97}.enh-kpi strong{font-size:25px;display:block;margin:5px 0;color:#175ba5}.enh-kpi small{font-size:12px;color:#6b8299}
+.enh-map{height:310px;background:#f7fafd;border:1px solid #e1e8f1;border-radius:6px;overflow:hidden;position:relative}.enh-map svg{width:100%;height:100%}.enh-map [data-hospital]{cursor:pointer}.enh-map text{font-family:'Microsoft YaHei',sans-serif;fill:#3a5875;font-size:13px}.enh-map-legend{display:flex;gap:15px;color:#657e96;font-size:13px;padding:8px 0}.enh-map-legend i{display:inline-block;width:10px;height:10px;border-radius:50%;margin-right:5px}
+.enh-chart svg{width:100%;height:auto;max-height:300px}.enh-chart text{font-family:'Microsoft YaHei',sans-serif;fill:#607b95;font-size:13px}
+.enh-legend{display:flex;gap:18px;font-size:13px;color:#58718c;margin:4px 0 12px}.enh-legend span:before{content:'';display:inline-block;width:18px;height:3px;background:#1467d8;margin-right:6px;vertical-align:middle}.enh-legend span:first-child:before{background:#97a6b6}
+.enh-empty{min-height:145px;display:flex;align-items:center;justify-content:center;text-align:center;padding:22px;border:1px dashed #ccdbea;border-radius:6px;color:#758ba0;background:#f9fbfd;line-height:1.9}
+.enh-method{line-height:1.8;font-size:13px;color:#657a91}.enh-method summary{font-size:14px;color:#285c91}.enh-history{display:flex;gap:10px;align-items:center;margin:0 0 13px}.enh-history select{max-width:500px}.enh-detail{padding:10px 13px;border-left:3px solid #1467d8;background:#edf5ff;font-size:13px;margin:8px 0;line-height:1.7}
+.enh-reduction-visual{display:flex;gap:4px;align-items:end;height:75px;margin:12px 0 8px}.enh-reduction-visual span{min-width:2px;flex:1;background:#3785df;border-radius:3px 3px 0 0}
+.enh-resource-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px}.enh-resource-grid label{font-size:13px;line-height:1.7}
+@media(max-width:1400px){.brand-copy strong{font-size:19px}.topbar{grid-template-columns:285px minmax(600px,1fr) 145px;padding:0 15px}.enh-shell .enh-tabs button{padding:10px 16px}.enh-title h1{font-size:20px}}
+@media(max-width:1150px){.enh-columns{grid-template-columns:1fr}.enh-title{flex-wrap:wrap}.enh-map{height:340px}}
+
+.enh-retrofit-table input[type=number]{width:88px;min-width:72px;padding:6px;border:1px solid #c9d8e9;border-radius:4px}.enh-retrofit-table th{white-space:normal;min-width:65px}.enh-retrofit-table input[type=checkbox]{width:18px;height:18px}
+
+/* The three stages share one compact input-to-solve layout. */
+.enh-stagebar{display:flex;justify-content:flex-end;margin:0 0 10px}
+.enh-shell .enh-stagebar .enh-tabs button{padding:8px 18px;font-size:14px}
+.enh-shell .enh-columns>.enh-settings{min-width:0}
+.enh-shell .med-card{padding:14px 16px;margin-bottom:12px}
+.enh-shell .med-card h2{margin-bottom:10px;padding-bottom:8px}
+.enh-shell .enh-columns details>summary{cursor:pointer;color:#34638e;font-size:13px;line-height:1.8}
+.enh-shell .enh-columns details{margin-top:8px}
+.enh-shell .enh-note{font-size:12px;line-height:1.65;margin:7px 0}
+.enh-shell .enh-input-summary{font-size:12px;color:#526e87;margin:8px 0;overflow-wrap:anywhere}
+.enh-shell .enh-upload-actions{margin-top:8px}
+.enh-shell .enh-objective{font-size:13px;color:#27669e;margin:0 0 10px}
+.enh-shell .enh-resource-grid{margin-top:10px;gap:8px}
+.enh-shell .enh-action-footer{border-top:1px solid #e1e9f2;margin-top:12px;padding-top:2px}
+.enh-shell .enh-action-footer .enh-buttons{margin-top:10px}
+.enh-shell .enh-action-footer #enh-run{min-width:120px}
+.enh-shell .od-compact .od-confirm{margin:8px 0;font-size:12px}
+.enh-shell .od-compact .enh-status{margin:6px 0;padding:8px 10px}
+.enh-shell .enh-retrofit-editor .enh-table-scroll{max-height:220px}
+.enh-shell .enh-history{flex-wrap:wrap}
+.enh-shell .enh-history .enh-buttons{margin-top:0}
+@media(max-width:700px){.enh-stagebar{justify-content:flex-start}.enh-shell .enh-stagebar .enh-tabs button{padding:8px 12px}.enh-shell .enh-context>span:last-child{display:none}}
+
+/* The emergency OD flow stays within the original medical workspace. */
+.enh-emergency-steps{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 16px;padding:10px;border:1px solid #dce6ef;border-radius:7px;background:#f7faff}
+.enh-emergency-steps a{flex:1;min-width:120px;color:#225c99;text-decoration:none;padding:9px 12px;background:white;border:1px solid #dce6ef;border-radius:5px;text-align:center;font-weight:600}
+.enh-emergency-steps a:focus-visible,.od-map-point:focus-visible{outline:3px solid #e39829;outline-offset:2px}
+.od-module,.enh-columns>div{min-width:0}.od-source-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}.od-source-grid>div{padding:12px;border:1px solid #d7e2ef;border-radius:5px;background:#f6f9fd;overflow-wrap:anywhere}.od-source-grid p{margin:7px 0}.od-source-grid small{color:#647b92}
+.enh-shell .od-confirm{display:flex;align-items:flex-start;gap:8px;margin:12px 0;font-size:13px;line-height:1.7}.enh-shell .od-confirm input{width:17px;min-height:17px;flex:0 0 17px;margin-top:3px}
+.od-module code{font-size:12px;overflow-wrap:anywhere}.enh-shell .enh-detail{overflow-wrap:anywhere}.od-module details{margin:12px 0}.od-module summary{color:#275b91;cursor:pointer;line-height:1.7;font-weight:600}
+.od-checklist{padding-left:22px;line-height:1.8;font-size:13px}.od-check-warning{color:#8b641e}.od-check-pass{color:#246747}
+.od-map-wrap{border:1px solid #d7e2ed;border-radius:6px;overflow:hidden;margin-top:14px}.od-reference-map{display:block;width:100%;height:auto;max-height:460px}.od-reference-roads{stroke:#a9bacb;stroke-width:.8;fill:none;opacity:.75}.od-reference-map text{fill:#36536f;font:12px 'Microsoft YaHei',sans-serif}.od-reference-map .od-map-heading{font-size:13px;fill:#4b657c}.od-map-point{cursor:pointer}.od-map-point circle{stroke:white;stroke-width:1.5}
+.od-origin circle{fill:#145fd3}.od-reachable circle{fill:#25896a}.od-unreachable circle{fill:#a94a55}.od-unsnapped circle{fill:#d18b27}.od-unknown circle{fill:#7e8b9b}.od-origin text{font-weight:700;fill:#124eaa}
+.od-map-legend{display:flex;flex-wrap:wrap;gap:10px;font-size:12px;color:#56718a}.od-map-legend span:before{content:'';display:inline-block;width:9px;height:9px;border-radius:50%;margin-right:5px;background:#7e8b9b}.od-map-legend .od-origin:before{background:#145fd3}.od-map-legend .od-reachable:before{background:#25896a}.od-map-legend .od-unreachable:before{background:#a94a55}.od-map-legend .od-unsnapped:before{background:#d18b27}
+.od-origin-select{display:flex;align-items:center;gap:12px;margin:15px 0 8px}.enh-shell .od-origin-select select{max-width:190px}.od-destinations{max-height:210px;overflow:auto;border:1px solid #dce6ef;border-radius:4px}.od-destinations table{width:100%}.od-matrix .enh-table-scroll{max-height:360px;border:1px solid #dce6ef}.od-matrix th:first-child{left:0;z-index:2}.od-matrix td{white-space:nowrap;min-width:90px}.enh-shell .od-row-button{padding:3px 7px;min-height:24px;color:#225c99}.od-cell-unreachable{color:#99454f;background:#fff5f5}.od-cell-missing,.od-cell-unconfirmed{color:#6a7789;background:#f0f2f5}.od-cell-unsnapped_origin,.od-cell-unsnapped_destination,.od-cell-unsnapped_both{color:#906420;background:#fff8ea}
+@media(max-width:700px){.enh-emergency-steps{gap:5px;padding:7px}.enh-emergency-steps a{min-width:100px;padding:8px 5px;font-size:12px}.od-source-grid{grid-template-columns:1fr}.enh-shell .enh-resource-grid{grid-template-columns:repeat(2,minmax(0,1fr))}.enh-shell .enh-three{grid-template-columns:1fr}.enh-shell .enh-history{flex-wrap:wrap}.enh-shell .enh-tabs{flex-wrap:wrap}.enh-shell .enh-tabs button{padding:8px 11px;font-size:13px}.enh-shell .med-fields{grid-template-columns:1fr}.enh-shell .med-card{padding:12px}.od-reference-map text{font-size:13px}.enh-shell .enh-context{font-size:12px}}
+@media(max-width:480px){.od-module .enh-buttons{flex-direction:column;align-items:stretch}.od-module .enh-buttons>*{flex:0 0 auto;width:100%;min-width:0;box-sizing:border-box;text-align:center}.od-module .enh-buttons button{white-space:normal;line-height:1.5;padding:10px 12px}.od-module .enh-buttons .med-primary{flex:0 0 auto}}
